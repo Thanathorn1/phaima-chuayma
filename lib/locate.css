@@ -1,0 +1,20 @@
+/* "My location" button on every Leaflet map (lib/locate.ts). Button 48px; blue dot like Google Maps. */
+.loc { display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 8px; }
+.loc-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 48px; height: 48px; padding: 0; border: 1px solid rgba(0, 0, 0, .15); border-radius: 12px;
+  background: #fff; color: #3d4a5c; box-shadow: 0 2px 8px rgba(0, 0, 0, .2); cursor: pointer;
+}
+.loc-btn:hover { background: #f3f5f7; }
+.loc-btn:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.loc-btn[data-state="on"] { color: #1a73e8; }
+.loc-btn[data-state="busy"] svg { animation: loc-spin 1.2s linear infinite; }
+@keyframes loc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loc-btn[data-state="busy"] svg { animation: none; opacity: .5; } }
+.loc-msg {
+  max-width: 240px; margin: 0; padding: 10px 12px; border-radius: 10px;
+  background: #1f2937; color: #fff; font-size: 14px; line-height: 1.4; box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.loc-msg[hidden] { display: none; }
+.leaflet-interactive.loc-dot, path.loc-dot { fill: #1a73e8; fill-opacity: 1; stroke: #fff; stroke-width: 3; }
+path.loc-ring { fill: #1a73e8; fill-opacity: .12; stroke: #1a73e8; stroke-opacity: .35; stroke-width: 1; }

@@ -1,0 +1,377 @@
+{
+ "id": "phaima-demo-demo",
+ "title": "ภัยมา-ช่วยมา · demo",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "margins": {
+  "left": 90,
+  "right": 90,
+  "top": 210,
+  "bottom": 360,
+  "note": "design hypothesis"
+ },
+ "fonts": [
+  {
+   "family": "Kanit",
+   "url": "/fonts/kanit/Kanit-SemiBold.ttf",
+   "descriptors": {
+    "weight": "600"
+   },
+   "sha256": "67e64baf1a7e6e076435518ff0e6bf25c4d74b98143cd1a2688db906c0abce11",
+   "source": "https://github.com/google/fonts/blob/130fcfb0ff422fec96b335616b2ca99f91914792/ofl/kanit/Kanit-SemiBold.ttf"
+  },
+  {
+   "family": "Anuphan",
+   "url": "/fonts/anuphan/Anuphan-wght.ttf",
+   "descriptors": {
+    "weight": "100 700"
+   },
+   "sha256": "7ec47ebcaa9d6459d974691cbb42fae52e1449478a607b071bfaf3ccdb433ce4",
+   "source": "https://github.com/google/fonts/blob/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/anuphan/Anuphan%5Bwght%5D.ttf"
+  }
+ ],
+ "locale": "th",
+ "proof": false,
+ "stills": [
+  {
+   "label": "p1",
+   "t": 3
+  },
+  {
+   "label": "p2",
+   "t": 6.5
+  },
+  {
+   "label": "p3",
+   "t": 12
+  }
+ ],
+ "extras": [],
+ "targetSeconds": [
+  8,
+  20
+ ],
+ "files": [
+  {
+   "url": "/index.html",
+   "file": "pieces/phaima-demo/index.html"
+  },
+  {
+   "url": "/piece.json",
+   "file": "pieces/phaima-demo-demo/piece.json"
+  },
+  {
+   "url": "/cues.json",
+   "file": "pieces/phaima-demo-demo/cues.json"
+  },
+  {
+   "url": "/main.js",
+   "file": "pieces/phaima-demo/main.js"
+  },
+  {
+   "url": "/timeline.js",
+   "file": "pieces/phaima-demo/timeline.js"
+  },
+  {
+   "url": "/pp/a-bath.js",
+   "file": "pieces/phaima-demo/a-bath.js"
+  },
+  {
+   "url": "/pp/a-e212.js",
+   "file": "pieces/phaima-demo/a-e212.js"
+  },
+  {
+   "url": "/pp/a-e215.js",
+   "file": "pieces/phaima-demo/a-e215.js"
+  },
+  {
+   "url": "/pp/a-pose.js",
+   "file": "pieces/phaima-demo/a-pose.js"
+  },
+  {
+   "url": "/pp/armclear.js",
+   "file": "pieces/phaima-demo/armclear.js"
+  },
+  {
+   "url": "/pp/b-dishes.js",
+   "file": "pieces/phaima-demo/b-dishes.js"
+  },
+  {
+   "url": "/pp/b-hands.js",
+   "file": "pieces/phaima-demo/b-hands.js"
+  },
+  {
+   "url": "/pp/b-laundry.js",
+   "file": "pieces/phaima-demo/b-laundry.js"
+  },
+  {
+   "url": "/pp/b-props.js",
+   "file": "pieces/phaima-demo/b-props.js"
+  },
+  {
+   "url": "/pp/b-trash.js",
+   "file": "pieces/phaima-demo/b-trash.js"
+  },
+  {
+   "url": "/pp/beam.js",
+   "file": "pieces/phaima-demo/beam.js"
+  },
+  {
+   "url": "/pp/c-bed.js",
+   "file": "pieces/phaima-demo/c-bed.js"
+  },
+  {
+   "url": "/pp/c-desk.js",
+   "file": "pieces/phaima-demo/c-desk.js"
+  },
+  {
+   "url": "/pp/c-e209.js",
+   "file": "pieces/phaima-demo/c-e209.js"
+  },
+  {
+   "url": "/pp/c-kit.js",
+   "file": "pieces/phaima-demo/c-kit.js"
+  },
+  {
+   "url": "/pp/c-window.js",
+   "file": "pieces/phaima-demo/c-window.js"
+  },
+  {
+   "url": "/pp/cast.js",
+   "file": "pieces/phaima-demo/cast.js"
+  },
+  {
+   "url": "/pp/d-after.js",
+   "file": "pieces/phaima-demo/d-after.js"
+  },
+  {
+   "url": "/pp/d-kit.js",
+   "file": "pieces/phaima-demo/d-kit.js"
+  },
+  {
+   "url": "/pp/d-mop.js",
+   "file": "pieces/phaima-demo/d-mop.js"
+  },
+  {
+   "url": "/pp/e-bed.js",
+   "file": "pieces/phaima-demo/e-bed.js"
+  },
+  {
+   "url": "/pp/e-case.js",
+   "file": "pieces/phaima-demo/e-case.js"
+  },
+  {
+   "url": "/pp/e-common.js",
+   "file": "pieces/phaima-demo/e-common.js"
+  },
+  {
+   "url": "/pp/e-feed.js",
+   "file": "pieces/phaima-demo/e-feed.js"
+  },
+  {
+   "url": "/pp/e-feedcast.js",
+   "file": "pieces/phaima-demo/e-feedcast.js"
+  },
+  {
+   "url": "/pp/e-lunch.js",
+   "file": "pieces/phaima-demo/e-lunch.js"
+  },
+  {
+   "url": "/pp/e-poll.js",
+   "file": "pieces/phaima-demo/e-poll.js"
+  },
+  {
+   "url": "/pp/e-scale.js",
+   "file": "pieces/phaima-demo/e-scale.js"
+  },
+  {
+   "url": "/pp/f-noodle.js",
+   "file": "pieces/phaima-demo/f-noodle.js"
+  },
+  {
+   "url": "/pp/g-comments.js",
+   "file": "pieces/phaima-demo/g-comments.js"
+  },
+  {
+   "url": "/pp/g-props.js",
+   "file": "pieces/phaima-demo/g-props.js"
+  },
+  {
+   "url": "/pp/gait.js",
+   "file": "pieces/phaima-demo/gait.js"
+  },
+  {
+   "url": "/pp/gl.js",
+   "file": "pieces/phaima-demo/gl.js"
+  },
+  {
+   "url": "/pp/hud.js",
+   "file": "pieces/phaima-demo/hud.js"
+  },
+  {
+   "url": "/pp/people.js",
+   "file": "pieces/phaima-demo/people.js"
+  },
+  {
+   "url": "/pp/rig.js",
+   "file": "pieces/phaima-demo/rig.js"
+  },
+  {
+   "url": "/pp/room.js",
+   "file": "pieces/phaima-demo/room.js"
+  },
+  {
+   "url": "/pp/shots.js",
+   "file": "pieces/phaima-demo/shots.js"
+  },
+  {
+   "url": "/pp/shots-ep1.js",
+   "file": "pieces/phaima-demo/shots-ep1.js"
+  },
+  {
+   "url": "/pp/shots-ep2.js",
+   "file": "pieces/phaima-demo/shots-ep2.js"
+  },
+  {
+   "url": "/pp/shots-ep2-a.js",
+   "file": "pieces/phaima-demo/shots-ep2-a.js"
+  },
+  {
+   "url": "/pp/shots-ep2-b.js",
+   "file": "pieces/phaima-demo/shots-ep2-b.js"
+  },
+  {
+   "url": "/pp/shots-ep2-c.js",
+   "file": "pieces/phaima-demo/shots-ep2-c.js"
+  },
+  {
+   "url": "/pp/shots-ep2-d.js",
+   "file": "pieces/phaima-demo/shots-ep2-d.js"
+  },
+  {
+   "url": "/pp/shots-ep2-e.js",
+   "file": "pieces/phaima-demo/shots-ep2-e.js"
+  },
+  {
+   "url": "/pp/shots-ep2-f.js",
+   "file": "pieces/phaima-demo/shots-ep2-f.js"
+  },
+  {
+   "url": "/pp/shots-ep2-g.js",
+   "file": "pieces/phaima-demo/shots-ep2-g.js"
+  },
+  {
+   "url": "/pp/shots-phaima.js",
+   "file": "pieces/phaima-demo/shots-phaima.js"
+  },
+  {
+   "url": "/pp/stage.js",
+   "file": "pieces/phaima-demo/stage.js"
+  },
+  {
+   "url": "/pp/state.js",
+   "file": "pieces/phaima-demo/state.js"
+  },
+  {
+   "url": "/deps/three.module.js",
+   "file": "pieces/pimple-double-3d/deps/node_modules/three/build/three.module.js"
+  },
+  {
+   "url": "/deps/three.core.js",
+   "file": "pieces/pimple-double-3d/deps/node_modules/three/build/three.core.js"
+  },
+  {
+   "url": "/deps/addons/postprocessing/EffectComposer.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/postprocessing/EffectComposer.js"
+  },
+  {
+   "url": "/deps/addons/postprocessing/OutputPass.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/postprocessing/OutputPass.js"
+  },
+  {
+   "url": "/deps/addons/postprocessing/RenderPass.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/postprocessing/RenderPass.js"
+  },
+  {
+   "url": "/deps/addons/postprocessing/UnrealBloomPass.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/postprocessing/UnrealBloomPass.js"
+  },
+  {
+   "url": "/deps/addons/postprocessing/ShaderPass.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/postprocessing/ShaderPass.js"
+  },
+  {
+   "url": "/deps/addons/postprocessing/MaskPass.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/postprocessing/MaskPass.js"
+  },
+  {
+   "url": "/deps/addons/postprocessing/Pass.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/postprocessing/Pass.js"
+  },
+  {
+   "url": "/deps/addons/shaders/CopyShader.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/shaders/CopyShader.js"
+  },
+  {
+   "url": "/deps/addons/shaders/OutputShader.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/shaders/OutputShader.js"
+  },
+  {
+   "url": "/deps/addons/shaders/LuminosityHighPassShader.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/shaders/LuminosityHighPassShader.js"
+  },
+  {
+   "url": "/deps/addons/lines/LineMaterial.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/lines/LineMaterial.js"
+  },
+  {
+   "url": "/deps/addons/lines/LineSegments2.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/lines/LineSegments2.js"
+  },
+  {
+   "url": "/deps/addons/lines/LineSegmentsGeometry.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/lines/LineSegmentsGeometry.js"
+  },
+  {
+   "url": "/deps/addons/utils/BufferGeometryUtils.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/utils/BufferGeometryUtils.js"
+  },
+  {
+   "url": "/deps/addons/objects/Reflector.js",
+   "file": "pieces/pimple-double-3d/vendor/addons/objects/Reflector.js"
+  },
+  {
+   "url": "/kit/fonts.js",
+   "file": "kit/fonts.js"
+  },
+  {
+   "url": "/kit/thai-text.js",
+   "file": "kit/thai-text.js"
+  },
+  {
+   "url": "/kit/timeline.js",
+   "file": "kit/timeline.js"
+  },
+  {
+   "url": "/fonts/kanit/Kanit-SemiBold.ttf",
+   "file": "fonts/kanit/Kanit-SemiBold.ttf"
+  },
+  {
+   "url": "/fonts/anuphan/Anuphan-wght.ttf",
+   "file": "fonts/anuphan/Anuphan[wght].ttf"
+  },
+  {
+   "url": "/scenes/q1.js",
+   "file": "pieces/phaima-demo-demo/scenes/q1.js"
+  },
+  {
+   "url": "/scenes/q2.js",
+   "file": "pieces/phaima-demo-demo/scenes/q2.js"
+  },
+  {
+   "url": "/scenes/q3.js",
+   "file": "pieces/phaima-demo-demo/scenes/q3.js"
+  }
+ ]
+}

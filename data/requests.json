@@ -1,0 +1,389 @@
+[
+ {
+  "id": "r01",
+  "channel": "form",
+  "text": "น้ำท่วมเข้าบ้านแล้วสูงถึงเอว มีผู้สูงอายุ 2 คนติดอยู่ชั้นบน ขอเรือด่วน",
+  "expected_hazard": "flood",
+  "people": 4,
+  "vulnerable": [
+   "elderly"
+  ],
+  "injured": 0,
+  "province": "เชียงใหม่",
+  "place": "บ้านป่าแดง หมู่ 4",
+  "created_at": "2026-11-21T14:00:00+07:00"
+ },
+ {
+  "id": "r02",
+  "channel": "line",
+  "text": "ระดับน้ำขึ้นเร็วมาก ตอนนี้พวกเราติดบนหลังคา 5 คน มีเด็กเล็ก 1 คน",
+  "expected_hazard": "flood",
+  "people": 5,
+  "vulnerable": [
+   "child"
+  ],
+  "injured": 0,
+  "province": "อุบลราชธานี",
+  "place": "บ้านท่าน้ำ หมู่ 2",
+  "created_at": "2026-11-21T14:02:00+07:00"
+ },
+ {
+  "id": "r03",
+  "channel": "line",
+  "text": "น้ำป่าไหลหลากเข้าหมู่บ้าน ถนนขาด ออกไปไหนไม่ได้",
+  "expected_hazard": "flood",
+  "people": 12,
+  "vulnerable": [],
+  "injured": 0,
+  "province": "น่าน",
+  "place": "บ้านห้วยโป่ง หมู่ 7",
+  "created_at": "2026-11-21T14:04:00+07:00"
+ },
+ {
+  "id": "r04",
+  "channel": "form",
+  "text": "น้ำเข้าบ้านคุณยายติดเตียง ขยับตัวเองไม่ได้ ช่วยด้วยค่ะ",
+  "expected_hazard": "flood",
+  "people": 2,
+  "vulnerable": [
+   "bedridden",
+   "elderly"
+  ],
+  "injured": 0,
+  "province": "สุโขทัย",
+  "place": "บ้านคลองยาง หมู่ 3",
+  "created_at": "2026-11-21T14:06:00+07:00"
+ },
+ {
+  "id": "r05",
+  "channel": "line",
+  "text": "Water rising fast in our guesthouse, 3 tourists on the second floor, flood everywhere",
+  "expected_hazard": "flood",
+  "people": 3,
+  "vulnerable": [],
+  "injured": 0,
+  "province": "กระบี่",
+  "place": "อ่าวนาง",
+  "created_at": "2026-11-21T14:08:00+07:00"
+ },
+ {
+  "id": "r06",
+  "channel": "line",
+  "text": "น้ำท่วมสูง มีคนจมน้ำ หมดสติไป 1 คน กำลังทำ CPR",
+  "expected_hazard": "flood",
+  "people": 6,
+  "vulnerable": [],
+  "injured": 1,
+  "province": "ปทุมธานี",
+  "place": "บ้านคลองหก หมู่ 1",
+  "created_at": "2026-11-21T14:10:00+07:00"
+ },
+ {
+  "id": "r07",
+  "channel": "form",
+  "text": "ดินโคลนถล่มทับบ้าน 2 หลัง มีคนติดอยู่ข้างใน",
+  "expected_hazard": "landslide",
+  "people": 4,
+  "vulnerable": [],
+  "injured": 2,
+  "province": "ภูเก็ต",
+  "place": "บ้านกะตะ หมู่ 2",
+  "created_at": "2026-11-21T14:12:00+07:00"
+ },
+ {
+  "id": "r08",
+  "channel": "line",
+  "text": "ภูเขาถล่มปิดทางเข้าหมู่บ้าน รถเข้าไม่ได้ มีคนป่วยต้องส่งโรงพยาบาล",
+  "expected_hazard": "landslide",
+  "people": 30,
+  "vulnerable": [
+   "sick"
+  ],
+  "injured": 0,
+  "province": "แม่ฮ่องสอน",
+  "place": "บ้านแม่ลาน้อย",
+  "created_at": "2026-11-21T14:14:00+07:00"
+ },
+ {
+  "id": "r09",
+  "channel": "line",
+  "text": "หินถล่มลงมาที่ถนน รถติดอยู่ 2 คัน คนในรถบาดเจ็บ",
+  "expected_hazard": "landslide",
+  "people": 5,
+  "vulnerable": [],
+  "injured": 2,
+  "province": "ตาก",
+  "place": "ทางหลวง 105",
+  "created_at": "2026-11-21T14:16:00+07:00"
+ },
+ {
+  "id": "r10",
+  "channel": "form",
+  "text": "Mudslide hit our village after the rain, two houses buried",
+  "expected_hazard": "landslide",
+  "people": 8,
+  "vulnerable": [],
+  "injured": 1,
+  "province": "เชียงราย",
+  "place": "บ้านห้วยไคร้",
+  "created_at": "2026-11-21T14:18:00+07:00"
+ },
+ {
+  "id": "r11",
+  "channel": "line",
+  "text": "ไฟไหม้ห้องแถว ลุกลามไปหลังข้าง ๆ มีคนติดชั้น 3",
+  "expected_hazard": "fire",
+  "people": 6,
+  "vulnerable": [],
+  "injured": 0,
+  "province": "กรุงเทพฯ",
+  "place": "ซอยรามคำแหง 24",
+  "created_at": "2026-11-21T14:20:00+07:00"
+ },
+ {
+  "id": "r12",
+  "channel": "line",
+  "text": "แก๊สรั่วแล้วระเบิด ไฟลุกในครัวร้านอาหาร มีคนโดนไฟลวก",
+  "expected_hazard": "fire",
+  "people": 4,
+  "vulnerable": [],
+  "injured": 2,
+  "province": "ขอนแก่น",
+  "place": "ถนนศรีจันทร์",
+  "created_at": "2026-11-21T14:22:00+07:00"
+ },
+ {
+  "id": "r13",
+  "channel": "form",
+  "text": "ควันเต็มบ้าน ไม่เห็นทางออก มีเด็กสองคนอยู่ด้วย",
+  "expected_hazard": "fire",
+  "people": 3,
+  "vulnerable": [
+   "child"
+  ],
+  "injured": 0,
+  "province": "นครราชสีมา",
+  "place": "บ้านโนนสูง หมู่ 9",
+  "created_at": "2026-11-21T14:24:00+07:00"
+ },
+ {
+  "id": "r14",
+  "channel": "line",
+  "text": "เพลิงไหม้โรงงาน คนงานหนีออกมาไม่ทัน",
+  "expected_hazard": "fire",
+  "people": 20,
+  "vulnerable": [],
+  "injured": 3,
+  "province": "สมุทรปราการ",
+  "place": "นิคมบางปู",
+  "created_at": "2026-11-21T14:26:00+07:00"
+ },
+ {
+  "id": "r15",
+  "channel": "line",
+  "text": "ไฟป่าลามมาใกล้บ้าน ลมพัดแรง ต้องอพยพคนแก่",
+  "expected_hazard": "wildfire_haze",
+  "people": 15,
+  "vulnerable": [
+   "elderly"
+  ],
+  "injured": 0,
+  "province": "ลำปาง",
+  "place": "บ้านแม่เมาะ หมู่ 5",
+  "created_at": "2026-11-21T14:28:00+07:00"
+ },
+ {
+  "id": "r16",
+  "channel": "form",
+  "text": "หมอกควันหนามาก pm2.5 เกิน 300 ลูกหายใจลำบาก",
+  "expected_hazard": "wildfire_haze",
+  "people": 3,
+  "vulnerable": [
+   "child"
+  ],
+  "injured": 0,
+  "province": "เชียงใหม่",
+  "place": "อำเภอฝาง",
+  "created_at": "2026-11-21T14:30:00+07:00"
+ },
+ {
+  "id": "r17",
+  "channel": "line",
+  "text": "Wildfire on the hill behind the school, smoke from the forest is coming in",
+  "expected_hazard": "wildfire_haze",
+  "people": 200,
+  "vulnerable": [
+   "child"
+  ],
+  "injured": 0,
+  "province": "แม่ฮ่องสอน",
+  "place": "โรงเรียนบ้านห้วยปู",
+  "created_at": "2026-11-21T14:32:00+07:00"
+ },
+ {
+  "id": "r18",
+  "channel": "line",
+  "text": "พายุเข้า หลังคาปลิวไปทั้งหลัง ฝนตกหนัก ไม่มีที่หลบ",
+  "expected_hazard": "storm",
+  "people": 5,
+  "vulnerable": [],
+  "injured": 0,
+  "province": "ชุมพร",
+  "place": "บ้านหาดทรายรี",
+  "created_at": "2026-11-21T14:34:00+07:00"
+ },
+ {
+  "id": "r19",
+  "channel": "form",
+  "text": "ลมแรงมาก ต้นไม้ล้มทับรถ มีคนติดในรถ",
+  "expected_hazard": "storm",
+  "people": 2,
+  "vulnerable": [],
+  "injured": 1,
+  "province": "สุราษฎร์ธานี",
+  "place": "ถนนตลาดใหม่",
+  "created_at": "2026-11-21T14:36:00+07:00"
+ },
+ {
+  "id": "r20",
+  "channel": "line",
+  "text": "ฟ้าผ่าโดนเสาไฟ ไฟฟ้าดับทั้งหมู่บ้าน มีผู้ป่วยใช้เครื่องช่วยหายใจ",
+  "expected_hazard": "storm",
+  "people": 40,
+  "vulnerable": [
+   "sick"
+  ],
+  "injured": 0,
+  "province": "สกลนคร",
+  "place": "บ้านดงหลวง",
+  "created_at": "2026-11-21T14:38:00+07:00"
+ },
+ {
+  "id": "r21",
+  "channel": "line",
+  "text": "Strong wind tore our roof, storm still going, we are hiding in the bathroom",
+  "expected_hazard": "storm",
+  "people": 4,
+  "vulnerable": [],
+  "injured": 0,
+  "province": "สงขลา",
+  "place": "หาดใหญ่",
+  "created_at": "2026-11-21T14:40:00+07:00"
+ },
+ {
+  "id": "r22",
+  "channel": "form",
+  "text": "แผ่นดินไหว ตึกถล่มบางส่วน มีคนติดใต้ซาก ได้ยินเสียงร้อง",
+  "expected_hazard": "earthquake",
+  "people": 10,
+  "vulnerable": [],
+  "injured": 3,
+  "province": "เชียงราย",
+  "place": "อำเภอแม่สาย",
+  "created_at": "2026-11-21T14:42:00+07:00"
+ },
+ {
+  "id": "r23",
+  "channel": "line",
+  "text": "หลังแผ่นดินไหวบ้านร้าวทั้งหลัง ไม่กล้าเข้าบ้าน มีอาฟเตอร์ช็อกอยู่",
+  "expected_hazard": "earthquake",
+  "people": 6,
+  "vulnerable": [
+   "elderly"
+  ],
+  "injured": 0,
+  "province": "เชียงราย",
+  "place": "อำเภอพาน",
+  "created_at": "2026-11-21T14:44:00+07:00"
+ },
+ {
+  "id": "r24",
+  "channel": "line",
+  "text": "อาคารถล่มที่ไซต์ก่อสร้าง คนงานติดอยู่ข้างใน",
+  "expected_hazard": "earthquake",
+  "people": 15,
+  "vulnerable": [],
+  "injured": 5,
+  "province": "กรุงเทพฯ",
+  "place": "จตุจักร",
+  "created_at": "2026-11-21T14:46:00+07:00"
+ },
+ {
+  "id": "r25",
+  "channel": "form",
+  "text": "คุณพ่อเจ็บหน้าอก หายใจไม่ออก รถพยาบาลเข้าไม่ถึง",
+  "expected_hazard": "medical",
+  "people": 1,
+  "vulnerable": [
+   "elderly"
+  ],
+  "injured": 1,
+  "province": "อุดรธานี",
+  "place": "บ้านนาข่า หมู่ 6",
+  "created_at": "2026-11-21T14:48:00+07:00"
+ },
+ {
+  "id": "r26",
+  "channel": "line",
+  "text": "ภรรยาจะคลอดแล้ว ถนนเข้าหมู่บ้านใช้ไม่ได้",
+  "expected_hazard": "medical",
+  "people": 2,
+  "vulnerable": [
+   "pregnant"
+  ],
+  "injured": 0,
+  "province": "ตราด",
+  "place": "เกาะช้าง",
+  "created_at": "2026-11-21T14:50:00+07:00"
+ },
+ {
+  "id": "r27",
+  "channel": "line",
+  "text": "หมดสติอยู่ข้างทาง เลือดออกที่ศีรษะ",
+  "expected_hazard": "medical",
+  "people": 1,
+  "vulnerable": [],
+  "injured": 1,
+  "province": "นนทบุรี",
+  "place": "ปากเกร็ด",
+  "created_at": "2026-11-21T14:52:00+07:00"
+ },
+ {
+  "id": "r28",
+  "channel": "form",
+  "text": "ต้องการยาอินซูลินด่วน ยาหมดมา 2 วัน",
+  "expected_hazard": "medical",
+  "people": 1,
+  "vulnerable": [
+   "sick"
+  ],
+  "injured": 0,
+  "province": "พิษณุโลก",
+  "place": "บ้านวังทอง",
+  "created_at": "2026-11-21T14:54:00+07:00"
+ },
+ {
+  "id": "r29",
+  "channel": "line",
+  "text": "อยากถามว่าศูนย์พักพิงเปิดกี่โมง",
+  "expected_hazard": "other",
+  "people": 1,
+  "vulnerable": [],
+  "injured": 0,
+  "province": "อยุธยา",
+  "place": "อำเภอบางบาล",
+  "created_at": "2026-11-21T14:56:00+07:00"
+ },
+ {
+  "id": "r30",
+  "channel": "line",
+  "text": "ขอบคุณทีมอาสาเมื่อวานมากครับ",
+  "expected_hazard": "other",
+  "people": 1,
+  "vulnerable": [],
+  "injured": 0,
+  "province": "ลพบุรี",
+  "place": "อำเภอเมือง",
+  "created_at": "2026-11-21T14:58:00+07:00"
+ }
+]

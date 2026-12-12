@@ -1,0 +1,13 @@
+{
+  "_note": "SIMULATED gazetteer for the demo: approximate centres of Chiang Mai areas, not exact addresses.",
+  "places": [
+    {"name": "ป่าแดด", "aliases": ["pa daet", "padaet"], "lat": 18.7537, "lng": 98.9837},
+    {"name": "หนองหอย", "aliases": ["nong hoi"], "lat": 18.7685, "lng": 99.0065},
+    {"name": "วัดเกต", "aliases": ["wat ket"], "lat": 18.7944, "lng": 99.0036},
+    {"name": "คูเมือง", "aliases": ["old city", "ในเมือง"], "lat": 18.7883, "lng": 98.9853},
+    {"name": "แม่ริม", "aliases": ["mae rim"], "lat": 18.9146, "lng": 98.9446},
+    {"name": "สันทราย", "aliases": ["san sai"], "lat": 18.8446, "lng": 99.0428},
+    {"name": "สารภี", "aliases": ["saraphi"], "lat": 18.7106, "lng": 99.0388},
+    {"name": "หางดง", "aliases": ["hang dong"], "lat": 18.6869, "lng": 98.9196}
+  ]
+}

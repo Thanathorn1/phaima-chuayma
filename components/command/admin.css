@@ -1,0 +1,31 @@
+/* Admin page (/command/admin). Reuses the cc- tokens from command.css and the page frame from reports.css. Buttons >= 48px, text >= 14px. */
+.ad-body { padding: 12px 16px 32px; display: flex; flex-direction: column; gap: 14px; max-width: 980px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+.ad-search { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 10px; background: var(--surface); color: var(--ink2); }
+.ad-search input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
+.ad-search:focus-within { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+.ad-ok { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--brand-tint); }
+.ad-form { max-width: 520px; }
+.ad-code { max-width: 520px; border: 2px solid var(--brand); }
+.ad-code p { margin: 0 0 8px; }
+.ad-code-num { display: flex; align-items: center; gap: 10px; font-size: 32px; font-weight: 700; letter-spacing: .2em; font-variant-numeric: tabular-nums; color: var(--ink); user-select: all; }
+.ad-group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 6px 0 8px; }
+.ad-group-h h2 { font-size: 18px; margin: 0; }
+.ad-group-h h2 b { margin-left: 4px; color: var(--brand); font-variant-numeric: tabular-nums; }
+.ad-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ad-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.ad-row.off { background: var(--sunk); }
+.ad-who { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ad-who b { font-size: 16px; word-break: break-word; }
+.ad-who > span { font-size: 14px; color: var(--ink2); word-break: break-word; }
+.ad-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--sunk); color: var(--ink2); font-size: 13px; font-weight: 600; vertical-align: 1px; }
+.ad-tag.off { border: 1px solid var(--ink3); background: transparent; }
+.ad-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.ad-role select { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: 48px; padding: 0 36px 0 12px; border: 1px solid var(--line2); border-radius: 10px; background-color: var(--surface); font: inherit; font-size: 16px; color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23454a54' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; }
+.ad-role select:disabled { opacity: .6; }
+.ad-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 899px) {
+  .ad-body { padding: 8px 8px 24px; }
+  .ad-act { margin-left: 0; width: 100%; }
+  .ad-act .ad-role { flex: 1 1 140px; }
+  .ad-act .ad-role select { width: 100%; }
+}

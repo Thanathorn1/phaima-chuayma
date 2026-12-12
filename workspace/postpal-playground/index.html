@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostPal</title>
+  <style>
+    :root { --purple: #6b2fd6; --ink: #1d1b26; --muted: #5e5a6e; --bg: #f7f5fc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+    header { background: var(--purple); color: #fff; padding: 3rem 1.5rem; text-align: center; }
+    header h1 { margin: 0 0 .5rem; font-size: 2.5rem; }
+    header p { margin: 0 auto; max-width: 40rem; font-size: 1.15rem; opacity: .95; }
+    main { max-width: 60rem; margin: 2.5rem auto; padding: 0 1.5rem; display: grid; gap: 1.25rem;
+           grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .card { background: #fff; border: 1px solid #e2dcf2; border-radius: 14px; padding: 1.5rem; }
+    .card h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--purple); }
+    .card p { margin: 0; color: var(--muted); line-height: 1.5; }
+    footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PostPal</h1>
+    <p>Authors who post short updates from their phone lose track of what they already wrote and spend too long drafting the next post.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Find my posts</h2>
+      <p>Ask about a topic and see up to three of your own posts, newest first.</p>
+    </section>
+    <section class="card">
+      <h2>Draft a post</h2>
+      <p>Get a draft of at most 280 characters, written in your own tone, in Thai or English.</p>
+    </section>
+    <section class="card">
+      <h2>Confirm or cancel</h2>
+      <p>Nothing is published until you say yes. The agent drafts, you decide.</p>
+    </section>
+  </main>
+  <footer>PostPal is a made-up sample app for the AI for All Kiro Bootcamp. Seed data only.</footer>
+</body>
+</html>

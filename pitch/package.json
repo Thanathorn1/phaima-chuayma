@@ -1,0 +1,10 @@
+{
+  "name": "phaima-pitch",
+  "private": true,
+  "description": "ภัยมา-ช่วยมา pitch: the animated PowerPoint (npm run deck) and the 3D demo clip (npm run clip). Kiro edits the sources and reruns these.",
+  "scripts": {
+    "deck": "node deck/build_deck.cjs && node deck/animate.cjs out/phaima-pitch.pptx",
+    "clip": "node animation/record.mjs"
+  },
+  "dependencies": { "pptxgenjs": "3.12.0", "jszip": "3.10.1", "playwright-core": "1.59.1" }
+}

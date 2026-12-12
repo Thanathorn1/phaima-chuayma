@@ -1,0 +1,193 @@
+{
+ "duration": 13,
+ "fps": 30,
+ "note": "NARA REUNION EP2: windows of the shots on film time. Silent.",
+ "scenes": [
+  {
+   "id": "q1",
+   "start": 0,
+   "shot": "p1"
+  },
+  {
+   "id": "q2",
+   "start": 4.4,
+   "shot": "p2"
+  },
+  {
+   "id": "q3",
+   "start": 7.4,
+   "shot": "p3"
+  }
+ ],
+ "lines": [],
+ "subs": [],
+ "ledger": {
+  "weight_kg": 95,
+  "weight_is_fictional_new_design_assumption": true,
+  "prior_weight_found": false,
+  "age": 22,
+  "formula": "active_kcal = (MET - 1) * weight_kg * active_minutes / 60; gross metadata = MET * weight_kg * minutes / 60. Uses approximate1MET=1kcal/kg/hour convention, NOT3.5ml formula. Do not mix formulas.",
+  "display_rounding": "nearest5kcal per task; total=sumdisplayroundedtasks; prefix≈and persistentประมาณ",
+  "counter_label_th": "พลังงานเพิ่มจากการพัก (ประมาณ)",
+  "active_minutes_total": 200,
+  "raw_active_total": 449.66666666666663,
+  "display_total": 455,
+  "tasks": [
+   {
+    "id": "trash",
+    "label_th": "เก็บขยะและยกถุงไปทิ้ง",
+    "activity_code": "05040",
+    "MET": 2.5,
+    "active_minutes": 25,
+    "story_start": "09:15",
+    "story_end": "09:40",
+    "gross_kcal_raw": 98.95833333333333,
+    "active_above_rest_kcal_raw": 59.375,
+    "display_approx_kcal": 60,
+    "display_running_total": 60,
+    "proxy_note": null
+   },
+   {
+    "id": "dishes",
+    "label_th": "ล้างจาน",
+    "activity_code": "05041",
+    "MET": 2,
+    "active_minutes": 25,
+    "story_start": "10:00",
+    "story_end": "10:25",
+    "gross_kcal_raw": 79.16666666666667,
+    "active_above_rest_kcal_raw": 39.583333333333336,
+    "display_approx_kcal": 40,
+    "display_running_total": 100,
+    "proxy_note": null
+   },
+   {
+    "id": "laundry",
+    "label_th": "แยกผ้าและนำลงซัก",
+    "activity_code": "05090",
+    "MET": 2.3,
+    "active_minutes": 20,
+    "story_start": "10:45",
+    "story_end": "11:05",
+    "gross_kcal_raw": 72.83333333333331,
+    "active_above_rest_kcal_raw": 41.16666666666666,
+    "display_approx_kcal": 40,
+    "display_running_total": 140,
+    "proxy_note": null
+   },
+   {
+    "id": "desk",
+    "label_th": "เช็ดโต๊ะและชั้นวาง",
+    "activity_code": "05032",
+    "MET": 2.5,
+    "active_minutes": 20,
+    "story_start": "11:20",
+    "story_end": "11:40",
+    "gross_kcal_raw": 79.16666666666667,
+    "active_above_rest_kcal_raw": 47.5,
+    "display_approx_kcal": 50,
+    "display_running_total": 190,
+    "proxy_note": null
+   },
+   {
+    "id": "window",
+    "label_th": "เช็ดหน้าต่าง",
+    "activity_code": "05022",
+    "MET": 3.3,
+    "active_minutes": 15,
+    "story_start": "12:00",
+    "story_end": "12:15",
+    "gross_kcal_raw": 78.375,
+    "active_above_rest_kcal_raw": 54.62499999999999,
+    "display_approx_kcal": 55,
+    "display_running_total": 245,
+    "proxy_note": null
+   },
+   {
+    "id": "bed",
+    "label_th": "เปลี่ยนผ้าปูที่นอน",
+    "activity_code": "05100",
+    "MET": 3,
+    "active_minutes": 20,
+    "story_start": "13:30",
+    "story_end": "13:50",
+    "gross_kcal_raw": 95,
+    "active_above_rest_kcal_raw": 63.333333333333336,
+    "display_approx_kcal": 65,
+    "display_running_total": 310,
+    "proxy_note": null
+   },
+   {
+    "id": "sweep",
+    "label_th": "กวาดพื้นช้า ๆ",
+    "activity_code": "05011",
+    "MET": 2.3,
+    "active_minutes": 20,
+    "story_start": "14:10",
+    "story_end": "14:30",
+    "gross_kcal_raw": 72.83333333333331,
+    "active_above_rest_kcal_raw": 41.16666666666666,
+    "display_approx_kcal": 40,
+    "display_running_total": 350,
+    "proxy_note": null
+   },
+   {
+    "id": "toilet",
+    "label_th": "ขัดชักโครก",
+    "activity_code": "05131",
+    "MET": 2,
+    "active_minutes": 15,
+    "story_start": "15:00",
+    "story_end": "15:15",
+    "gross_kcal_raw": 47.5,
+    "active_above_rest_kcal_raw": 23.75,
+    "display_approx_kcal": 25,
+    "display_running_total": 375,
+    "proxy_note": "bathroom/floor light-scrub value used as a conservative proxy; no toilet-only measured value found"
+   },
+   {
+    "id": "bathroom",
+    "label_th": "ขัดอ่างและพื้นห้องน้ำ",
+    "activity_code": "05131",
+    "MET": 2,
+    "active_minutes": 20,
+    "story_start": "15:35",
+    "story_end": "15:55",
+    "gross_kcal_raw": 63.333333333333336,
+    "active_above_rest_kcal_raw": 31.666666666666668,
+    "display_approx_kcal": 30,
+    "display_running_total": 405,
+    "proxy_note": "bathroom/floor light-scrub value used as a conservative proxy; no toilet-only measured value found"
+   },
+   {
+    "id": "mop",
+    "label_th": "ถูพื้นห้องเบา ๆ",
+    "activity_code": "05023",
+    "MET": 2.5,
+    "active_minutes": 20,
+    "story_start": "16:30",
+    "story_end": "16:50",
+    "gross_kcal_raw": 79.16666666666667,
+    "active_above_rest_kcal_raw": 47.5,
+    "display_approx_kcal": 50,
+    "display_running_total": 455,
+    "proxy_note": null
+   }
+  ],
+  "exclude": [
+   "breaks",
+   "lunch",
+   "phone scrolling",
+   "machine cycles while resting",
+   "shower",
+   "untracked tasks"
+  ],
+  "no_fat_loss_or_end_weight_inference": true,
+  "sources": [
+   "https://pacompendium.com/home-activities/",
+   "https://pacompendium.com/",
+   "https://pacompendium.com/corrected-mets/"
+  ],
+  "sha256": "4c5aba0e9752e5181ad086fd5676e93821c39198e113defc0e73864ec0afb709"
+ }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- Pointing hand for the report form (guide.js, pointer.js), 3 Dec 2026. Contract: 96 x 96, transparent,
+       index finger pointing straight UP, fingertip (outer edge of the stroke) exactly at (32, 5). -->
+  <path fill="#fff7ed" stroke="#1c1d1f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M32 7.75C25.9 7.75 21 12.7 21 18.75V52C16 48 10 50 9 55C7 61 12 66 17 71L27 80V84C27 87 29 89 32 89H73C76 89 78 87 78 84V79C84 73 87 66 87 57V52C87 44 81 40 74 43C71 37 63 35 57 39C53 34 47 34 43 38V18.75C43 12.7 38.1 7.75 32 7.75Z"/>
+  <path fill="none" stroke="#1c1d1f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M43 38V51M57 39C59 42 59 46 59 51M74 43C76 46 76 50 76 54M27 80H78"/>
+</svg>

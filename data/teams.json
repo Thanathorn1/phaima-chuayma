@@ -1,0 +1,10 @@
+{
+  "_note": "SIMULATED seed data for the demo. Made-up teams, approximate Chiang Mai coordinates. No real organisations.",
+  "teams": [
+    {"id": "T1", "name": "ทีม 1 (จำลอง)", "capabilities": ["first_aid", "pickup_truck"], "status": "available", "lat": 18.7636, "lng": 98.9837},
+    {"id": "T2", "name": "ทีม 2 (จำลอง)", "capabilities": ["boat", "first_aid"], "status": "busy", "lat": 18.7374, "lng": 98.9837},
+    {"id": "T3", "name": "ทีม 3 (จำลอง)", "capabilities": ["boat", "stretcher", "first_aid"], "status": "available", "lat": 18.7537, "lng": 99.0055},
+    {"id": "T4", "name": "ทีม 4 USAR (จำลอง)", "capabilities": ["usar", "heavy_equipment", "first_aid"], "status": "available", "lat": 18.7883, "lng": 98.9853},
+    {"id": "T5", "name": "ทีม 5 (จำลอง)", "capabilities": ["usar", "first_aid"], "status": "available", "lat": 18.7700, "lng": 98.9900}
+  ]
+}

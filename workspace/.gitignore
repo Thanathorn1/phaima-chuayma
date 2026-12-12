@@ -1,0 +1,7 @@
+# Local environments and caches: recreate with `uv sync` inside each project
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*

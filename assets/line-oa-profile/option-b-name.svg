@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <rect width="640" height="640" fill="#c2410c"/>
+  <g transform="translate(320 225) scale(1.0)">
+    <path d="M0 210 C0 210 -135 95 -135 0 A135 135 0 1 1 135 0 C135 95 0 210 0 210 Z" fill="#fff"/>
+    <g fill="none" stroke="#c2410c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-62 -5 L0 -62 L62 -5"/>
+      <path d="M-46 -18 V40"/><path d="M46 -18 V40"/>
+      <path d="M-84 52 q21 -17 42 0 t42 0 t42 0 t42 0"/>
+    </g>
+  </g>
+  <text x="320" y="510" text-anchor="middle" font-family="Sukhumvit Set, Thonburi, sans-serif" font-weight="700" font-size="76" fill="#fff">ภัยมา ช่วยมา</text>
+</svg>

@@ -1,0 +1,42 @@
+/* "Reports from units" page (/command/reports). Reuses the cc- tokens and buttons from command.css. Buttons >= 48px, text >= 14px. */
+/* .cc.rp (two classes) beats the fixed-height desktop rule on .cc, so this page scrolls as a whole */
+.cc.rp { height: auto; min-height: 100dvh; overflow: visible; }
+.rp-top { position: sticky; top: 0; z-index: 20; }
+.rp-title { flex: 1 1 220px; min-width: 0; }
+.rp-actions { margin-left: auto; }
+
+.rp-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
+.rp-chip { min-height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink2); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.rp-chip b { margin-left: 4px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.rp-chip[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.rp-chip[aria-selected="true"] b { color: #fff; }
+
+.rp-msg { margin: 8px 16px 0; }
+.rp-body { padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 20px; }
+.rp-group-h { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0 10px; }
+.rp-group-h h2 { font-size: 18px; }
+
+.rp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.rp-card { align-self: start; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.rp-thumb { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 10px; background: #000; object-fit: cover; overflow: hidden; cursor: zoom-in; }
+video.rp-thumb { cursor: default; }
+.rp-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rp-note { margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.rp-expired { margin: 0; padding: 24px 8px; text-align: center; color: var(--ink3); font-size: 15px; background: var(--sunk); border-radius: 10px; }
+.rp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 14px; color: var(--ink2); }
+.rp-meta b { color: var(--ink); font-size: 15px; }
+.rp-meta time { color: var(--ink3); margin-left: auto; }
+.rp-kind { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; background: var(--sunk); font-weight: 600; }
+.rp-cap { margin: 0; font-size: 15px; line-height: 1.4; word-break: break-word; }
+
+.rp-viewer { position: fixed; inset: 0; z-index: 3000; background: rgba(0, 0, 0, .9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; cursor: zoom-out; }
+.rp-viewer img { max-width: 100%; max-height: 80dvh; object-fit: contain; border-radius: 8px; cursor: default; }
+.rp-viewer p { color: #fff; font-size: 16px; margin: 0; text-align: center; }
+.rp-close { position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .18); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+@media (max-width: 899px) {
+  .rp-filters { padding: 10px 8px 0; }
+  .rp-body { padding: 8px; }
+  .rp-msg { margin: 8px 8px 0; }
+  .rp-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}

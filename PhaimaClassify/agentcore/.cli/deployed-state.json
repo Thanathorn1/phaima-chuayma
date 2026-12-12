@@ -1,0 +1,17 @@
+{
+  "targets": {
+    "default": {
+      "resources": {
+        "runtimes": {
+          "Classify": {
+            "runtimeId": "PhaimaClassify_Classify-mzFifyCwfd",
+            "runtimeArn": "arn:aws:bedrock-agentcore:ap-southeast-1:688933421400:runtime/PhaimaClassify_Classify-mzFifyCwfd",
+            "roleArn": "arn:aws:iam::688933421400:role/AgentCore-PhaimaClassify--ApplicationAgentClassifyR-dusNTZWDgi5y"
+          }
+        },
+        "stackName": "AgentCore-PhaimaClassify-default",
+        "deployHash": "686e91578447e614"
+      }
+    }
+  }
+}

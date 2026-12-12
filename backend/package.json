@@ -1,0 +1,42 @@
+{
+  "name": "phaima-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ภัยมา-ช่วยมา (RescueLink) API — NestJS + Supabase",
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "dev": "nest start --watch",
+    "start:prod": "node dist/main.js",
+    "test": "node --test \"test/**/*.test.mts\"",
+    "e2e": "node --no-warnings --env-file=.env scripts/e2e.mjs",
+    "make-dispatcher": "node --no-warnings --env-file=.env scripts/make-operator.mjs",
+    "gen-key": "node scripts/gen-key.mjs",
+    "make-super-admin": "node --no-warnings --env-file=.env scripts/make-super-admin.mjs",
+    "make-test-unit": "node --no-warnings --env-file=.env scripts/make-test-unit.mjs",
+    "reset-test-unit": "node --no-warnings --env-file=.env scripts/reset-test-unit.mjs",
+    "cleanup-media": "node --no-warnings --env-file=.env scripts/cleanup-media.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.5.0",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.5.0",
+    "@nestjs/platform-express": "^12.5.0",
+    "@supabase/supabase-js": "^2.119.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.13",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "~6.0.2"
+  }
+}

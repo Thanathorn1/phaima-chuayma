@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>ภารกิจ · ภัยมา-ช่วยมา</title>
+<!-- Mission page for unit members without accounts (command-center R3.8). Link: /mission/?t=<token> or /mission/<token>
+     (vercel.json rewrite). The leader copies it from the unit dashboard into the unit's own LINE group.
+     Read-only, no login: the 64-hex token is the key. The reporter's phone is shown (members must call back);
+     the backend stops sending it once the job ends. Nothing on this page is logged. -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1c1d1f; --muted: #5f6368; --line: #dcdad4;
+    --brand: #c2410c; --ok: #166534; --ok-bg: #e8f5ec; --err: #b91c1c; --err-bg: #fdecec; --grey: #8a8f98;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  html, button, a { touch-action: manipulation; }
+  body { overflow-wrap: break-word; font: 17px/1.5 "IBM Plex Sans Thai", system-ui, sans-serif; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
+  main { max-width: 560px; margin: 0 auto; }
+  header { padding: 16px 0 8px; }
+  h1 { font-size: 20px; margin: 0; }
+  h2 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+  .code { color: var(--muted); font-size: 15px; margin: 2px 0 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  .headline { font-size: 21px; font-weight: 700; line-height: 1.35; margin: 0; }
+  .detail { font-size: 18px; font-weight: 600; color: var(--brand); margin: 6px 0 0; }
+  .card.done .headline { color: var(--ok); }
+  .card.done .detail { color: var(--ink); font-weight: 400; }
+  .card.problem .headline { color: var(--err); }
+  .meta { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .warn { color: var(--err); font-size: 15px; margin: 6px 0 0; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; padding: 12px 16px;
+         border-radius: 14px; font: inherit; font-size: 19px; font-weight: 700; text-decoration: none; margin-bottom: 10px; }
+  .btn svg { flex: none; }
+  .btn.nav { background: var(--brand); color: #fff; }
+  .btn.call { background: var(--ok); color: #fff; }
+  .btn.alt { background: var(--card); color: var(--ink); border: 1px solid var(--line); min-height: 48px; font-size: 16px; font-weight: 600; }
+  .row { display: flex; gap: 10px; }
+  .row .btn { flex: 1; }
+  .sub { color: var(--muted); font-size: 14px; margin: -4px 0 12px; text-align: center; }
+  #map { height: 280px; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 12px; background: #e8e6e1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: -4px 0 12px; color: var(--muted); font-size: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+  .facts li { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 15px; }
+  .facts li.vul { background: var(--err-bg); border-color: #f3c4c4; color: var(--err); font-weight: 600; }
+  .summary { font-weight: 600; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .message { white-space: pre-line; margin: 0 0 6px; overflow-wrap: anywhere; }
+  .addr { color: var(--muted); font-size: 15px; margin: 0; overflow-wrap: anywhere; }
+  .note { margin: 10px 0 0; padding: 10px 12px; background: #fff7ed; border-radius: 10px; font-size: 15px; overflow-wrap: anywhere; }
+  .sent { font-size: 19px; font-weight: 700; margin: 0; }
+  .units { list-style: none; margin: 0; padding: 0; }
+  .units li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .units li:first-child { border-top: 0; padding-top: 0; }
+  .units small { color: var(--muted); font-size: 15px; }
+  .foot { color: var(--muted); font-size: 14px; text-align: center; margin: 4px 0 0; }
+  .msg { padding: 12px 14px; border-radius: 12px; margin-bottom: 12px; background: var(--err-bg); color: var(--err); }
+  [hidden] { display: none !important; }
+  .pin { filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  /* fixed text labels on the map: nobody should have to guess what an icon means */
+  .leaflet-tooltip.map-label { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; font: 600 13px/1.4 "IBM Plex Sans Thai", system-ui, sans-serif; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.2); white-space: nowrap; }
+  .leaflet-tooltip.map-label.victim { color: #b91c1c; border-color: #f2c4c4; }
+  .leaflet-tooltip.map-label.unit { color: #9a3412; border-color: #f3c9b0; }
+  .leaflet-tooltip.map-label.route { background: #c2410c; color: #fff; border-color: #c2410c; }
+  .legend svg { flex: none; }
+  .chat { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .chat li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .chat li.st { background: #f1f5f4; border-color: #f1f5f4; }
+  .chat li.rep { border-color: #b91c1c; }
+  .chat small { display: block; color: var(--muted); font-size: 14px; }
+  .chat p { margin: 4px 0 0; font-size: 16px; white-space: pre-wrap; word-break: break-word; }
+  .chat img, .chat video { display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: 10px; margin-top: 6px; background: #000; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">ภารกิจ</h1>
+    <p class="code" id="code"></p>
+  </header>
+
+  <div class="msg" id="err" role="alert" hidden></div>
+
+  <section class="card" id="status" aria-live="polite">
+    <p class="headline" id="headline">กำลังโหลด…</p>
+    <p class="detail" id="detail" hidden></p>
+    <p class="warn" id="stale" hidden></p>
+    <p class="meta" id="updated"></p>
+  </section>
+
+  <div id="open" hidden>
+    <a class="btn nav" id="navGoogle" target="_blank" rel="noopener noreferrer" hidden>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+      นำทางไปจุดเกิดเหตุ
+    </a>
+    <div class="row">
+      <a class="btn alt" id="navLongdo" target="_blank" rel="noopener noreferrer" hidden>นำทางด้วย Longdo</a>
+    </div>
+    <a class="btn call" id="call" hidden>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+      <span id="callText">โทรหาผู้แจ้ง</span>
+    </a>
+    <p class="sub" id="callSub" hidden></p>
+    <button type="button" class="btn alt" id="share" aria-pressed="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+      <span id="shareText">แชร์ตำแหน่งของฉันให้ศูนย์</span>
+    </button>
+    <p class="sub" id="shareSt">คนที่กำลังเดินทางไปจุดเกิดเหตุกดปุ่มนี้ ศูนย์และผู้แจ้งจะเห็นว่าทีมอยู่ตรงไหน</p>
+
+    <div id="map" role="img" aria-label="แผนที่จุดเกิดเหตุและตำแหน่งหน่วย"></div>
+    <div class="legend">
+      <span><svg width="16" height="20" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43s15-14 15-26A15 15 0 0 0 2 17c0 12 15 26 15 26z" fill="#b91c1c"/><circle cx="17" cy="17" r="6" fill="#fff"/></svg>จุดเกิดเหตุ (ผู้ประสบภัย)</span>
+      <span><svg width="18" height="18" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#c2410c"/><circle cx="20" cy="20" r="6" fill="#fff"/></svg>หน่วยเรา (ตำแหน่งตอนนี้)</span>
+      <span><svg width="16" height="16" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="#1c1d1f"/><path d="M8 14l6-5 6 5M10 13v6h8v-6" fill="none" stroke="#fff" stroke-width="2.4"/></svg>ฐานของหน่วย</span>
+      <span><svg width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h20" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/></svg>เส้นทางตามถนน</span>
+    </div>
+
+    <section class="card">
+      <h2>เคส</h2>
+      <ul class="facts" id="facts"></ul>
+      <p class="summary" id="summary" hidden></p>
+      <p class="message" id="message" hidden></p>
+      <p class="addr" id="address" hidden></p>
+      <p class="note" id="note" hidden></p>
+    </section>
+
+    <section class="card" id="sentCard" hidden>
+      <h2>หน่วยเราส่งไป</h2>
+      <p class="sent" id="sent"></p>
+    </section>
+
+    <section class="card" id="othersCard" hidden>
+      <h2>หน่วยอื่นในเคสนี้</h2>
+      <ul class="units" id="others"></ul>
+    </section>
+
+    <section class="card" id="chatCard" hidden>
+      <h2>แชทเคส · รูป · วิดีโอ</h2>
+      <ol class="chat" id="chat" aria-label="แชทเคส"></ol>
+      <p class="foot" style="text-align:left">ส่งรูปหรือรายงานผ่านหัวหน้าหน่วย (หน้า /unit) · รูปจากผู้แจ้งมีกรอบแดง</p>
+    </section>
+
+    <p class="foot">เปลี่ยนสถานะงานได้ที่หัวหน้าหน่วย · ตำแหน่งที่แชร์ใช้เฉพาะงานนี้ และหยุดเองเมื่องานจบ</p>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import { readToken, missionView, hhmm } from '/mission/view.js';
+import { roadRoute, routeLabel } from '/track/route.js';
+
+const $ = (id) => document.getElementById(id);
+const POLL_MS = 15000;
+const token = readToken(location.href);
+
+function fail(text) { $('err').textContent = text; $('err').hidden = false; }
+function clearErr() { $('err').hidden = true; }
+const show = (id, value) => { $(id).textContent = value || ''; $(id).hidden = !value; };
+
+// config: a failed fetch is not kept, so the next poll asks again
+let cfgP = null;
+const getCfg = () => (cfgP ??= fetch('/api/config')
+  .then((r) => { if (!r.ok) throw new Error('config ' + r.status); return r.json(); })
+  .catch((e) => { cfgP = null; throw e; }));
+
+// map: if Leaflet did not load, the rest of the page still works
+const hasMap = typeof L !== 'undefined';
+if (!hasMap) document.querySelectorAll('#map, .legend').forEach((el) => { el.style.display = 'none'; });
+const map = hasMap ? L.map('map', { zoomControl: true, attributionControl: true }).setView([18.7883, 98.9853], 12) : null;
+const osm = () => L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+let routeKeyCfg = '';
+let lastView = null;
+if (hasMap) getCfg().then((cfg) => {
+  routeKeyCfg = cfg.longdoKey || '';
+  if (!cfg.longdoKey) { osm().addTo(map); return; }
+  const longdo = L.tileLayer('https://ms.longdo.com/mmmap/tile.php?key=' + encodeURIComponent(cfg.longdoKey) + '&proj=epsg3857&zoom={z}&x={x}&y={y}', { maxZoom: 19, attribution: '© Longdo Map' });
+  let failed = 0;
+  longdo.on('tileerror', () => { if (++failed === 3) { map.removeLayer(longdo); osm().addTo(map); } });
+  longdo.addTo(map);
+}, () => osm().addTo(map));
+
+const svgIcon = (html, size, anchor) => hasMap && L.divIcon({ className: 'pin', html, iconSize: size, iconAnchor: anchor });
+const victimIcon = svgIcon('<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 43s15-14 15-26A15 15 0 0 0 2 17c0 12 15 26 15 26z" fill="#b91c1c" stroke="#fff" stroke-width="2"/><circle cx="17" cy="17" r="6" fill="#fff"/></svg>', [34, 44], [17, 43]);
+const baseIcon = svgIcon('<svg width="28" height="28" viewBox="0 0 28 28"><rect x="1" y="1" width="26" height="26" rx="6" fill="#1c1d1f" stroke="#fff" stroke-width="2"/><path d="M8 14l6-5 6 5M10 13v6h8v-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>', [28, 28], [14, 14]);
+const unitIcon = (stale) => svgIcon(
+  `<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="${stale ? '#8a8f98' : '#c2410c'}" stroke="#fff" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff"/></svg>`,
+  [40, 40], [20, 20]);
+const layer = hasMap ? L.layerGroup().addTo(map) : null;
+let fitted = '';
+
+function draw(v) {
+  if (!hasMap) return;
+  layer.clearLayers();
+  const pts = [];
+  lastView = v;
+  const tip = (m, text, cls, dir = 'top', offset = [0, -6]) => m.bindTooltip(text, { permanent: true, direction: dir, offset, className: 'map-label ' + cls });
+  if (v.victim) { tip(L.marker([v.victim.lat, v.victim.lng], { icon: victimIcon, title: 'จุดเกิดเหตุ', zIndexOffset: 500 }).addTo(layer), 'จุดเกิดเหตุ', 'victim', 'top', [0, -40]); pts.push([v.victim.lat, v.victim.lng]); }
+  if (v.base) { tip(L.marker([v.base.lat, v.base.lng], { icon: baseIcon, title: 'ฐานของหน่วย' }).addTo(layer), 'ฐาน', 'base', 'right', [14, 0]); pts.push([v.base.lat, v.base.lng]); }
+  if (v.live) { tip(L.marker([v.live.lat, v.live.lng], { icon: unitIcon(!!v.stale), title: 'หน่วยเรา', zIndexOffset: 1000 }).addTo(layer), 'หน่วยเรา' + (v.stale ? ' (GPS ค้าง)' : ''), 'unit', 'top', [0, -20]); pts.push([v.live.lat, v.live.lng]); }
+  const from = v.live ?? v.base;
+  if (from && v.victim) {
+    // along the roads while the unit is on its way (Longdo); straight dashed line after arrival or if routing fails
+    const road = v.eta ? roadRoute(routeKeyCfg, from, v.victim, () => lastView && draw(lastView)) : null;
+    if (road) {
+      const line = L.polyline(road.latlngs, { color: '#c2410c', weight: 5, opacity: .85 }).addTo(layer);
+      const lbl = routeLabel(road.meters);
+      if (lbl) line.bindTooltip(lbl, { permanent: true, direction: 'center', className: 'map-label route' });
+    } else {
+      L.polyline([[from.lat, from.lng], [v.victim.lat, v.victim.lng]], { color: '#c2410c', weight: 4, opacity: .75, dashArray: '8 8' }).addTo(layer);
+    }
+  }
+  // fit once per set of points, so the map does not jump back while someone is looking around
+  const key = pts.length + ':' + !!v.live;
+  if (pts.length && key !== fitted) {
+    fitted = key;
+    if (pts.length === 1) map.setView(pts[0], 16); else map.fitBounds(pts, { padding: [36, 36], maxZoom: 16 });
+  }
+}
+
+const setLink = (id, href) => { const a = $(id); if (href) a.href = href; else a.removeAttribute('href'); a.hidden = !href; };
+
+function render(d) {
+  const v = missionView(d);
+  $('code').textContent = v.code ? 'รหัสเรื่อง ' + v.code : '';
+  if (v.team) $('title').textContent = 'ภารกิจ · ' + v.team;
+  $('status').classList.toggle('done', v.ended);
+  $('status').classList.toggle('problem', !!v.problem);
+  const reveal = $('open').hidden && !v.ended;
+  $('open').hidden = v.ended;
+  // the map was made while hidden (size 0): measure again and fit once it can be seen
+  if (reveal && hasMap) { map.invalidateSize(); fitted = ''; }
+  if (v.ended) {
+    stopShare('งานจบแล้ว หยุดแชร์ตำแหน่งแล้ว');
+    clearStatus();
+    $('headline').textContent = v.headline;
+    show('detail', v.detail);
+    return v;
+  }
+  $('headline').textContent = v.status || 'กำลังดำเนินการ';
+  show('detail', v.eta);
+  show('stale', v.stale);
+  $('updated').textContent = 'อัปเดตล่าสุด ' + hhmm(new Date().toISOString()) + ' · หน้านี้อัปเดตเองทุก 15 วินาที';
+
+  setLink('navGoogle', v.nav?.google);
+  setLink('navLongdo', v.nav?.longdo);
+  setLink('call', v.phone?.href);
+  $('callText').textContent = v.phone ? 'โทรหาผู้แจ้ง ' + v.phone.label : '';
+  show('callSub', v.phone && v.reporterOnBehalf ? 'ผู้แจ้งแจ้งแทนผู้ประสบภัย อาจไม่ได้อยู่ที่จุดเกิดเหตุ' : '');
+
+  const facts = $('facts'); facts.innerHTML = '';
+  const fact = (t, cls) => { const li = document.createElement('li'); li.textContent = t; if (cls) li.className = cls; facts.append(li); };
+  if (v.hazard) fact(v.hazard);
+  if (v.people) fact(v.people);
+  v.vulnerable.forEach((x) => fact(x, 'vul'));
+  facts.hidden = !facts.children.length;
+  show('summary', v.summary);
+  show('message', v.message);
+  show('address', v.address);
+  show('note', v.note ? 'หมายเหตุ: ' + v.note : '');
+  show('sent', v.sent); $('sentCard').hidden = !v.sent;
+
+  const others = $('others'); others.innerHTML = '';
+  v.others.forEach((u) => {
+    const li = document.createElement('li');
+    const b = document.createElement('b'); b.textContent = u.name; li.append(b);
+    if (u.status) { const s = document.createElement('small'); s.textContent = ' · ' + u.status; li.append(s); }
+    others.append(li);
+  });
+  $('othersCard').hidden = !v.others.length;
+  renderChat(Array.isArray(d.chat) ? d.chat : []);
+  draw(v);
+  return v;
+}
+
+// Case chat from the API (status lines, notes, photos, videos; links are signed and short-lived). Read-only here.
+// Rebuilt only when the list changes, so a playing video is not reset by the 15 s poll.
+let chatKey = '';
+function renderChat(items) {
+  const key = items.map((x) => x.id).join(',');
+  $('chatCard').hidden = !items.length;
+  if (key === chatKey) return;
+  chatKey = key;
+  const ol = $('chat'); ol.innerHTML = '';
+  const safe = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : null);
+  for (const it of items.slice(-40)) {
+    const li = document.createElement('li');
+    li.className = it.type === 'status' ? 'st' : it.by_reporter ? 'rep' : '';
+    const who = document.createElement('small');
+    who.textContent = `${it.sender || ''} · ${hhmm(it.at)}`;
+    li.append(who);
+    const url = safe(it.url);
+    if (it.type === 'photo' && url) {
+      const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noreferrer';
+      const im = document.createElement('img'); im.src = url; im.alt = it.text || 'รูปจากที่เกิดเหตุ'; im.loading = 'lazy';
+      a.append(im); li.append(a);
+    } else if (it.type === 'video' && url) {
+      const v = document.createElement('video'); v.src = url; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+      li.append(v);
+    }
+    if (it.text) { const p = document.createElement('p'); p.textContent = it.text; li.append(p); }
+    ol.append(li);
+  }
+}
+
+// ─── crew GPS: the person going to the case shares their phone's position (Film, 27 Nov 2026) ───
+// Same pace as the leader's /unit page: the newest fix every 12 s while sharing. Stops when the job ends or the
+// link stops working. Sent to the dashboard app's /api/mission-location, which checks the link token in the DB.
+const SHARE_MS = 12000;
+let share = null; // { watch, timer, fix, wake }
+function shareUi(on, text) {
+  $('share').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('shareText').textContent = on ? 'หยุดแชร์ตำแหน่ง' : 'แชร์ตำแหน่งของฉันให้ศูนย์';
+  if (text) $('shareSt').textContent = text;
+}
+function stopShare(text) {
+  if (!share) return;
+  navigator.geolocation.clearWatch(share.watch);
+  clearInterval(share.timer);
+  share.wake?.release?.().catch(() => {});
+  share = null;
+  shareUi(false, text);
+}
+async function sendFix() {
+  if (!share?.fix) return;
+  const f = share.fix;
+  try {
+    const cfg = await getCfg();
+    const r = await fetch((cfg.dashboardUrl || 'https://phaima-chuayma.vercel.app') + '/api/mission-location', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token, lat: f.lat, lng: f.lng, accuracy: f.accuracy, heading: f.heading }),
+    });
+    if (r.status === 404 || r.status === 409) return stopShare('งานนี้จบแล้ว หรือลิงก์ใช้ไม่ได้ หยุดแชร์ตำแหน่งแล้ว');
+    if (!r.ok) throw new Error('http ' + r.status);
+    shareUi(true, 'กำลังแชร์ตำแหน่งให้ศูนย์ · ส่งล่าสุด ' + hhmm(new Date().toISOString()) + ' · เปิดหน้านี้ค้างไว้ระหว่างเดินทาง');
+  } catch {
+    shareUi(true, 'ส่งตำแหน่งไม่สำเร็จชั่วคราว ระบบจะลองใหม่เอง');
+  }
+}
+$('share').addEventListener('click', async () => {
+  if (share) return stopShare('หยุดแชร์ตำแหน่งแล้ว');
+  if (!('geolocation' in navigator)) return shareUi(false, 'เครื่องนี้หาตำแหน่งไม่ได้');
+  share = { watch: null, timer: null, fix: null, wake: null };
+  shareUi(true, 'กำลังหาตำแหน่ง…');
+  share.watch = navigator.geolocation.watchPosition(
+    (p) => {
+      if (!share) return;
+      const first = !share.fix;
+      share.fix = { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy, heading: p.coords.heading };
+      if (first) sendFix();
+    },
+    (e) => stopShare(e.code === 1 ? 'ไม่ได้อนุญาตให้ใช้ตำแหน่ง เปิดสิทธิ์ตำแหน่งในการตั้งค่า แล้วกดใหม่' : 'หาตำแหน่งไม่สำเร็จ ลองกดใหม่'),
+    { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 },
+  );
+  share.timer = setInterval(sendFix, SHARE_MS);
+  try { share.wake = (await navigator.wakeLock?.request('screen')) ?? null; } catch { /* the screen may sleep: keep the page open */ }
+});
+
+let timer = null;
+let over = false; // ended or link revoked: nothing more to fetch
+let inflight = false; // coming back to the page mid-request must not start a second loop
+function clearStatus() {
+  $('status').classList.remove('problem');
+  show('detail', ''); show('stale', ''); $('updated').textContent = '';
+}
+async function load() {
+  clearTimeout(timer);
+  if (over || inflight) return;
+  inflight = true;
+  let next = POLL_MS;
+  try {
+    const cfg = await getCfg();
+    if (!cfg.apiUrl) throw new Error('config');
+    const r = await fetch(cfg.apiUrl + '/mission/' + token, { headers: { accept: 'application/json' } });
+    if (r.status === 404) {
+      over = true;
+      clearStatus();
+      $('open').hidden = true;
+      $('headline').textContent = 'ใช้ลิงก์นี้ไม่ได้';
+      return fail('ลิงก์ไม่ถูกต้อง หรือหัวหน้าหน่วยทำลิงก์ใหม่แล้ว ขอลิงก์ล่าสุดจากหัวหน้าหน่วยในกลุ่ม LINE');
+    }
+    if (r.status === 429) { next = 60000; throw new Error('busy'); }
+    if (!r.ok) throw new Error('http ' + r.status);
+    const v = render(await r.json());
+    clearErr();
+    if (v.ended) { over = true; return; } // the link stops working once the job ends
+  } catch {
+    fail('เชื่อมต่อไม่ได้ชั่วคราว ระบบจะลองใหม่อัตโนมัติ');
+  } finally {
+    inflight = false;
+  }
+  clearTimeout(timer);
+  if (!document.hidden) timer = setTimeout(load, next);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && token) load(); else clearTimeout(timer); });
+
+if (!token) { $('headline').textContent = 'ลิงก์ไม่ครบ'; fail('กรุณาเปิดจากลิงก์ภารกิจที่หัวหน้าหน่วยส่งในกลุ่ม LINE'); }
+else load();
+</script>
+</body>
+</html>

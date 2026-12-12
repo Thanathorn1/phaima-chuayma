@@ -1,0 +1,9 @@
+npm notice run npx
+npm notice run ^"supabase^" db push --remote --yes
+Target: project ภัยมา ช่วยมา (ozgolnurzkgobhwvztrd) · production
+Initialising login role...
+Confirmed by --yes: Apply 1 migration on project ภัยมา ช่วยมา (ozgolnurzkgobhwvztrd) · production
+Applying migration 20261117010000_fix_screen_case.sql...
+Finished supabase db push.
+A new version of Supabase CLI is available: v3.2.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

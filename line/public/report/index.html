@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title data-t-title>แจ้งเหตุ · ภัยมา-ช่วยมา</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1c1d1f; --muted: #5f6368; --line: #dcdad4;
+    --brand: #c2410c; --brand-ink: #fff; --ok: #166534; --ok-bg: #e8f5ec; --err: #b91c1c; --err-bg: #fdecec;
+    --focus: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  /* iOS zooms on a quick double tap; chips get tapped fast, so turn that off (pinch zoom still works). */
+  html, button, a, input, textarea { touch-action: manipulation; }
+  button { -webkit-tap-highlight-color: transparent; }
+  body { font: 17px/1.5 "IBM Plex Sans Thai", system-ui, sans-serif; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
+  main { max-width: 560px; margin: 0 auto; }
+  header { padding: 18px 0 8px; }
+  h1 { font-size: 22px; margin: 0; }
+  .hot { margin: 10px 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--err-bg); color: var(--err); font-size: 15px; }
+  .hot a { color: inherit; font-weight: 700; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  h2 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; margin-right: 8px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .seg button, .chip, .btn, .step button {
+    min-height: 52px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink);
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .btn { width: 100%; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-size: 19px; min-height: 60px; }
+  .btn:disabled { opacity: .55; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  #map { height: 260px; border-radius: 12px; margin-top: 10px; border: 1px solid var(--line); }
+  .hint { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
+  textarea, input[type=tel] { width: 100%; font: inherit; padding: 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+  textarea { min-height: 110px; resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { min-height: 44px; padding: 0 14px; font-weight: 400; }
+  .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .chip[aria-pressed="true"] { font-weight: 600; }
+  /* Tabs over the chips: one menu shown at a time, picks in every menu are kept. */
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 12px; padding: 4px; background: var(--bg); border-radius: 12px; }
+  .tabs button { position: relative; white-space: nowrap; min-height: 44px; padding: 0 4px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .tabs .count { position: absolute; top: -6px; right: -2px; display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--brand); color: #fff; font-size: 12px; line-height: 1; }
+  .tabs .count:empty { display: none; }
+  .picked { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .picked b { color: var(--ink); font-weight: 600; }
+  .ic { width: 20px; height: 20px; vertical-align: -4px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .done-ic { width: 56px; height: 56px; fill: none; stroke: var(--ok); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .warn { color: var(--err); font-weight: 600; }
+  .step input { width: 80px; text-align: center; font: inherit; font-size: 22px; font-weight: 700; min-height: 52px; border: 2px solid var(--line); border-radius: 12px; }
+  .step { display: flex; align-items: center; gap: 12px; }
+  .step button { width: 56px; font-size: 24px; }
+  .step output { min-width: 48px; text-align: center; font-size: 22px; font-weight: 700; }
+  .msg { padding: 12px 14px; border-radius: 12px; margin: 12px 0; display: none; }
+  .msg.err { display: block; background: var(--err-bg); color: var(--err); }
+  .msg.info { display: block; background: #eef3f8; color: #1f3a5a; }
+  body.finding main > :not(header):not(#mine) { display: none; }
+  .done { text-align: center; padding: 32px 16px; }
+  .done .big { font-size: 26px; font-weight: 700; color: var(--ok); margin: 8px 0; }
+  .done .ref { font-size: 15px; color: var(--muted); }
+  .done .track { display: grid; place-items: center; margin: 16px 0; text-decoration: none; background: var(--ink); border-color: var(--ink); color: #fff; }
+  [hidden] { display: none !important; }
+  .search .row { display: flex; gap: 8px; }
+  .search input { flex: 1; min-width: 0; font: inherit; padding: 12px; min-height: 52px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+  .search .row button { min-height: 52px; padding: 0 18px; border-radius: 12px; border: 2px solid var(--ink); background: var(--ink); color: #fff; font: inherit; font-weight: 600; }
+  #results { display: grid; gap: 6px; margin-top: 8px; }
+  #results button { text-align: left; min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.35; }
+  #results .note { color: var(--muted); font-size: 15px; }
+  .files { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .files li { display: flex; align-items: center; gap: 10px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; }
+  .files img, .files .vid { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: #222; color: #fff; display: grid; place-items: center; font-size: 13px; flex: none; }
+  .files .nm { flex: 1; min-width: 0; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .files button { min-height: 48px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--line); background: #fff; font: inherit; font-size: 15px; }
+</style>
+<link rel="stylesheet" href="guide.css">
+<script src="/i18n.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1 data-t>แจ้งเหตุ ขอความช่วยเหลือ</h1>
+    <button type="button" class="guide-open" id="guideBtn"><img src="hand.svg" alt="" width="28" height="28"><span data-t>ช่วยบอกวิธีกรอกทีละขั้น</span></button>
+    <div class="hot"><span data-t>อันตรายถึงชีวิตตอนนี้ โทร</span> <a href="tel:1669">1669</a> <span data-t>หรือ</span> <a href="tel:1784">1784</a> <span data-t>ได้ทันที · ระบบนี้ช่วยประสานทีมกู้ภัย ไม่ได้แทนสายด่วน</span></div>
+  </header>
+  <div class="msg" id="mine" role="status"></div>
+
+  <form id="f" novalidate>
+    <section>
+      <h2><span class="n">1</span><span data-t>ใครต้องการความช่วยเหลือ</span></h2>
+      <div class="seg" id="who" role="group" data-t-aria aria-label="ผู้แจ้ง">
+        <button data-t type="button" data-who="self" aria-pressed="false">ตัวฉันเอง</button>
+        <button data-t type="button" data-who="on_behalf" aria-pressed="false">แจ้งแทนคนอื่น</button>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span><span data-t>ตำแหน่งผู้ประสบภัย</span></h2>
+      <button type="button" class="btn" id="gps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t>ใช้ตำแหน่งที่ฉันอยู่ตอนนี้</span></button>
+      <div class="search">
+        <label data-t for="q" class="hint" style="display:block;margin:12px 0 6px">หรือค้นหา: ชื่อสถานที่ · พิกัด (เช่น 18.7883, 98.9853) · ลิงก์ Google Maps</label>
+        <div class="row">
+          <input type="search" id="q" enterkeyhint="search" autocomplete="off" data-t-ph placeholder="เช่น วัดป่าแดด เชียงใหม่">
+          <button data-t type="button" id="qbtn">ค้นหา</button>
+        </div>
+        <div id="results" role="listbox" data-t-aria aria-label="ผลการค้นหา"></div>
+      </div>
+      <div id="map" role="application" data-t-aria aria-label="แผนที่ ลากหมุดไปที่ผู้ประสบภัย"></div>
+      <p class="hint" id="where" data-t>แตะแผนที่หรือลากหมุดไปที่ <b>ผู้ประสบภัย</b> (ถ้าแจ้งแทน ไม่ใช่ตำแหน่งของคุณ)</p>
+    </section>
+
+    <!-- Chips: data-g = group, data-k = key in lib/needs.js (labels must match, see test/needs.test.js).
+         data-one = pick one in that group (water level, evacuate or stay); tap again to clear.
+         Tabs only change which chips are shown: picks in every tab are kept and sent together. -->
+    <section>
+      <h2><span class="n">3</span><span data-t>เกิดอะไรขึ้น</span></h2>
+      <textarea id="message" maxlength="1400" data-t-ph placeholder="เล่าสั้น ๆ หรือแตะเลือกด้านล่าง เช่น ยายติดเตียงอยู่ชั้นล่าง น้ำยังขึ้น"></textarea>
+      <div id="voice" style="margin-top:14px"></div>
+      <div class="tabs" role="tablist" data-t-aria aria-label="หมวดตัวเลือก">
+        <button type="button" role="tab" id="tab-situation" data-tab="situation" aria-controls="panel-situation" aria-selected="true"><span data-t>เกิดเหตุ</span><span class="count"></span></button>
+        <button type="button" role="tab" id="tab-need" data-tab="need" aria-controls="panel-need" aria-selected="false"><span data-t>ต้องการ</span><span class="count"></span></button>
+        <button type="button" role="tab" id="tab-people" data-tab="people" aria-controls="panel-people" aria-selected="false"><span data-t>คนในบ้าน</span><span class="count"></span></button>
+        <button type="button" role="tab" id="tab-hazards" data-tab="hazards" aria-controls="panel-hazards" aria-selected="false"><span data-t>อันตราย</span><span class="count"></span></button>
+      </div>
+      <div class="chips" role="tabpanel" id="panel-situation" aria-labelledby="tab-situation">
+          <button data-t type="button" class="chip" data-g="situation" data-k="flood" aria-pressed="false">น้ำท่วม</button>
+          <button data-t type="button" class="chip" data-g="situation" data-k="rising" aria-pressed="false">น้ำกำลังขึ้น</button>
+          <button data-t type="button" class="chip" data-g="situation" data-k="trapped" aria-pressed="false">ติดอยู่ออกไม่ได้</button>
+          <button data-t type="button" class="chip" data-g="situation" data-k="no_power" aria-pressed="false">ไม่มีไฟฟ้า</button>
+          <button data-t type="button" class="chip" data-g="situation" data-k="low_battery" aria-pressed="false">แบตใกล้หมด/สัญญาณไม่ดี</button>
+          <button data-t type="button" class="chip" data-g="water" data-k="ankle" data-one aria-pressed="false">น้ำถึงข้อเท้า</button>
+          <button data-t type="button" class="chip" data-g="water" data-k="knee" data-one aria-pressed="false">น้ำถึงเข่า</button>
+          <button data-t type="button" class="chip" data-g="water" data-k="waist" data-one aria-pressed="false">น้ำถึงเอว</button>
+          <button data-t type="button" class="chip" data-g="water" data-k="chest" data-one aria-pressed="false">น้ำถึงอก</button>
+          <button data-t type="button" class="chip" data-g="water" data-k="roof" data-one aria-pressed="false">น้ำถึงหลังคา</button>
+      </div>
+      <div class="chips" role="tabpanel" id="panel-need" aria-labelledby="tab-need" hidden>
+          <button data-t type="button" class="chip" data-g="help" data-k="evacuate" data-one aria-pressed="false">อยากอพยพออก</button>
+          <button data-t type="button" class="chip" data-g="help" data-k="stay" data-one aria-pressed="false">ไม่อพยพ ขอแค่ของ</button>
+          <button data-t type="button" class="chip" data-g="supplies" data-k="food" aria-pressed="false">อาหาร</button>
+          <button data-t type="button" class="chip" data-g="supplies" data-k="drink" aria-pressed="false">น้ำดื่ม</button>
+          <button data-t type="button" class="chip" data-g="supplies" data-k="medicine" aria-pressed="false">ยาประจำตัว</button>
+          <button data-t type="button" class="chip" data-g="supplies" data-k="baby" aria-pressed="false">นมผง/ผ้าอ้อม</button>
+          <button data-t type="button" class="chip" data-g="supplies" data-k="light" aria-pressed="false">ไฟฉาย/พาวเวอร์แบงก์</button>
+          <button data-t type="button" class="chip" data-g="supplies" data-k="clothes" aria-pressed="false">เสื้อผ้าแห้ง/ผ้าห่ม</button>
+      </div>
+      <div class="chips" role="tabpanel" id="panel-people" aria-labelledby="tab-people" hidden>
+          <button data-t type="button" class="chip" data-g="people" data-k="elderly" aria-pressed="false">ผู้สูงอายุ</button>
+          <button data-t type="button" class="chip" data-g="people" data-k="bedridden" aria-pressed="false">ติดเตียง</button>
+          <button data-t type="button" class="chip" data-g="people" data-k="child" aria-pressed="false">เด็กเล็ก</button>
+          <button data-t type="button" class="chip" data-g="people" data-k="pregnant" aria-pressed="false">คนท้อง</button>
+          <button data-t type="button" class="chip" data-g="people" data-k="disabled" aria-pressed="false">ผู้พิการ</button>
+          <button data-t type="button" class="chip" data-g="people" data-k="injured" aria-pressed="false">มีคนบาดเจ็บ</button>
+          <button data-t type="button" class="chip" data-g="people" data-k="patient" aria-pressed="false">ผู้ป่วย/ใช้ออกซิเจน</button>
+          <button data-t type="button" class="chip" data-g="people" data-k="pets" aria-pressed="false">มีสัตว์เลี้ยง</button>
+      </div>
+      <div class="chips" role="tabpanel" id="panel-hazards" aria-labelledby="tab-hazards" hidden>
+          <button data-t type="button" class="chip" data-g="hazards" data-k="snake" aria-pressed="false">งู/สัตว์มีพิษ</button>
+          <button data-t type="button" class="chip" data-g="hazards" data-k="electric" aria-pressed="false">ไฟฟ้ารั่ว/สายไฟลงน้ำ</button>
+          <button data-t type="button" class="chip" data-g="hazards" data-k="current" aria-pressed="false">น้ำไหลเชี่ยว</button>
+          <button data-t type="button" class="chip" data-g="hazards" data-k="road_cut" aria-pressed="false">ทางถูกตัด รถเข้าไม่ได้</button>
+          <button data-t type="button" class="chip" data-g="hazards" data-k="collapse" aria-pressed="false">บ้านเสี่ยงพัง</button>
+      </div>
+      <p class="picked" id="picked" hidden></p>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span><span data-t>จำนวนคน (ถ้าทราบ)</span></h2>
+      <div class="step">
+        <button type="button" id="minus" data-t-aria aria-label="ลด">−</button>
+        <input type="text" id="people" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="–" data-t-aria aria-label="จำนวนคน">
+        <button type="button" id="plus" data-t-aria aria-label="เพิ่ม">+</button>
+      </div>
+    </section>
+
+    <section>
+      <h2><label for="phone"><span class="n">5</span><span data-t>เบอร์โทรของคุณ</span></label></h2>
+      <input type="tel" id="phone" inputmode="numeric" pattern="0[0-9]{8,9}" maxlength="10" autocomplete="tel" placeholder="0812345678" required aria-required="true" aria-describedby="phone-hint">
+      <p data-t class="hint" id="phone-hint">จำเป็น · ทีมกู้ภัยจะโทรหาเบอร์นี้ก่อนออกไปช่วย ใช้เพื่อการนี้เท่านั้น</p>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span><span data-t>รูป / วิดีโอ (ไม่บังคับ)</span></h2>
+      <p data-t class="hint" style="margin-top:0">ช่วยให้ทีมกู้ภัยเห็นสภาพจริง เช่น ระดับน้ำ ทางเข้าบ้าน · สูงสุด 5 ไฟล์ · วิดีโอสั้นไม่เกิน 30 วินาที</p>
+      <div class="seg">
+        <button type="button" id="pickCam"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t>ถ่ายรูป/วิดีโอ</span></button>
+        <button type="button" id="pickFile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span data-t>เลือกจากเครื่อง</span></button>
+      </div>
+      <input type="file" id="fileCam" accept="image/*,video/*" capture="environment" hidden>
+      <input type="file" id="fileAny" accept="image/*,video/*" multiple hidden>
+      <ul class="files" id="files" data-t-aria aria-label="ไฟล์ที่จะส่ง"></ul>
+    </section>
+
+    <div class="msg" id="err" role="alert"></div>
+    <button data-t type="submit" class="btn primary" id="send">ส่งเรื่องให้ทีมกู้ภัย</button>
+  </form>
+
+  <div class="done" id="done" hidden>
+    <svg class="done-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 24.5l7 7 13-14"/></svg>
+    <div data-t class="big">รับเรื่องแล้ว</div>
+    <p data-t>ทีมกู้ภัยเห็นเรื่องนี้แล้ว เมื่อมีทีมรับเรื่อง ระบบจะแจ้งในแชท LINE</p>
+    <p class="ref" id="ref"></p>
+    <p class="msg info" id="upMsg" role="status" hidden></p>
+    <a data-t class="btn track" id="track" hidden>ดูว่าทีมกู้ภัยถึงไหนแล้ว</a>
+    <div class="hot"><span data-t>ถ้าอาการแย่ลง โทร</span> <a href="tel:1669">1669</a> / <a href="tel:1784">1784</a> <span data-t>ได้ทันที</span></div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(() => {
+  // Two doors into this form: the bot's chat button adds `t` to the link; the rich menu opens it as a LIFF app
+  // (no `t`) and the page signs in with LINE to get one (see signInWithLine below).
+  let token = new URLSearchParams(location.search).get('t') || '';
+  const cfgP = fetch('/api/config').then((r) => r.json()).catch(() => ({}));
+  const $ = (id) => document.getElementById(id);
+  // Thai / English (/i18n.js): T() returns the English text when the reporter picked English, else the Thai as written.
+  const T = (th, p) => (window.I18N ? I18N.t(th, p) : th);
+  const state = { who: null, lat: null, lng: null, people: null };
+
+  // 1. who
+  document.querySelectorAll('[data-who]').forEach((b) => b.addEventListener('click', () => {
+    state.who = b.dataset.who;
+    document.querySelectorAll('[data-who]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+
+  // 2. map (Chiang Mai by default)
+  const map = L.map('map', { zoomControl: true }).setView([18.7883, 98.9853], 12);
+  // Base map: Longdo (Thai streets, sois, places). Same z/x/y grid as OpenStreetMap, which stays as the fallback.
+  const osm = () => L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
+  cfgP.then((cfg) => {
+    if (!cfg.longdoKey) { osm().addTo(map); return; }
+    const longdo = L.tileLayer('https://ms.longdo.com/mmmap/tile.php?key=' + encodeURIComponent(cfg.longdoKey) + '&proj=epsg3857&zoom={z}&x={x}&y={y}', { maxZoom: 19, attribution: '© Longdo Map' });
+    let failed = 0;
+    longdo.on('tileerror', () => { if (++failed === 3) { map.removeLayer(longdo); osm().addTo(map); } });
+    longdo.addTo(map);
+  });
+  let pin = null;
+  const setPin = (lat, lng, zoom) => {
+    state.lat = +lat.toFixed(6); state.lng = +lng.toFixed(6);
+    if (!pin) { pin = L.marker([lat, lng], { draggable: true }).addTo(map); pin.on('dragend', () => { const p = pin.getLatLng(); setPin(p.lat, p.lng); }); }
+    else pin.setLatLng([lat, lng]);
+    if (zoom) map.setView([lat, lng], zoom);
+    showWhere();
+    $('err').className = 'msg';
+    window.dispatchEvent(new CustomEvent('report-pin')); // guide.js moves on to the next step
+  };
+  // after a pin, the hint shows the coordinates (no longer the Thai text i18n.js translates)
+  function showWhere() { const w = $('where'); w.removeAttribute('data-t'); w.textContent = T('ปักหมุดแล้ว ({lat}, {lng}) · ลากหมุดเพื่อแก้ตำแหน่ง', { lat: state.lat, lng: state.lng }); }
+  map.on('click', (e) => setPin(e.latlng.lat, e.latlng.lng));
+  const gpsLabel = $('gps').querySelector('span');
+  $('gps').addEventListener('click', () => {
+    if (!navigator.geolocation) return showErr('อุปกรณ์นี้หาตำแหน่งไม่ได้ กรุณาแตะแผนที่');
+    gpsLabel.textContent = T('กำลังหาตำแหน่ง…');
+    navigator.geolocation.getCurrentPosition(
+      (p) => { setPin(p.coords.latitude, p.coords.longitude, 17); gpsLabel.textContent = T('ใช้ตำแหน่งที่ฉันอยู่ตอนนี้'); },
+      () => { gpsLabel.textContent = T('ใช้ตำแหน่งที่ฉันอยู่ตอนนี้'); showErr('หาตำแหน่งไม่ได้ กรุณาอนุญาตตำแหน่ง หรือแตะแผนที่เอง'); },
+      { enableHighAccuracy: true, timeout: 15000 },
+    );
+  });
+
+  // 2b. search: place name, pasted coordinates or a Google Maps link
+  const results = $('results');
+  const note = (t, warn) => { results.innerHTML = ''; const p = document.createElement('div'); p.className = warn ? 'note warn' : 'note'; p.textContent = T(t); results.append(p); };
+  async function search() {
+    const q = $('q').value.trim();
+    if (q.length < 2) return note('พิมพ์ชื่อสถานที่ พิกัด หรือวางลิงก์ Google Maps');
+    note('กำลังค้นหา…');
+    try {
+      const c = map.getCenter();
+      const r = await fetch('/api/geo?q=' + encodeURIComponent(q) + '&lat=' + c.lat.toFixed(4) + '&lng=' + c.lng.toFixed(4));
+      const d = await r.json();
+      results.innerHTML = '';
+      if (!d.results || !d.results.length) return note(d.error || 'ไม่พบ');
+      if (d.approx && d.results.length > 1 && d.error) { note(d.error, true); }
+      if (d.results.length === 1) {
+        const x = d.results[0]; setPin(x.lat, x.lng, d.approx ? 15 : 17);
+        note(T(d.approx ? '{name} · ไม่พบเลขที่บ้าน กรุณาลากหมุดไปที่บ้านผู้ประสบภัย' : 'ปักหมุดแล้ว: {name} · ลากหมุดเพื่อปรับให้ตรงจุด', { name: x.name }));
+        return;
+      }
+      if (!(d.approx && d.results.length > 1)) results.innerHTML = '';
+      d.results.forEach((x) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = x.name + (x.km !== undefined ? ' (' + T('{km} กม.', { km: x.km }) + ')' : '');
+        b.addEventListener('click', () => { setPin(x.lat, x.lng, d.approx ? 16 : 17); note(T(d.approx ? 'ตำแหน่งโดยประมาณ: {name} · ลากหมุดไปที่ผู้ประสบภัยให้ตรงจุด' : 'ปักหมุดแล้ว: {name} · ลากหมุดไปที่ผู้ประสบภัยให้ตรงจุด', { name: x.name })); });
+        results.append(b);
+      });
+    } catch { note('ค้นหาไม่ได้ตอนนี้ กรุณาแตะแผนที่หรือวางพิกัดแทน'); }
+  }
+  $('qbtn').addEventListener('click', search);
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); search(); } });
+
+  // 3. chips: tap to add, tap again to remove. data-one chips (water level, evacuate/stay) keep one per group.
+  // Tabs only switch which chips are shown; picks in every tab stay. Only keys are sent: the server writes
+  // the Thai lines the team reads (lib/needs.js).
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => {
+      x.setAttribute('aria-selected', String(x === t));
+      $('panel-' + x.dataset.tab).hidden = x !== t;
+    });
+  }));
+  const showPicked = () => {
+    tabs.forEach((t) => {
+      const n = $('panel-' + t.dataset.tab).querySelectorAll('.chip[aria-pressed="true"]').length;
+      t.querySelector('.count').textContent = n || '';
+    });
+    const words = [...document.querySelectorAll('.chip[aria-pressed="true"]')].map((c) => c.textContent);
+    $('picked').hidden = !words.length;
+    $('picked').innerHTML = '';
+    if (words.length) { const b = document.createElement('b'); b.textContent = words.join(', '); $('picked').append(T('เลือกแล้ว: '), b); }
+  };
+  document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
+    const on = c.getAttribute('aria-pressed') !== 'true';
+    if (on && c.hasAttribute('data-one')) {
+      document.querySelectorAll(`.chip[data-g="${c.dataset.g}"]`).forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    }
+    c.setAttribute('aria-pressed', String(on));
+    showPicked();
+  }));
+  const pickedNeeds = () => {
+    const out = {};
+    document.querySelectorAll('.chip[aria-pressed="true"]').forEach((c) => { (out[c.dataset.g] ||= []).push(c.dataset.k); });
+    return out;
+  };
+
+  // 4. people: type a number or use − / +
+  const peopleBox = $('people');
+  const showPeople = () => { peopleBox.value = state.people ?? ''; };
+  peopleBox.addEventListener('input', () => {
+    const v = peopleBox.value.replace(/\D/g, '').slice(0, 3);
+    peopleBox.value = v;
+    state.people = v ? Math.min(Math.max(parseInt(v, 10), 1), 500) : null;
+  });
+  peopleBox.addEventListener('blur', showPeople);
+  $('plus').addEventListener('click', () => { state.people = Math.min((state.people ?? 0) + 1, 500); showPeople(); });
+  $('minus').addEventListener('click', () => { state.people = state.people && state.people > 1 ? state.people - 1 : null; showPeople(); });
+  // phone: digits only, Thai numbers are 9-10 digits starting with 0
+  $('phone').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
+  // Remember the number on this phone only, so the next report needs no typing.
+  try { const saved = localStorage.getItem('reportPhone'); if (saved && /^0\d{8,9}$/.test(saved)) $('phone').value = saved; } catch {}
+
+  // 6. photos / videos (optional). Photos are shrunk on the phone (1600 px JPEG, drops EXIF/GPS); videos ≤ 25 MB.
+  // Sent after the report straight to the backend with the case's tracking token (backend FRONTEND_GUIDE §8d).
+  const MAX_FILES = 5, MB = 1024 * 1024, VIDEO_MAX = 25 * MB, PHOTO_MAX = 10 * MB;
+  const picked = [];
+  const kindOf = (f) => (/^image\//.test(f.type) ? 'photo' : /^video\//.test(f.type) || /\.(mov|mp4|3gp)$/i.test(f.name) ? 'video' : null);
+  function renderFiles() {
+    const ul = $('files'); ul.innerHTML = '';
+    picked.forEach((f, i) => {
+      const li = document.createElement('li');
+      if (kindOf(f) === 'photo') { const im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(f); li.append(im); }
+      else { const v = document.createElement('span'); v.className = 'vid'; v.textContent = T('วิดีโอ'); li.append(v); }
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = `${f.name || T('ไฟล์')} · ${(f.size / MB).toFixed(1)} MB`; li.append(nm);
+      const rm = document.createElement('button'); rm.type = 'button'; rm.textContent = T('เอาออก');
+      rm.addEventListener('click', () => { picked.splice(i, 1); renderFiles(); }); li.append(rm);
+      ul.append(li);
+    });
+  }
+  function addFiles(list) {
+    for (const f of Array.from(list || [])) {
+      const k = kindOf(f);
+      if (!k) { showErr('ส่งได้เฉพาะรูปหรือวิดีโอ'); continue; }
+      if (k === 'video' && f.size > VIDEO_MAX) { showErr('วิดีโอใหญ่เกิน 25 MB กรุณาถ่ายสั้น ๆ ไม่เกิน 30 วินาที'); continue; }
+      if (picked.length >= MAX_FILES) { showErr('ส่งได้สูงสุด 5 ไฟล์'); break; }
+      picked.push(f);
+    }
+    renderFiles();
+  }
+  $('pickCam').addEventListener('click', () => $('fileCam').click());
+  $('pickFile').addEventListener('click', () => $('fileAny').click());
+  for (const id of ['fileCam', 'fileAny']) $(id).addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+
+  async function shrink(file) {
+    try {
+      const bmp = await createImageBitmap(file);
+      const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const b = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.8));
+      return b && b.size < file.size ? b : file;
+    } catch { return file; }
+  }
+  async function uploadOne(api, tok, f) {
+    const kind = kindOf(f);
+    const blob = kind === 'photo' ? await shrink(f) : f;
+    if (kind === 'photo' && blob.size > PHOTO_MAX) throw new Error('big');
+    const type = kind === 'photo' ? (blob === f ? (f.type || 'image/jpeg') : 'image/jpeg') : (f.type || (/\.mov$/i.test(f.name) ? 'video/quicktime' : 'video/mp4'));
+    const s = await fetch(`${api}/track/${tok}/media`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind, content_type: type, size_bytes: blob.size }) });
+    const sd = await s.json().catch(() => ({}));
+    if (!s.ok || !sd.upload) throw new Error(sd.code || 'start');
+    const p = await fetch(sd.upload.url, { method: 'PUT', headers: sd.upload.headers, body: blob });
+    if (!p.ok) throw new Error('put');
+    const dn = await fetch(`${api}/track/${tok}/media/${sd.media.id}/done`, { method: 'POST' });
+    if (!dn.ok) throw new Error('done');
+  }
+  async function uploadAll(tok) {
+    const msg = $('upMsg'); msg.hidden = false; msg.className = 'msg info';
+    const cfg = await cfgP; const api = cfg.apiUrl;
+    if (!api) { msg.textContent = T('ส่งรูปไม่ได้ตอนนี้ ส่งรูป/วิดีโอในแชท LINE แทนได้'); return; }
+    let ok = 0;
+    for (const [i, f] of picked.entries()) {
+      msg.textContent = T('กำลังส่งรูป/วิดีโอ {i}/{n}… อย่าเพิ่งปิดหน้านี้', { i: i + 1, n: picked.length });
+      try { await uploadOne(api, tok, f); ok++; } catch {}
+    }
+    msg.textContent = ok === picked.length
+      ? T('ส่งรูป/วิดีโอแล้ว {ok} ไฟล์ ทีมกู้ภัยเห็นแล้ว', { ok })
+      : T('ส่งรูป/วิดีโอได้ {ok} จาก {n} ไฟล์ · ไฟล์ที่เหลือส่งในแชท LINE ได้', { ok, n: picked.length });
+    if (ok !== picked.length) msg.className = 'msg err';
+  }
+
+  // messages (ours and the server's) are written in Thai; T() shows the English one when there is one
+  function showErr(m) { const e = $('err'); e.dataset.th = m; e.textContent = T(m); e.className = 'msg err'; e.scrollIntoView({ block: 'center' }); }
+
+  const NO_LINK = 'เปิดฟอร์มไม่สำเร็จ กรุณากดปุ่ม "แจ้งเหตุ" ในเมนูแชท LINE หรือพิมพ์ข้อความในแชทเพื่อรับลิงก์ใหม่';
+  const LIFF_SDK = 'https://static.line-scdn.net/liff/edge/versions/2.31.2/sdk.js';
+  const loadScript = (src) => new Promise((ok, fail) => {
+    const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+  });
+  // LIFF door: LINE vouches for who is reporting. The ID token goes to our server, which checks it with LINE and
+  // returns the same opaque `t` the chat button uses; the LINE user id never reaches this page.
+  async function signInWithLine() {
+    const cfg = await cfgP;
+    if (!cfg.liffId) return showErr(NO_LINK);
+    await loadScript(LIFF_SDK);
+    await liff.init({ liffId: cfg.liffId });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    // A login saved before the openid scope existed has no ID token: sign in again, once (no loop).
+    if (!liff.getIDToken()) {
+      let tried = '1';
+      try { tried = sessionStorage.getItem('liffRelogin') || ''; sessionStorage.setItem('liffRelogin', '1'); } catch {}
+      if (tried) return showErr(NO_LINK);
+      liff.logout(); liff.login({ redirectUri: location.href }); return;
+    }
+    const r = await fetch('/api/session', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id_token: liff.getIDToken() }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.t) return showErr(d.error || NO_LINK);
+    token = d.t;
+    window.dispatchEvent(new CustomEvent('report-token', { detail: token }));
+  }
+  const ready = token ? Promise.resolve() : signInWithLine().catch(() => showErr(NO_LINK));
+
+  // Rich menu "ติดตามความช่วยเหลือ" = this same LIFF app with ?my=1 (one tap): after sign-in, jump to the tracking page of
+  // the user's latest case. No case yet: say so and show the form. LIFF may hand the query over inside liff.state.
+  const q = new URLSearchParams(location.search);
+  const wantMine = q.get('my') === '1' || /(^|[?&])my=1(&|$)/.test(decodeURIComponent(q.get('liff.state') || ''));
+  if (wantMine) {
+    const box = $('mine');
+    document.body.classList.add('finding');
+    box.className = 'msg info';
+    box.textContent = T('กำลังเปิดเรื่องที่คุณแจ้งไว้…');
+    const show = (text) => { document.body.classList.remove('finding'); box.className = 'msg info'; box.textContent = text; };
+    ready.then(async () => {
+      if (!token) return show(T('เปิดเรื่องของคุณไม่สำเร็จ กรุณากดเมนู "ติดตามความช่วยเหลือ" อีกครั้ง'));
+      try {
+        const r = await fetch('/api/my-case', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: token }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && /^https:\/\//.test(d.track_url || '')) { location.replace(d.track_url); return; }
+        show(T(d.error || 'ยังไม่มีเรื่องที่ติดตามได้') + T(' · ถ้าต้องการความช่วยเหลือ แจ้งเหตุได้ด้านล่าง'));
+      } catch {
+        show(T('เชื่อมต่อไม่ได้ชั่วคราว ลองใหม่อีกครั้ง · ถ้าต้องการความช่วยเหลือ แจ้งเหตุได้ด้านล่าง'));
+      }
+    });
+  }
+
+  // switching language redraws what the page wrote itself (pages' fixed text is redone by i18n.js)
+  window.addEventListener('langchange', () => {
+    showPicked(); renderFiles();
+    if (state.lat !== null) showWhere();
+    if ($('err').className.includes('err')) $('err').textContent = T($('err').dataset.th || '');
+  });
+
+  $('f').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    $('err').className = 'msg';
+    if (!token) { await ready; if (!token) return showErr(NO_LINK); }
+    if (!state.who) return showErr('กรุณาเลือกว่าแจ้งให้ตัวเองหรือแจ้งแทนคนอื่น');
+    if (state.lat === null) return showErr('กรุณาปักหมุดตำแหน่งผู้ประสบภัย');
+    const needs = pickedNeeds();
+    if ($('message').value.trim().length < 3 && !Object.keys(needs).length) return showErr('กรุณาแตะเลือกสิ่งที่เกิดขึ้น หรือเล่าสั้น ๆ');
+    const ph = $('phone').value;
+    if (!ph) { $('phone').focus(); return showErr('กรุณาใส่เบอร์โทรติดต่อกลับ ทีมกู้ภัยต้องโทรหาได้'); }
+    if (!/^0\d{8,9}$/.test(ph)) { $('phone').focus(); return showErr('เบอร์โทรไม่ครบ ใส่ 9–10 หลัก ขึ้นต้นด้วย 0'); }
+    const btn = $('send'); btn.disabled = true; btn.textContent = T('กำลังส่ง…');
+    try {
+      const r = await fetch('/api/report', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ t: token, reporter_type: state.who, lat: state.lat, lng: state.lng, message: $('message').value, needs, people: state.people, phone: $('phone').value }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'ส่งไม่สำเร็จ ลองอีกครั้ง');
+      try { localStorage.setItem('reportPhone', ph); } catch {}
+      $('f').hidden = true; $('done').hidden = false;
+      if (d.ref) $('ref').textContent = T('รหัสเรื่อง {ref}', { ref: d.ref });
+      if (typeof d.track_url === 'string' && d.track_url.startsWith('https://')) { $('track').href = d.track_url; $('track').hidden = false; }
+      window.scrollTo(0, 0);
+      // the case exists now: send the photos/videos (a failure here never undoes the report)
+      if (picked.length && /^[0-9a-f]{64}$/.test(d.media_token || '')) uploadAll(d.media_token);
+    } catch (e) {
+      showErr(e.message);
+      btn.disabled = false; btn.textContent = T('ส่งเรื่องให้ทีมกู้ภัย');
+    }
+  });
+})();
+</script>
+<script type="module" src="voice.js"></script>
+<script type="module" src="guide.js"></script>
+</body>
+</html>

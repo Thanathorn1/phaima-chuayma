@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #121218 !important;
+  --color-text: #e4e4ed !important;
+  --react-pdf-text-layer: 1 !important;
+  --highlight-bg-color: #b400aa !important;
+  --highlight-selected-bg-color: #006400 !important;
+  --react-pdf-annotation-layer: 1 !important;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>") !important;
+  --input-focus-border-color: Highlight !important;
+  --input-focus-outline: 1px solid Canvas !important;
+  --input-unfocused-border-color: transparent !important;
+  --input-disabled-border-color: transparent !important;
+  --input-hover-border-color: black !important;
+  --link-outline: none !important;
+  --qs-data-categorical-01: #6366f1 !important;
+  --qs-data-categorical-06: #0284c7 !important;
+  --qs-data-categorical-10: #f9a8d4 !important;
+  --flow-size-overview-canvas-min-height: 480px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #1a1a24 !important;
+  --color-navbar-fg: #e4e4ed !important;
+  --color-navbar-divider: #ffffff1f !important;
+  --color-leftnav-bg: #1a1a24 !important;
+  --color-bg-chat-view: #121218 !important;
+  --color-bg-secondary: #1a1a24 !important;
+  --color-bg-tertiary: #1e1e2a !important;
+  --color-bg-hover: #2a2a38 !important;
+  --color-surface: #1e1e2a !important;
+  --color-surface-hover: #2a2a38 !important;
+  --color-surface-active: #353546 !important;
+  --color-border: #ffffff1f !important;
+  --color-border-light: #ffffff0f !important;
+  --color-border-strong: #3a3a4e !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #8575ff !important;
+  --color-primary-dark: #4200db !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-hover-border: #4200db !important;
+  --color-nav-icon-active: #8575ff !important;
+  --color-nav-hover-border: #8575ff !important;
+  --color-primary-alpha-3: color-mix(in srgb, #8575ff 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #8575ff 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #8575ff 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #8575ff 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #8575ff 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #8575ff 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #8575ff 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #8575ff 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #8575ff 25%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --color-focus-ring: #8575ff !important;
+  --color-sidebar-hover: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #8575ff 12%, #121218) !important;
+  --block-hover-outline: 1px dashed color-mix(in srgb, #8575ff 50%, transparent) !important;
+  --block-selected-outline: 1px solid #8575ff !important;
+  --block-selection-outline-offset: 2px !important;
+  --block-selected-halo: 0 0 8px color-mix(in srgb, #8575ff 40%, transparent) !important;
+  --color-accent: #8575ff !important;
+  --color-accent-foreground: #8575ff !important;
+  --color-accent-dark: #4200db !important;
+  --color-accent-light: color-mix(in srgb, #8575ff 15%, transparent) !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #8575ff !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: color-mix(in srgb, #8575ff 35%, transparent) !important;
+  --color-primary-bg-solid: #1a1530 !important;
+  --color-user-bubble: #333843 !important;
+  --color-user-bubble-text: #e4e4ed !important;
+  --color-text-secondary: #a0a0b4 !important;
+  --color-text-tertiary: #8a8a9a !important;
+  --color-text-muted: #8a8a9a !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #4ade80 !important;
+  --color-success-dark: #00802f !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #1c2c22 !important;
+  --color-success-border: #0e3d1c !important;
+  --color-success-foreground: #4ade80 !important;
+  --color-success-dark-foreground: #00802f !important;
+  --color-success-text: #4ade80 !important;
+  --color-error: #ff6b6b !important;
+  --color-error-dark: #db0000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #3b1a24 !important;
+  --color-error-bg: #3b1a24 !important;
+  --color-error-border: #5e1a24 !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #ff6b6b !important;
+  --color-error-dark-foreground: #db0000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #ff6b6b !important;
+  --color-warning: #fbbf24 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #3d3520 !important;
+  --color-warning-border: #5e4a1a !important;
+  --color-warning-foreground: #fbbf24 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #60a5fa !important;
+  --color-info-dark: #006ce0 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #1a2a42 !important;
+  --color-info-border: #0f3d6e !important;
+  --color-info-foreground: #60a5fa !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #000000b3 !important;
+  --color-shadow: #0000004d !important;
+  --color-hover: #ffffff0d !important;
+  --color-tooltip-bg: #1e1e2af2 !important;
+  --color-tooltip-text: #e4e4ed !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #ff6b6b !important;
+  --color-voice-red-dark: #db0000 !important;
+  --color-voice-amber: #fbbf24 !important;
+  --color-voice-purple-glow: #8575ff66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0003 !important;
+  --shadow-md: 0 4px 12px #0000004d !important;
+  --shadow-lg: 0 4px 16px 4px #0006, 0 2px 6px 1px #0006 !important;
+  --color-success-bg-solid: #1a3d28 !important;
+  --color-error-bg-solid: #4a2028 !important;
+  --color-error-border-solid: #5e1a24 !important;
+  --color-warning-bg-solid: #4a3a1e !important;
+  --color-warning-text: #fbbf24 !important;
+  --color-info-bg-solid: #1a3050 !important;
+  --color-info-bg-solid-alt: #222240 !important;
+  --color-info-text: #60a5fa !important;
+  --color-info-text-alt: #818cf8 !important;
+  --color-emerald: #34d399 !important;
+  --color-teal: #5eead4 !important;
+  --color-code-bg: #1e1e2a !important;
+  --color-code-header-bg: #252535 !important;
+  --color-code-text: #e4e4ed !important;
+  --color-code-border: #2e2e3e !important;
+  --color-code-muted: #6e6e82 !important;
+  --color-inline-code-bg: #1e1e2a !important;
+  --color-inline-code-text: #e4e4ed !important;
+  --color-inline-code-border: #2e2e3e !important;
+  --color-scrollbar-thumb: #3a3a4e !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #6366f1 !important;
+  --qs-data-cat-02: #f59e0b !important;
+  --qs-data-cat-03: #06b6d4 !important;
+  --qs-data-cat-04: #a78bfa !important;
+  --qs-data-cat-05: #22c55e !important;
+  --qs-data-cat-06: #0284c7 !important;
+  --qs-data-cat-07: #e879f9 !important;
+  --qs-data-cat-08: #a3e635 !important;
+  --qs-data-cat-09: #60a5fa !important;
+  --qs-data-cat-10: #f9a8d4 !important;
+  --qs-data-cat-11: #f97316 !important;
+  --qs-data-cat-12: #5eead4 !important;
+  --qs-data-cat-other: #a3a3a3 !important;
+  --qs-content: #06080b !important;
+  --qs-main: #06080b !important;
+  --qs-primary-foreground: #f9f9fb !important;
+  --qs-secondary-foreground: #b4b4bb !important;
+  --qs-tertiary-foreground: #8a8a9a !important;
+  --qs-placeholder-foreground: #b4b4bb !important;
+  --qs-divider: #333843 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #656871 !important;
+  --qs-neutral-gray-50: #1e1e2a !important;
+  --qs-tertiary-background: #1e1e2a !important;
+  --qs-action-hover: #1b232d !important;
+  --qs-primary-default: #8575ff !important;
+  --qs-primary-dark: #d2ccff !important;
+  --qs-primary-medium: #b2a8ff !important;
+  --qs-primary-light: #1b0051 !important;
+  --qs-primary-inverse: #06080b !important;
+  --qs-success-default: #2bb534 !important;
+  --qs-success-dark: #aeffa8 !important;
+  --qs-success-light: #001708 !important;
+  --qs-error-default: #ff7a7a !important;
+  --qs-error-dark: #ffe0e0 !important;
+  --qs-warning-default: #ffe347 !important;
+  --qs-warning-dark: #fffbbd !important;
+  --qs-warning-light: #271a00 !important;
+  --qs-info-default: #42b4ff !important;
+  --qs-info-dark: #b8e7ff !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #1b0051 !important;
+  --qs-action-disabled: #1b232d !important;
+  --qs-active-border: #8575ff !important;
+  --qs-application-navbar: #8575ff !important;
+  --qs-application-navbar-dark: #d2ccff !important;
+  --qs-application-navbar-foreground: #06080b !important;
+  --qs-application-navbar-light: #1b0051 !important;
+  --qs-automation-dark: #ffccf8 !important;
+  --qs-automation-default: #ff57e9 !important;
+  --qs-automation-light: #1a0015 !important;
+  --qs-automation-medium: #d600ba !important;
+  --qs-automation-soft: #660052 !important;
+  --qs-avatar-blue-bg: #000e23 !important;
+  --qs-avatar-blue-fg: #b8e7ff !important;
+  --qs-avatar-fuchsia-bg: #19001d !important;
+  --qs-avatar-fuchsia-fg: #f8c7ff !important;
+  --qs-avatar-green-bg: #001708 !important;
+  --qs-avatar-green-fg: #aeffa8 !important;
+  --qs-avatar-neutral-bg: #333843 !important;
+  --qs-avatar-neutral-fg: #f9f9fb !important;
+  --qs-avatar-orange-bg: #2b0a00 !important;
+  --qs-avatar-orange-fg: #ffc0ad !important;
+  --qs-avatar-pink-bg: #1a0015 !important;
+  --qs-avatar-pink-fg: #ffccf8 !important;
+  --qs-avatar-primary-bg: #1b0051 !important;
+  --qs-avatar-primary-fg: #d2ccff !important;
+  --qs-avatar-red-bg: #370000 !important;
+  --qs-avatar-red-fg: #ffe0e0 !important;
+  --qs-avatar-violet-bg: #180030 !important;
+  --qs-avatar-violet-fg: #e8d1ff !important;
+  --qs-avatar-yellow-bg: #271a00 !important;
+  --qs-avatar-yellow-fg: #fffbbd !important;
+  --qs-brand: #06080b !important;
+  --qs-brand-foreground: #f9f9fb !important;
+  --qs-brand-navbar: #f9f9fb !important;
+  --qs-brand-navbar-dark: #fff !important;
+  --qs-brand-navbar-foreground: #06080b !important;
+  --qs-brand-navbar-light: #333843 !important;
+  --qs-coachmark: #42b4ff !important;
+  --qs-connection-dark: #ffc0ad !important;
+  --qs-connection-default: #ff6a3d !important;
+  --qs-connection-light: #2b0a00 !important;
+  --qs-connection-soft: #661800 !important;
+  --qs-content-inverse: #dedee3 !important;
+  --qs-content-inverse-active: #f9f9fb !important;
+  --qs-contrast-foreground: #f9f9fb !important;
+  --qs-data-categorical-02: #f59e0b !important;
+  --qs-data-categorical-03: #06b6d4 !important;
+  --qs-data-categorical-04: #a78bfa !important;
+  --qs-data-categorical-05: #22c55e !important;
+  --qs-data-categorical-07: #e879f9 !important;
+  --qs-data-categorical-08: #a3e635 !important;
+  --qs-data-categorical-09: #60a5fa !important;
+  --qs-data-categorical-11: #f97316 !important;
+  --qs-data-categorical-12: #5eead4 !important;
+  --qs-data-categorical-other: #a3a3a3 !important;
+  --qs-data-divergent-negative: #fb923c !important;
+  --qs-data-divergent-positive: #818cf8 !important;
+  --qs-data-divergent-red-green-negative: #f87171 !important;
+  --qs-data-divergent-red-green-positive: #4ade80 !important;
+  --qs-data-missing: #404040 !important;
+  --qs-data-sentiment-neutral: #a3a3a3 !important;
+  --qs-data-sentiment-warning: #ffe347 !important;
+  --qs-data-sequential-duochromatic-high: #6366f1 !important;
+  --qs-data-sequential-duochromatic-low: #ddd6fe !important;
+  --qs-data-sequential-monochromatic-high: #818cf8 !important;
+  --qs-default-badge: #656871 !important;
+  --qs-default-badge-dot: #b4b4bb !important;
+  --qs-dimension: #8575ff !important;
+  --qs-dimension-experimental: #8575ff !important;
+  --qs-dimension-experimental-foreground: #8575ff !important;
+  --qs-dimension-foreground: #06080b !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #333843 !important;
+  --qs-disabled-foreground: #656871 !important;
+  --qs-divider-light: #1b232d !important;
+  --qs-error-active-border: #ff7a7a !important;
+  --qs-error-border: #370000 !important;
+  --qs-error-foreground: #ff7a7a !important;
+  --qs-error-inverse: #06080b !important;
+  --qs-error-light: #370000 !important;
+  --qs-error-medium: #ff9e9e !important;
+  --qs-error-soft: #700000 !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #06080b, transparent 60%) !important;
+  --qs-hover-border: #dedee3 !important;
+  --qs-info-inverse: #06080b !important;
+  --qs-info-light: #000e23 !important;
+  --qs-info-medium: #75cfff !important;
+  --qs-info-soft: #002a66 !important;
+  --qs-insight-dark: #f8c7ff !important;
+  --qs-insight-default: #ec70ff !important;
+  --qs-insight-light: #19001d !important;
+  --qs-insight-soft: #590066 !important;
+  --qs-main-foreground: #f9f9fb !important;
+  --qs-main-secondary-foreground: #b4b4bb !important;
+  --qs-measure: #2bb534 !important;
+  --qs-measure-experimental: #ffe347 !important;
+  --qs-measure-experimental-foreground: #ffe347 !important;
+  --qs-measure-foreground: #06080b !important;
+  --qs-neutral-black: #fff !important;
+  --qs-neutral-dark: #dedee3 !important;
+  --qs-neutral-deep: #b4b4bb !important;
+  --qs-neutral-default: #333843 !important;
+  --qs-neutral-light: #1b232d !important;
+  --qs-neutral-lightest: #131920 !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #f9f9fb !important;
+  --qs-neutral-white: #06080b !important;
+  --qs-overlay: color-mix(in srgb, #f9f9fb, transparent 50%) !important;
+  --qs-primary-inverse-foreground: #06080b !important;
+  --qs-primary-soft: #35009e !important;
+  --qs-secondary: #333843 !important;
+  --qs-secondary-dark: #656871 !important;
+  --qs-secondary-light: #1b232d !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #06080b !important;
+  --qs-success-medium: #62ff57 !important;
+  --qs-success-soft: #00471e !important;
+  --qs-tag-default: #333843 !important;
+  --qs-tag-soft-border: #656871 !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #e8d1ff !important;
+  --qs-visualization-default: #bf80ff !important;
+  --qs-visualization-light: #180030 !important;
+  --qs-visualization-soft: #45008a !important;
+  --qs-warning-experimental: #ffe347 !important;
+  --qs-warning-experimental-light: #271a00 !important;
+  --qs-warning-experimental-light-foreground: #271a00 !important;
+  --qs-warning-inverse: #fffbbd !important;
+  --qs-warning-medium: #fef571 !important;
+  --qs-warning-soft: #855900 !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ภัยมา-ช่วยมา (RescueLink)</title>
+<meta name="description" content="แพลตฟอร์มประสานงานกู้ภัยฉุกเฉินขับเคลื่อนด้วย AI สำหรับทุกภัยพิบัติ — ภัยอะไรก็แจ้งได้ ช่องทางไหนก็ถึง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8FAFC;--card:#FFFFFF;--fg:#020617;--fg2:#334155;--muted:#475569;--subtle:#64748B;
+  --border:#E2E8F0;--soft:#F1F5F9;--primary:#0F172A;--on-primary:#FFFFFF;
+  --accent:#0369A1;--accent-soft:#E0F2FE;--danger:#DC2626;--danger-soft:#FEE2E2;
+  --warn:#B45309;--warn-soft:#FEF3C7;--ok:#15803D;--ok-soft:#DCFCE7;
+  --flood:#0369A1;--quake:#92400E;--fire:#C2410C;--slide:#4D7C0F;--storm:#0F766E;
+  --line:#047A3A;--chat:#C7D7EE;--ring:#0369A1;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.06);
+  --radius:14px;--maxw:1040px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1220;--card:#111A2E;--fg:#F1F5F9;--fg2:#CBD5E1;--muted:#A3B1C6;--subtle:#8A99AF;
+  --border:#22304A;--soft:#16213A;--primary:#E2E8F0;--on-primary:#0B1220;
+  --accent:#38BDF8;--accent-soft:#0C2A40;--danger:#F87171;--danger-soft:#3A1418;
+  --warn:#FBBF24;--warn-soft:#33260A;--ok:#4ADE80;--ok-soft:#0F2E1C;
+  --flood:#38BDF8;--quake:#F59E0B;--fire:#FB923C;--slide:#A3E635;--storm:#2DD4BF;
+  --chat:#1E3150;--ring:#38BDF8;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1220;--card:#111A2E;--fg:#F1F5F9;--fg2:#CBD5E1;--muted:#A3B1C6;--subtle:#8A99AF;
+  --border:#22304A;--soft:#16213A;--primary:#E2E8F0;--on-primary:#0B1220;
+  --accent:#38BDF8;--accent-soft:#0C2A40;--danger:#F87171;--danger-soft:#3A1418;
+  --warn:#FBBF24;--warn-soft:#33260A;--ok:#4ADE80;--ok-soft:#0F2E1C;
+  --flood:#38BDF8;--quake:#F59E0B;--fire:#FB923C;--slide:#A3E635;--storm:#2DD4BF;
+  --chat:#1E3150;--ring:#38BDF8;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--fg);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-48px;background:var(--primary);color:var(--on-primary);padding:8px 14px;border-radius:8px;z-index:100;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.ico{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top-in{max-width:var(--maxw);margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--fg);text-decoration:none;white-space:nowrap}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:#DC2626;color:#fff;display:grid;place-items:center}
+.brand-mark .ico{width:18px;height:18px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px;white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{background:var(--soft);color:var(--fg)}
+
+/* Layout */
+main{display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+section{padding:72px 0;border-bottom:1px solid var(--border)}
+section:nth-of-type(even){background:var(--card)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.02em;margin-bottom:10px}
+h1,h2,h3{color:var(--fg);line-height:1.35}
+h2{font-size:clamp(24px,3.2vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:18px;font-weight:600;margin:28px 0 12px}
+.lead{font-size:17px;color:var(--fg2);max-width:720px;margin-bottom:28px}
+p{color:var(--fg2);margin-bottom:12px}
+.small{font-size:14px;color:var(--muted)}
+.src{font-size:13px;color:var(--subtle);margin-top:20px}
+
+/* Hero */
+.hero{padding:80px 0 64px;background:var(--primary);color:var(--on-primary);border-bottom:none}
+section.hero{background:radial-gradient(1200px 400px at 85% -10%,rgba(56,189,248,.18),transparent 60%),#0F172A;color:#F8FAFC}
+.hero .eyebrow{color:#7DD3FC}
+.hero h1{color:#fff;font-size:clamp(36px,6vw,60px);font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.hero .en{font-size:20px;color:#94A3B8;font-weight:500;margin-bottom:22px}
+.tagline{font-size:clamp(20px,2.6vw,26px);font-weight:600;color:#FDE68A;margin-bottom:14px}
+.hero p{color:#CBD5E1;max-width:680px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#E2E8F0}
+.chip .ico{width:16px;height:16px}
+.pillar{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(253,230,138,.12);color:#FDE68A;font-size:14px;font-weight:600;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font-size:30px;font-weight:700;color:#fff;line-height:1.2}
+.stat span{font-size:13px;color:#94A3B8}
+
+/* Cards & grids */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+section:nth-of-type(even) .card{background:var(--bg)}
+.card h4{font-size:16px;font-weight:600;color:var(--fg);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card p{font-size:15px;margin:0}
+.icon-box{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px;background:var(--accent-soft);color:var(--accent)}
+.tag{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.7}
+.t-must{background:var(--danger-soft);color:var(--danger)}
+.t-should{background:var(--warn-soft);color:var(--warn)}
+.t-could{background:var(--ok-soft);color:var(--ok)}
+.t-info{background:var(--accent-soft);color:var(--accent)}
+.callout{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:14px 16px;font-size:15px;color:var(--fg2);margin:18px 0;border:1px solid var(--border);background:var(--soft)}
+.callout .ico{margin-top:3px;color:var(--accent)}
+.callout.warn{background:var(--warn-soft);border-color:transparent}
+.callout.warn .ico{color:var(--warn)}
+.callout strong{color:var(--fg)}
+
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card);margin:8px 0 4px}
+section:nth-of-type(even) .tw{background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:12px 14px;background:var(--soft);border-bottom:1px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--fg2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td strong{color:var(--fg)}
+.danger-t{color:var(--danger);font-weight:600}
+
+/* Problems list */
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pitem{display:flex;gap:14px;align-items:flex-start}
+.pitem .icon-box{margin:0;background:var(--danger-soft);color:var(--danger)}
+.pitem h4{margin-bottom:2px}
+
+/* Hazard tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--fg2);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.tab:hover{border-color:var(--hz,var(--accent))}
+.tab[aria-selected="true"]{background:var(--hz,var(--accent));border-color:var(--hz,var(--accent));color:#fff}
+:root[data-theme="dark"] .tab[aria-selected="true"]{color:#0B1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab[aria-selected="true"]{color:#0B1220}}
+.hz-flood{--hz:var(--flood)}.hz-quake{--hz:var(--quake)}.hz-fire{--hz:var(--fire)}.hz-slide{--hz:var(--slide)}.hz-storm{--hz:var(--storm)}
+.panel{border:1px solid var(--border);border-top:4px solid var(--hz,var(--accent));border-radius:var(--radius);background:var(--card);padding:22px;box-shadow:var(--shadow)}
+section:nth-of-type(even) .panel{background:var(--bg)}
+.panel + .panel{margin-top:14px}
+.js .panel + .panel{margin-top:0}
+.panel-h{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:var(--fg);margin-bottom:16px}
+.panel-h .ico{color:var(--hz);width:24px;height:24px}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.kv dt{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.kv dd{font-size:15px;color:var(--fg)}
+
+/* Pipeline */
+.pipe{display:grid;gap:10px;counter-reset:l}
+.layer{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+section:nth-of-type(even) .layer{background:var(--bg)}
+.layer .n{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.layer .n .ico{width:26px;height:26px}
+.layer h4{font-size:16px;font-weight:600;color:var(--fg);margin-bottom:4px}
+.layer h4 small{font-weight:500;color:var(--subtle);font-size:13px;margin-right:6px}
+.layer p{font-size:15px;margin-bottom:6px}
+.layer .tech{font-size:13px;color:var(--muted)}
+.layer .tech b{color:var(--fg2);font-weight:600}
+.principle{margin-top:18px;background:var(--primary);color:var(--on-primary);border-radius:var(--radius);padding:22px}
+.principle b{display:block;font-size:20px;margin-bottom:6px}
+.principle p{color:inherit;opacity:.85;margin:0;font-size:15px}
+
+/* Score bars */
+.score{display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:minmax(160px,1.3fr) 2fr 48px;gap:12px;align-items:center;font-size:15px}
+.bar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.srow .num{text-align:right;font-weight:600;color:var(--fg)}
+
+/* Mockup */
+.mock{display:grid;grid-template-columns:1fr 48px 1fr;gap:16px;align-items:center}
+.chat{background:var(--chat);border-radius:18px;padding:16px}
+.chat-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--fg2);margin-bottom:12px}
+.bub{background:var(--card);border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:15px;color:var(--fg);margin-bottom:10px;max-width:94%}
+.bub .fw{display:block;font-size:12px;color:var(--subtle);margin-bottom:2px}
+.bub.bot{background:var(--line);color:#fff;border-radius:16px 4px 16px 16px;margin-left:auto}
+.arw{display:grid;place-items:center;color:var(--warn)}
+.arw .ico{width:32px;height:32px}
+.case{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.case-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#B91C1C;color:#fff;font-weight:600}
+.case-h .sc{background:#fff;color:#B91C1C;border-radius:999px;padding:2px 12px;font-weight:700}
+.case-b{padding:6px 16px}
+.case-b .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
+.case-b .row:last-child{border-bottom:none}
+.case-b .k{color:var(--muted)}
+.case-b .v{color:var(--fg);text-align:right}
+.case-f{background:var(--soft);padding:12px 16px;font-size:14px;color:var(--fg2);border-top:1px solid var(--border);display:flex;gap:10px}
+.case-f .ico{color:var(--ok);margin-top:2px}
+
+/* Demo steps */
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+section:nth-of-type(even) .step{background:var(--bg)}
+.step .badge{width:40px;height:40px;border-radius:999px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:700}
+.step h4{font-size:17px;font-weight:600;color:var(--fg);margin-bottom:4px}
+.step p{font-size:15px;margin-bottom:6px}
+.step q{display:block;font-size:15px;font-weight:600;color:var(--accent);quotes:"“" "”"}
+.step .time{font-size:13px;color:var(--subtle);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.step .time .ico{width:16px;height:16px}
+
+/* Timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--border)}
+.ti{position:relative;padding:0 0 22px}
+.ti::before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:999px;background:var(--card);border:3px solid var(--accent)}
+.ti b{display:block;font-size:13px;color:var(--accent);font-weight:600}
+.ti span{color:var(--fg);font-weight:500}
+.ti small{display:block;color:var(--muted);font-size:14px}
+
+/* Closing */
+.closing{background:#0F172A;color:#F8FAFC;text-align:center;padding:72px 0;border:none}
+section.closing{background:#0F172A}
+.closing h2{color:#fff}
+.closing .tagline{margin-bottom:8px}
+.closing p{color:#94A3B8;margin:0 auto}
+
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  section{padding:52px 0}
+  .g2,.g3,.plist,.kv{grid-template-columns:1fr}
+  .mock{grid-template-columns:1fr}
+  .arw{transform:rotate(90deg)}
+  .step{grid-template-columns:auto 1fr}
+  .step .time{grid-column:2}
+  .srow{grid-template-columns:1fr 48px}
+  .srow .bar{grid-column:1 / -1;grid-row:2}
+  .layer{grid-template-columns:44px 1fr;padding:16px}
+  .layer .n{width:44px;height:44px}
+  .brand-name{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.top{position:static}.skip{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"></path></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path><path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path><path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4M12 17h.01"></path></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9M7.8 4.7a6.14 6.14 0 0 0-.8 7.5M16.2 4.8c2 2 2.26 5.11.8 7.47M19.1 1.9a9.96 9.96 0 0 1 0 14.1M9.5 18h5M8 22l4-11 4 11"></path><circle cx="12" cy="9" r="2"></circle></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"></path></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M17 6.1H3M21 12.1H3M15.1 18H3"></path></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62A10 10 0 1 0 21.31 8.35M16.24 7.76A6 6 0 1 0 8.23 16.67M12 18h.01M17.99 11.66A6 6 0 0 1 15.77 16.67"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></symbol>
+    <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M5 12.86a10 10 0 0 1 5.17-2.69M19 12.86a10 10 0 0 0-2-1.52M2 8.82a15 15 0 0 1 4.18-2.64M22 8.82a15 15 0 0 0-11.29-3.76M2 2l20 20"></path></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04"></path></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"></path></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"></path></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect x="2" y="6" width="20" height="14" rx="2"></rect></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"></path></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="ภัยมา-ช่วยมา หน้าแรก"><span class="brand-mark"><svg class="ico"><use href="#i-life"></use></svg></span><span class="brand-name">ภัยมา-ช่วยมา</span></a>
+    <nav class="nav" aria-label="สารบัญ">
+      <a href="#problem">ปัญหา</a>
+      <a href="#hazard">Hazard Profile</a>
+      <a href="#pipeline">AI Pipeline</a>
+      <a href="#preview">ตัวอย่าง</a>
+      <a href="#demo">เดโม</a>
+      <a href="#compete">คู่แข่ง</a>
+      <a href="#tech">เทคนิค</a>
+      <a href="#scope">Scope</a>
+      <a href="#success">ตัวชี้วัด</a>
+      <a href="#true">ต่อยอดกับ True</a>
+      <a href="#business">ธุรกิจ</a>
+      <a href="#roadmap">แผนงาน</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">AI FOR ALL Hackathon</div>
+    <div><span class="pillar"><svg class="ico"><use href="#i-users"></use></svg>6. Resilient Communities</span></div>
+    <h1>ภัยมา-ช่วยมา</h1>
+    <div class="en">RescueLink</div>
+    <div class="tagline">ภัยอะไรก็แจ้งได้ ช่องทางไหนก็ถึง</div>
+    <p>แพลตฟอร์มประสานงานกู้ภัยขับเคลื่อนด้วย AI ที่รวมคำขอช่วยเหลือซึ่งซ้ำ สับสน และไม่ครบ จาก LINE เว็บ SMS และโทรศัพท์ ให้เป็นคิวเดียวที่จัดลำดับแล้ว แล้วส่งถึงทีมที่มีอุปกรณ์ตรงกับภัย พร้อมเหตุผลที่ตรวจสอบได้</p>
+    <div class="chips" aria-label="ภัยที่รองรับ">
+      <span class="chip"><svg class="ico"><use href="#i-waves"></use></svg>น้ำท่วม</span>
+      <span class="chip"><svg class="ico"><use href="#i-building"></use></svg>แผ่นดินไหว / ตึกถล่ม</span>
+      <span class="chip"><svg class="ico"><use href="#i-flame"></use></svg>ไฟป่า / หมอกควัน</span>
+      <span class="chip"><svg class="ico"><use href="#i-mountain"></use></svg>ดินถล่ม / น้ำป่า</span>
+      <span class="chip"><svg class="ico"><use href="#i-wind"></use></svg>พายุ</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="num">4M+</b><span>ผู้ได้รับผลกระทบจากน้ำท่วม (ต.ค. 2026)</span></div>
+      <div class="stat"><b class="num">50</b><span>จังหวัดน้ำท่วม (ต.ค. 2026)</span></div>
+      <div class="stat"><b class="num">145+</b><span>ผู้เสียชีวิต น้ำท่วมภาคใต้ (พ.ย. 2025)</span></div>
+      <div class="stat"><b class="num">5</b><span>ภัยในระบบเดียว ด้วย Hazard Profile</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROBLEM ========== -->
+<section id="problem">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-alert"></use></svg>1 — Problem</div>
+    <h2>ประเทศไทยเจอภัยพิบัติหลายรูปแบบทุกปี</h2>
+    <p class="lead">ภาคเหนือเจอทั้งน้ำท่วม ดินถล่ม และไฟป่าในปีเดียวกัน แต่เครื่องมือประสานงานส่วนใหญ่ถูกสร้างแยกตามภัย หรือไม่มีเลย</p>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">ภัย</th><th scope="col">เหตุการณ์</th><th scope="col">ความรุนแรง</th></tr></thead>
+      <tbody>
+        <tr><td><strong>น้ำท่วม</strong></td><td>ภาคใต้ (พ.ย. 2025)</td><td><span class="danger-t">ผู้เสียชีวิตอย่างน้อย 145 คน</span> (สงขลาอย่างน้อย 110) ณ 28 พ.ย. 2025</td></tr>
+        <tr><td><strong>น้ำท่วม</strong></td><td>กรุงเทพฯ และ 20 จังหวัด (ก.ย. 2026)</td><td><span class="danger-t">ผู้เสียชีวิต 40 คน</span>; ผู้ได้รับผลกระทบ 978,112+ คน; ความเสียหาย ฿11,000 ล้าน+</td></tr>
+        <tr><td><strong>น้ำท่วม</strong></td><td>ทั่วประเทศ 50 จังหวัด (ต.ค. 2026)</td><td>ผู้ได้รับผลกระทบ 4 ล้าน+ คน; ความเสียหาย ฿16,720 ล้าน</td></tr>
+        <tr><td><strong>แผ่นดินไหว</strong></td><td>แผ่นดินไหวเมียนมา (มี.ค. 2025)</td><td>อาคาร สตง. ที่กำลังก่อสร้างในกรุงเทพฯ ถล่ม; วันแรกเสียชีวิต 10 สูญหาย 101</td></tr>
+        <tr><td><strong>น้ำท่วม + ดินถล่ม</strong></td><td>เชียงราย/แม่สาย และเชียงใหม่ (ก.ย.–ต.ค. 2024)</td><td>น้ำท่วมแม่สายลึก ~1 เมตร; ดินถล่มภาคเหนือเสียชีวิต 6 คน</td></tr>
+        <tr><td><strong>ไฟป่า / หมอกควัน</strong></td><td>ภาคเหนือ ทุกปีช่วง ก.พ.–เม.ย.</td><td>PM2.5 ที่ปายบางจุดเกิน 900 µg/m³ (2026)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">ตัวเลขแต่ละแถวเป็นของเหตุการณ์นั้น ๆ ไม่ได้นำมาบวกรวม เพราะช่วงเวลาและพื้นที่อาจซ้อนกัน</p>
+
+    <h3>ปัญหาการประสานงาน — เหมือนกันทุกภัย</h3>
+    <div class="plist">
+      <div class="pitem"><div class="icon-box"><svg class="ico"><use href="#i-text"></use></svg></div><div><h4>ข้อมูลไร้โครงสร้าง</h4><p class="small">คำขอกระจายบน Facebook, LINE groups, X และสายด่วน ไม่มีตำแหน่ง จมหายในกระแส</p></div></div>
+      <div class="pitem"><div class="icon-box"><svg class="ico"><use href="#i-pin"></use></svg></div><div><h4>คนแจ้งกับคนประสบภัยเป็นคนละคน</h4><p class="small">ลูกหลานต่างจังหวัดโพสต์แทนพ่อแม่ ตำแหน่งที่ได้จึงเป็นของคนแจ้ง</p></div></div>
+      <div class="pitem"><div class="icon-box"><svg class="ico"><use href="#i-merge"></use></svg></div><div><h4>เคสซ้ำซ้อนมหาศาล</h4><p class="small">เรื่องเดียวกันถูกโพสต์ 3–4 ครั้ง ทีมไปเคสเดิมซ้ำ</p></div></div>
+      <div class="pitem"><div class="icon-box"><svg class="ico"><use href="#i-clock"></use></svg></div><div><h4>ไม่มีการจัดลำดับ</h4><p class="small">มาก่อนได้ก่อน คนติดใต้ซากรอนานเท่ากับเคสที่ไม่เร่งด่วน</p></div></div>
+      <div class="pitem"><div class="icon-box"><svg class="ico"><use href="#i-route"></use></svg></div><div><h4>ทีมกู้ภัยจัดการตัวเอง</h4><p class="small">ทีมที่มีอุปกรณ์ถูกต้อง (เรือ, ทีมค้นหา) อาจไม่เห็นเคส</p></div></div>
+      <div class="pitem"><div class="icon-box"><svg class="ico"><use href="#i-monitor"></use></svg></div><div><h4>ผู้บริหารได้ข้อมูลช้า</h4><p class="small">รายงานทำด้วยมือ ตัดสินใจจากข้อมูลเก่า</p></div></div>
+    </div>
+    <p class="src">Sources: Reuters/AP (<a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2025/11/29/death-toll-from-floods-in-thailand-reaches-145-as-receding-water-reveals-widespread-damage">The Star</a>), NBC News, Nation Thailand, WeatherNews, Red Cross, NASA Earth Observatory, PBS/AP, BBC (แผ่นดินไหว), Khaosod English, Bangkok Post, VOA (น้ำท่วม/ดินถล่ม 2024), AFP/Phys.org (หมอกควัน), participant</p>
+  </div>
+</section>
+
+<!-- ========== HAZARD PROFILE ========== -->
+<section id="hazard">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-layers"></use></svg>2 — Hazard Profile</div>
+    <h2>หนึ่งระบบ หลายภัย</h2>
+    <p class="lead">ระบบกลาง (รับเคส ดึงข้อมูล ตัดซ้ำ ให้คะแนน จับคู่ทีม) เหมือนกันทุกภัย สิ่งที่ต่างเก็บไว้ใน Hazard Profile ซึ่งเป็นไฟล์ตั้งค่า เพิ่มภัยใหม่ได้โดยไม่ต้องเขียนระบบใหม่</p>
+
+    <div class="tabs" role="tablist" aria-label="เลือกภัย">
+      <button class="tab hz-flood" role="tab" id="tab-flood" aria-controls="p-flood" aria-selected="true"><svg class="ico"><use href="#i-waves"></use></svg>น้ำท่วม</button>
+      <button class="tab hz-quake" role="tab" id="tab-quake" aria-controls="p-quake" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-building"></use></svg>แผ่นดินไหว</button>
+      <button class="tab hz-fire" role="tab" id="tab-fire" aria-controls="p-fire" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-flame"></use></svg>ไฟป่า</button>
+      <button class="tab hz-slide" role="tab" id="tab-slide" aria-controls="p-slide" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-mountain"></use></svg>ดินถล่ม</button>
+      <button class="tab hz-storm" role="tab" id="tab-storm" aria-controls="p-storm" aria-selected="false" tabindex="-1"><svg class="ico"><use href="#i-wind"></use></svg>พายุ</button>
+    </div>
+
+    <div class="panel hz-flood" role="tabpanel" id="p-flood" aria-labelledby="tab-flood" tabindex="0">
+      <div class="panel-h"><svg class="ico"><use href="#i-waves"></use></svg>น้ำท่วม <span class="tag t-must">MVP เต็มรูปแบบ</span></div>
+      <dl class="kv">
+        <div><dt>คำถามที่ AI ต้องดึงเพิ่ม</dt><dd>ระดับน้ำ, น้ำกำลังขึ้นไหม, อยู่ชั้นไหน</dd></div>
+        <div><dt>ความรุนแรงวัดจาก</dt><dd>ระดับน้ำ, ความเร็วน้ำขึ้น</dd></div>
+        <div><dt>อุปกรณ์/ทีมที่ต้องใช้</dt><dd>เรือ, เปล</dd></div>
+        <div><dt>เกณฑ์เคสซ้ำ</dt><dd class="num">≤100 ม. / 2 ชม.</dd></div>
+      </dl>
+    </div>
+    <div class="panel hz-quake" role="tabpanel" id="p-quake" aria-labelledby="tab-quake" tabindex="0">
+      <div class="panel-h"><svg class="ico"><use href="#i-building"></use></svg>แผ่นดินไหว / ตึกถล่ม <span class="tag t-must">MVP สำหรับเดโมสลับภัย</span></div>
+      <dl class="kv">
+        <div><dt>คำถามที่ AI ต้องดึงเพิ่ม</dt><dd>ติดใต้ซากไหม, ได้ยินเสียงตอบไหม, ชั้น/ตำแหน่งในอาคาร</dd></div>
+        <div><dt>ความรุนแรงวัดจาก</dt><dd>ติดใต้ซาก, บาดเจ็บ, อาคารเสี่ยงถล่มซ้ำ</dd></div>
+        <div><dt>อุปกรณ์/ทีมที่ต้องใช้</dt><dd>ทีมค้นหา (USAR), เครื่องมือหนัก</dd></div>
+        <div><dt>เกณฑ์เคสซ้ำ</dt><dd class="num">≤30 ม. / 6 ชม. (อาคารเดียวกันคนละชั้นไม่ใช่เคสซ้ำ)</dd></div>
+      </dl>
+    </div>
+    <div class="panel hz-fire" role="tabpanel" id="p-fire" aria-labelledby="tab-fire" tabindex="0">
+      <div class="panel-h"><svg class="ico"><use href="#i-flame"></use></svg>ไฟป่า / หมอกควัน <span class="tag t-should">Should</span></div>
+      <dl class="kv">
+        <div><dt>คำถามที่ AI ต้องดึงเพิ่ม</dt><dd>ระยะห่างจากไฟ, ทิศลม, มีผู้ป่วยทางเดินหายใจไหม</dd></div>
+        <div><dt>ความรุนแรงวัดจาก</dt><dd>ระยะจากแนวไฟ, ค่าฝุ่น, ทางอพยพถูกตัด</dd></div>
+        <div><dt>อุปกรณ์/ทีมที่ต้องใช้</dt><dd>รถอพยพ, ออกซิเจน, หน้ากาก</dd></div>
+        <div><dt>เกณฑ์เคสซ้ำ</dt><dd class="num">≤300 ม. / 3 ชม.</dd></div>
+      </dl>
+    </div>
+    <div class="panel hz-slide" role="tabpanel" id="p-slide" aria-labelledby="tab-slide" tabindex="0">
+      <div class="panel-h"><svg class="ico"><use href="#i-mountain"></use></svg>ดินถล่ม / น้ำป่า <span class="tag t-should">Should</span></div>
+      <dl class="kv">
+        <div><dt>คำถามที่ AI ต้องดึงเพิ่ม</dt><dd>ทางเข้าออกถูกตัดไหม, บ้านอยู่ในแนวดินไหม</dd></div>
+        <div><dt>ความรุนแรงวัดจาก</dt><dd>ดินกำลังเคลื่อน, ติดอยู่ในพื้นที่ปิด</dd></div>
+        <div><dt>อุปกรณ์/ทีมที่ต้องใช้</dt><dd>รถขับเคลื่อน 4 ล้อ, ทีมเดินเท้า</dd></div>
+        <div><dt>เกณฑ์เคสซ้ำ</dt><dd class="num">≤200 ม. / 3 ชม.</dd></div>
+      </dl>
+    </div>
+    <div class="panel hz-storm" role="tabpanel" id="p-storm" aria-labelledby="tab-storm" tabindex="0">
+      <div class="panel-h"><svg class="ico"><use href="#i-wind"></use></svg>พายุ <span class="tag t-should">Should</span></div>
+      <dl class="kv">
+        <div><dt>คำถามที่ AI ต้องดึงเพิ่ม</dt><dd>หลังคาพังไหม, ไฟฟ้าดับ/สายไฟขาดไหม</dd></div>
+        <div><dt>ความรุนแรงวัดจาก</dt><dd>ความเสียหายที่อยู่อาศัย, อันตรายจากไฟฟ้า</dd></div>
+        <div><dt>อุปกรณ์/ทีมที่ต้องใช้</dt><dd>รถยก, ทีมไฟฟ้า</dd></div>
+        <div><dt>เกณฑ์เคสซ้ำ</dt><dd class="num">≤100 ม. / 3 ชม.</dd></div>
+      </dl>
+    </div>
+    <div class="callout"><svg class="ico"><use href="#i-layers"></use></svg><div><strong>เพิ่มภัยใหม่ = เพิ่ม Hazard Profile หนึ่งไฟล์</strong> และเคสหนึ่งเคสมีได้มากกว่าหนึ่งภัย เช่น น้ำป่า + ดินถล่ม · ค่าในตารางเป็นค่าเริ่มต้น ต้องปรับตามคำแนะนำของทีมกู้ภัยที่สัมภาษณ์</div></div>
+  </div>
+</section>
+
+<!-- ========== PIPELINE ========== -->
+<section id="pipeline">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-radar"></use></svg>3 — AI Pipeline</div>
+    <h2>จากข้อความอิสระ สู่การมอบหมายทีม</h2>
+    <p class="lead">Layer 0 เลือก Hazard Profile แล้ว AI 4 ชั้นหลักทำงานเหมือนกันทุกภัย ทุกชั้นมีทางสำรองเมื่อ LLM ล่ม</p>
+    <div class="pipe">
+      <div class="layer"><div class="n"><svg class="ico"><use href="#i-target"></use></svg></div><div><h4><small>Layer 0</small>Hazard Detection</h4><p>ระบุว่าคำขอเป็นภัยอะไร หรือใช้ภัยที่ศูนย์สั่งการประกาศไว้ในพื้นที่ แล้วเลือก Hazard Profile</p><div class="tech"><b>LLM + พื้นที่ประกาศภัย</b> · สำรอง: ใช้ภัยที่ประกาศไว้</div></div></div>
+      <div class="layer"><div class="n"><svg class="ico"><use href="#i-text"></use></svg></div><div><h4><small>Layer 1</small>NLP Extraction</h4><p>ดึงตำแหน่ง, จำนวนคน, กลุ่มเปราะบาง, ความเสี่ยงต่อชีวิต, <strong>ผู้แจ้งเป็นใคร (ตัวเอง / แจ้งแทน)</strong>, เบอร์ติดต่อ + ฟิลด์เฉพาะภัย</p><div class="tech"><b>Claude บน Amazon Bedrock (AgentCore Runtime)</b> · สำรอง: กฎคำสำคัญ + ฟอร์มกรอกเอง</div></div></div>
+      <div class="layer"><div class="n"><svg class="ico"><use href="#i-merge"></use></svg></div><div><h4><small>Layer 2</small>Dedup + Screening</h4><p><strong>เสนอ</strong>เคสที่อาจซ้ำ (ตามเกณฑ์ของภัย) ให้คนยืนยันก่อนรวม และคัดเคสน่าสงสัยไปคิว "รอตรวจสอบ" โดยไม่ลบทิ้ง</p><div class="tech"><b>Embedding + PostGIS + จับคู่เบอร์/ชื่อ/ที่อยู่</b> · สำรอง: ไม่ตัดซ้ำ แต่ระบบยังทำงาน</div></div></div>
+      <div class="layer"><div class="n"><svg class="ico"><use href="#i-gauge"></use></svg></div><div><h4><small>Layer 3</small>Urgency Scoring</h4><p>คะแนน 0–100 แบบบวก + LLM อธิบายเหตุผลภาษาไทย + ป้ายความน่าเชื่อถือแสดงแยก</p><div class="tech"><b>Rule-based + LLM explanation</b> · สำรอง: คะแนนไม่มีคำอธิบาย</div></div></div>
+      <div class="layer"><div class="n"><svg class="ico"><use href="#i-route"></use></svg></div><div><h4><small>Layer 4</small>Team Assignment</h4><p>จับคู่ทีมที่มี<strong>อุปกรณ์ตรงกับภัย</strong>, ความจุ, ทักษะ, ถนนปิด, ระยะทาง</p><div class="tech"><b>Google OR-Tools</b> · สำรอง: ทีมที่ใกล้ที่สุดซึ่งมีอุปกรณ์ตรง</div></div></div>
+    </div>
+    <div class="principle"><b>"LLM อธิบาย, กฎตัดสิน, คนยืนยัน"</b><p>กฎที่ deterministic เป็นตัวตัดสิน LLM ใช้แค่ดึงข้อมูลและอธิบาย ทุกการกระทำที่ทำให้เคสหายจากคิวต้องมีคนกดยืนยัน เพราะการรวมเคสผิดอันตรายกว่าการไม่รวม</p></div>
+
+    <h3>สูตรคะแนนความเร่งด่วน (รวม 100 — ใช้ร่วมกันทุกภัย)</h3>
+    <div class="card">
+      <div class="score" role="list">
+        <div class="srow" role="listitem"><span>กลุ่มเปราะบาง</span><div class="bar" aria-hidden="true"><i style="width:35%"></i></div><span class="num">35</span></div>
+        <div class="srow" role="listitem"><span>ความรุนแรงของภัย <span class="small">(นิยามใน Profile)</span></span><div class="bar" aria-hidden="true"><i style="width:25%"></i></div><span class="num">25</span></div>
+        <div class="srow" role="listitem"><span>ความเสี่ยงต่อชีวิตเฉพาะหน้า</span><div class="bar" aria-hidden="true"><i style="width:20%"></i></div><span class="num">20</span></div>
+        <div class="srow" role="listitem"><span>เวลารอ</span><div class="bar" aria-hidden="true"><i style="width:20%"></i></div><span class="num">20</span></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h4><svg class="ico" style="color:var(--flood)"><use href="#i-waves"></use></svg>ตัวอย่างน้ำท่วม · <span class="num">70</span>/100</h4><p class="small">ผู้สูงอายุ 2 คน (+30), น้ำสูง 1 เมตร (+15), น้ำกำลังขึ้น (+15), รอ 30 นาที (+10)</p></div>
+      <div class="card"><h4><svg class="ico" style="color:var(--quake)"><use href="#i-building"></use></svg>ตัวอย่างตึกถล่ม · <span class="num">65</span>/100</h4><p class="small">ติดใต้ซาก (+25), บาดเจ็บและยังได้ยินเสียงตอบ (+20), รอ 2 ชม. (+20)</p></div>
+    </div>
+    <p class="small" style="margin-top:10px">กติกา: กลุ่มเปราะบาง +15/คน (ติดเตียง/เดินไม่ได้ +10/คน, สูงสุด 35) · เวลารอ +1 ทุก 3 นาที (สูงสุด 20) · ความรุนแรงตามตารางใน Hazard Profile</p>
+    <div class="callout warn"><svg class="ico"><use href="#i-shield"></use></svg><div><strong>ความน่าเชื่อถือไม่ถูกนำมาบวกคะแนน</strong> แต่แสดงเป็นป้าย (สูง / กลาง / ต้องตรวจสอบ) เพื่อไม่ให้คนที่ไม่มีใครช่วยยืนยันถูกดันไปท้ายคิว · เคสน่าสงสัย (ไม่มีตำแหน่งและเบอร์, ข้อมูลขัดกัน, ส่งซ้ำผิดปกติ) ไปคิว "รอตรวจสอบ" และยังแสดงบนแผนที่</div></div>
+  </div>
+</section>
+
+<!-- ========== PREVIEW ========== -->
+<section id="preview">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-msg"></use></svg>4 — Product Preview</div>
+    <h2>จากข้อความวุ่นวาย สู่การ์ดเคสที่พร้อมส่งทีม</h2>
+    <div class="mock">
+      <div class="chat" aria-label="ตัวอย่างแชท LINE">
+        <div class="chat-h"><svg class="ico"><use href="#i-msg"></use></svg>LINE · ภัยมา-ช่วยมา</div>
+        <div class="bub"><span class="fw">ฟอร์เวิร์ดจากกลุ่ม "ชาวหาดใหญ่ช่วยกัน"</span>ช่วยด้วยค่ะ!!! แม่กับยายติดอยู่บ้าน ซอยเพชรเกษม 12 ยายเดินไม่ได้ น้ำถึงอกแล้ว กำลังขึ้นเรื่อยๆ โทรไม่ติดเลย</div>
+        <div class="bub bot">รับเรื่องแล้วค่ะ คุณแจ้งแทนคนอื่นใช่ไหมคะ? กรุณาปักหมุด <strong>ตำแหน่งของคุณแม่และคุณยาย</strong> ค่ะ</div>
+        <div class="bub">ปักหมุดแล้ว · 08x-xxx-xxxx (เบอร์แม่)</div>
+      </div>
+      <div class="arw" aria-hidden="true"><svg class="ico"><use href="#i-arrow"></use></svg></div>
+      <div class="case" aria-label="การ์ดเคสตัวอย่าง">
+        <div class="case-h"><span>เคส #RL-0042 · น้ำท่วม</span><span class="sc num">73 / 100</span></div>
+        <div class="case-b">
+          <div class="row"><span class="k">ผู้ติดอยู่</span><span class="v">2 คน · ผู้สูงอายุ 1 (เดินไม่ได้)</span></div>
+          <div class="row"><span class="k">ความรุนแรง</span><span class="v">น้ำระดับอก · กำลังขึ้น</span></div>
+          <div class="row"><span class="k">ผู้แจ้ง</span><span class="v">ลูก (แจ้งแทน · อยู่คนละที่)</span></div>
+          <div class="row"><span class="k">ต้องการ</span><span class="v">เรือ + เปล</span></div>
+          <div class="row"><span class="k">ความน่าเชื่อถือ</span><span class="v"><span class="tag t-could">สูง</span></span></div>
+        </div>
+        <div class="case-f"><svg class="ico"><use href="#i-check"></use></svg><div><strong>มอบหมายทีม 3</strong> — มีเรือและเปล, ห่าง 2.3 กม., ว่าง<br><span class="small">ทีม 1 ใกล้กว่า แต่ไม่มีเรือ</span></div></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">ภาพจำลองเพื่อสื่อสารแนวคิด ข้อความเป็นข้อมูลสมมติ · คะแนนตัวอย่าง: ผู้สูงอายุ 1 คนเดินไม่ได้ (+15 +10), น้ำระดับอก (+20), น้ำกำลังขึ้น (+15), รอ 40 นาที (+13) = 73</p>
+
+    <h3>ช่องทางเข้าถึง</h3>
+    <div class="grid g3">
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-msg"></use></svg></div><h4>LINE Bot <span class="tag t-must">Must</span></h4><p class="small">ข้อความอิสระหรือฟอร์เวิร์ดโพสต์ → ปักหมุดตำแหน่งคนที่ติดอยู่ → ยืนยันเคส</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-users"></use></svg></div><h4>LINE ทีมกู้ภัย <span class="tag t-must">Must</span></h4><p class="small">Flex Message ปุ่ม "รับเคส / ถึงจุด / เสร็จ" ไม่ต้องเปิดเว็บกลางพื้นที่ภัย</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-monitor"></use></svg></div><h4>Command Center <span class="tag t-must">Must</span></h4><p class="small">แผนที่, คิวเคส, ประกาศภัยรายพื้นที่, ยืนยันรวมเคส, SITREP</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-pin"></use></svg></div><h4>Web Intake <span class="tag t-must">Must</span></h4><p class="small">ฟอร์มขอช่วยเหลือ + GPS auto-detect + ปักหมุดเอง</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-sms"></use></svg></div><h4>SMS <span class="tag t-should">Should</span></h4><p class="small">ส่งข้อความอิสระพร้อมพิกัด สำหรับพื้นที่ไม่มีอินเทอร์เน็ต</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-phone"></use></svg></div><h4>AI รับสาย <span class="tag t-should">Should</span></h4><p class="small">AI เสียงถามข้อมูลสำคัญตาม Profile แล้วสร้างเคส สำหรับคนไม่มีสมาร์ตโฟน</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DEMO ========== -->
+<section id="demo">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-target"></use></svg>5 — Demo Day</div>
+    <h2>ช่วงเวทมนตร์บนเวที</h2>
+    <p class="lead">เดโมน้ำท่วมให้ลึกที่สุด แล้วโชว์สั้น ๆ ว่าระบบเดียวกันรับภัยอื่นได้ทันที ถ้าเดโมหลายภัยพร้อมกัน ทุกภัยจะออกมาตื้น</p>
+    <div class="steps">
+      <div class="step"><div class="badge">1</div><div><h4>จากโพสต์วุ่นวาย สู่คิวที่ชัด</h4><p>ฟอร์เวิร์ดโพสต์น้ำท่วม 10 โพสต์ → การ์ดเคสเด้งบนแผนที่ → ระบบเสนอรวมเหลือ 4 เคส → เคสยายติดเตียงขึ้นอันดับ 1</p><q>10 ข้อความ = 4 ครอบครัว และเรารู้ว่าต้องไปหาใครก่อน</q></div><div class="time"><svg class="ico"><use href="#i-clock"></use></svg>~60 วิ</div></div>
+      <div class="step"><div class="badge">2</div><div><h4>คืนเดียวกัน สองระบบ</h4><p>เล่นไทม์ไลน์ 60 เคสแบบแบ่งจอ: มาก่อนได้ก่อน vs ภัยมา-ช่วยมา พร้อมตัวนับเวลารอของเคสวิกฤต</p><q>ยายรอ 4 ชั่วโมง เทียบกับ 25 นาที (ตัวเลขจริงจาก simulator)</q></div><div class="time"><svg class="ico"><use href="#i-clock"></use></svg>~60 วิ</div></div>
+      <div class="step"><div class="badge">3</div><div><h4>ภัยเปลี่ยน ระบบไม่ต้องเปลี่ยน</h4><p>สลับ Profile เป็นแผ่นดินไหว → "ตึกถล่ม ได้ยินเสียงคนเรียกจากชั้น 2" → ระบบถามคำถามชุดใหม่ และมอบหมายทีม USAR แทนทีมเรือ</p><q>หนึ่งระบบ ทุกภัย</q></div><div class="time"><svg class="ico"><use href="#i-clock"></use></svg>~20 วิ</div></div>
+      <div class="step"><div class="badge">4</div><div><h4>ไม่มีเน็ตก็ขอความช่วยเหลือได้</h4><p>โทรจากมือถือบนเวที → AI รับสายเป็นภาษาไทย → เคสขึ้นจอ → ต่อด้วยแผนต่อยอดกับผู้ให้บริการเครือข่าย</p><q>AI for ALL จริง ๆ คือคนที่ไม่มีสมาร์ตโฟนก็ใช้ได้</q></div><div class="time"><svg class="ico"><use href="#i-clock"></use></svg>~30 วิ</div></div>
+      <div class="step"><div class="badge"><svg class="ico"><use href="#i-power"></use></svg></div><div><h4>โบนัส: ปิด LLM สด ๆ</h4><p>กดปิด LLM ระหว่างเดโม → ระบบยังจัดลำดับและมอบหมายทีมได้ครบ</p><q>ระบบกู้ภัยต้องไม่ล่มเพราะ API ล่ม</q></div><div class="time"><svg class="ico"><use href="#i-clock"></use></svg>~15 วิ</div></div>
+    </div>
+    <p class="small" style="margin-top:14px">แผนสำรอง: อัดวิดีโอเดโมเต็มไว้ล่วงหน้า และเตรียมไฟล์บันทึกเสียงแทนการโทรสด หากสัญญาณในห้องไม่ดี</p>
+  </div>
+</section>
+
+<!-- ========== COMPETE ========== -->
+<section id="compete">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-list"></use></svg>6 — Competitive Landscape</div>
+    <h2>โซลูชันที่มีอยู่</h2>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">โซลูชัน</th><th scope="col">จุดแข็ง</th><th scope="col">ช่องว่าง</th></tr></thead>
+      <tbody>
+        <tr><td><strong>สายด่วน 1784 (ปภ.)</strong></td><td>ช่องทางทางการ ครอบคลุมทุกภัย</td><td>รับได้ทีละสาย ช่วงวิกฤตอาจรอสายนาน; คำขอจากโซเชียลไม่ได้เข้าคิวเดียวกัน *</td></tr>
+        <tr><td><strong>สายด่วน 1669 (สพฉ.)</strong></td><td>ระบบสั่งการการแพทย์ฉุกเฉิน</td><td>เน้นเหตุทางการแพทย์รายเคส ไม่ได้ออกแบบสำหรับเคสจำนวนมากพร้อมกัน *</td></tr>
+        <tr><td><strong>ศูนย์วิทยุของมูลนิธิกู้ภัย</strong></td><td>กำลังคนและอุปกรณ์จริง ชุมชนไว้ใจ</td><td>สั่งการผ่านวิทยุ/LINE group; ไม่มีภาพรวมร่วมกันข้ามมูลนิธิ *</td></tr>
+        <tr><td><strong>Traffy Fondue (NECTEC)</strong></td><td>17,000+ หน่วยงาน; 1.37M รายงาน; ใช้ LINE</td><td>ออกแบบสำหรับแจ้งปัญหาเมือง; ไม่มี triage, dedup, team assignment</td></tr>
+        <tr><td><strong>DPM Alert (ปภ.)</strong></td><td>แอปทางการ; เตือนภัย; Cell Broadcast</td><td>ส่งข้อมูลทางเดียว; ไม่รับเคสขอช่วยเหลือ</td></tr>
+        <tr><td><strong>Ushahidi</strong></td><td>Open-source crisis mapping หลายภัย</td><td>ไม่มี AI triage/assignment; ไม่ localize สำหรับไทย/LINE</td></tr>
+        <tr><td><strong>Bridgefy</strong></td><td>Bluetooth mesh; 12.5M+ downloads</td><td>แชททั่วไป; ไม่มีฟีเจอร์ภัยพิบัติ</td></tr>
+        <tr><td><strong>Facebook / LINE Groups</strong></td><td>เข้าถึงคนจำนวนมาก</td><td>ไร้โครงสร้าง; ข้อมูลจมหาย</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><svg class="ico"><use href="#i-users"></use></svg><div><strong>ส่วนเสริม ไม่ใช่ตัวแทน</strong> — รวมคำขอจากทุกช่องทางและทุกภัยให้เป็นคิวเดียว แล้วส่งต่อให้สายด่วนและมูลนิธิทำงานได้เร็วขึ้น</div></div>
+    <p class="src">* ต้องยืนยันจากการสัมภาษณ์เจ้าหน้าที่และทีมกู้ภัย</p>
+  </div>
+</section>
+
+<!-- ========== TECH ========== -->
+<section id="tech">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-layers"></use></svg>7 — Technical Architecture</div>
+    <h2>สถาปัตยกรรมและความปลอดภัย</h2>
+    <div class="grid g2">
+      <div class="card"><h4>Channels</h4><p class="small">LINE Bot + LIFF · LINE ทีมกู้ภัย · Web (Next.js on Vercel) · SMS · Voice</p></div>
+      <div class="card"><h4>Database</h4><p class="small">Supabase (Postgres + PostGIS + RLS + Realtime) — cases, case_sources, teams (capabilities), <strong>hazard_profiles</strong>, <strong>hazard_zones</strong>, merge_suggestions, audit_log</p></div>
+      <div class="card"><h4>AI Worker</h4><p class="small">AgentCore Runtime (Bedrock, ap-southeast-1) — Hazard Detect → Extract (Claude on Bedrock) → Dedup + Screening → Score (rules) → Assign</p></div>
+      <div class="card"><h4>Command Center + Team</h4><p class="small">Next.js + MapLibre/Protomaps · LINE Flex สำหรับทีม · งบ hackathon ฿0–1,000 (free tier ทั้งหมด)</p></div>
+    </div>
+    <p class="small" style="margin-top:12px"><code>hazard_profiles</code> เก็บชุดคำถาม ตัววัดความรุนแรง ความสามารถที่ต้องใช้ และเกณฑ์เคสซ้ำเป็น JSON แก้ได้โดยไม่ deploy ใหม่ · <code>case_sources</code> เก็บข้อความต้นทางทุกชิ้น เพื่อยกเลิกการรวมเคสได้ · การแจ้งสถานะใช้ push message ซึ่งโควตาฟรีของ LINE หมดเร็วเมื่อใช้งานจริง</p>
+
+    <h3>ทำงานได้แม้เน็ตไม่เสถียร</h3>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">ชั้น</th><th scope="col">สถานการณ์</th><th scope="col">วิธีการ</th><th scope="col">Priority</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>มีอินเทอร์เน็ตปกติ</td><td>LINE/Web ทำงานเต็มรูปแบบ</td><td><span class="tag t-must">Must</span></td></tr>
+        <tr><td class="num">2</td><td>อินเทอร์เน็ตขาด ๆ หาย ๆ</td><td>PWA + Service Worker เก็บไว้ส่งทีหลัง</td><td><span class="tag t-should">Should</span></td></tr>
+        <tr><td class="num">3</td><td>มีแค่สัญญาณโทรศัพท์ (เช่น หลังแผ่นดินไหวที่เครือข่ายแน่น)</td><td>SMS / โทรหา AI รับสาย</td><td><span class="tag t-should">Should</span> → Roadmap</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Security &amp; Privacy</h3>
+    <div class="grid g3">
+      <div class="card"><h4><svg class="ico" style="color:var(--accent)"><use href="#i-shield"></use></svg>RBAC + RLS</h4><p class="small">สิทธิ์ตามบทบาท บังคับที่ระดับ database</p></div>
+      <div class="card"><h4><svg class="ico" style="color:var(--accent)"><use href="#i-list"></use></svg>Audit Log</h4><p class="small">บันทึกทุก override, การรวม/ยกเลิกเคส และการแก้ Profile</p></div>
+      <div class="card"><h4><svg class="ico" style="color:var(--accent)"><use href="#i-pin"></use></svg>Location Privacy</h4><p class="small">ตำแหน่งแม่นยำเห็นเฉพาะทีมที่ได้รับมอบหมาย</p></div>
+      <div class="card"><h4><svg class="ico" style="color:var(--accent)"><use href="#i-alert"></use></svg>Prompt Injection</h4><p class="small">ข้อความผู้ใช้เป็นข้อมูลเท่านั้น ผลลัพธ์ต้องผ่าน schema validation</p></div>
+      <div class="card"><h4><svg class="ico" style="color:var(--accent)"><use href="#i-check"></use></svg>PDPA</h4><p class="small">เก็บเท่าที่จำเป็น กำหนดระยะเวลาลบหลังเหตุการณ์</p></div>
+      <div class="card"><h4><svg class="ico" style="color:var(--accent)"><use href="#i-power"></use></svg>LLM Fallback</h4><p class="small">ปิด LLM แล้วระบบยังทำงานครบ (rule-only)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SCOPE ========== -->
+<section id="scope">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-list"></use></svg>8 — Scope</div>
+    <h2>MoSCoW — 12 Must สำหรับ Demo Day</h2>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Must Have</th></tr></thead>
+      <tbody>
+        <tr><td><strong>M1</strong></td><td>LINE Bot Intake — ข้อความ/โพสต์ฟอร์เวิร์ด; ถามว่าแจ้งแทนหรือไม่; ปักหมุดตำแหน่งคนที่ติดอยู่</td></tr>
+        <tr><td><strong>M2</strong></td><td>Web Intake — ฟอร์ม + GPS auto-detect + manual pin</td></tr>
+        <tr><td><strong>M3</strong></td><td>Layer 0–1 — Hazard Detection + NLP Extraction (ฟิลด์กลาง + เฉพาะภัย)</td></tr>
+        <tr><td><strong>M4</strong></td><td>Layer 2 — Dedup suggestion ให้คนยืนยัน + คิว "รอตรวจสอบ"</td></tr>
+        <tr><td><strong>M5</strong></td><td>Layer 3 — Urgency Scoring 0–100 แบบบวก + คำอธิบาย + ป้ายความน่าเชื่อถือ</td></tr>
+        <tr><td><strong>M6</strong></td><td>Layer 4 — Team Assignment ตามอุปกรณ์ที่ภัยต้องใช้ (OR-Tools)</td></tr>
+        <tr><td><strong>M7</strong></td><td>Command Center + Map — คิว, ยืนยันรวมเคส, สถานะทีม, ประกาศภัยรายพื้นที่</td></tr>
+        <tr><td><strong>M8</strong></td><td>LLM Fallback + สวิตช์ปิด LLM สำหรับเดโม</td></tr>
+        <tr><td><strong>M9</strong></td><td>RBAC + Audit Log (Supabase RLS)</td></tr>
+        <tr><td><strong>M10</strong></td><td>60-Case Simulator (น้ำท่วม) แบบแบ่งจอพร้อมตัวนับ</td></tr>
+        <tr><td><strong>M11</strong></td><td>LINE ทีมกู้ภัย — Flex Message รับเคส / ถึงจุด / เสร็จ / รายงานถนนปิด</td></tr>
+        <tr><td><strong>M12</strong></td><td>Hazard Profile Engine — น้ำท่วม (เต็ม) + แผ่นดินไหว (เดโมสลับภัย)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><h4><span class="tag t-should">Should</span></h4><p class="small">S1 PWA Offline · S2 SMS Fallback · S3 Shelter recommendations · S4 SITREP แยกตามภัย · S5 Voice prototype · S6 Profile ไฟป่า / ดินถล่ม / พายุ</p></div>
+      <div class="card"><h4><span class="tag t-could">Could</span></h4><p class="small">C1 Weather &amp; hazard alerts (Open-Meteo + NASA FIRMS) · C2 Neighbor verification · C3 Prompt injection tests · C4 ประเมินความรุนแรงจากรูปถ่าย</p></div>
+      <div class="card"><h4><span class="tag t-info">Won't (Roadmap)</span></h4><p class="small">3D Maps · Bluetooth mesh · DDPM integration · Multi-language · SMS/Voice/Cell Broadcast ระดับใช้งานจริง · Hazard-aware routing</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SUCCESS ========== -->
+<section id="success">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-gauge"></use></svg>9 — Success Criteria</div>
+    <h2>ตัวชี้วัดความสำเร็จ</h2>
+    <p class="lead">วัดจาก 2 ชุดข้อมูล: 60-Case Simulator (น้ำท่วม) และชุดข้อความจริง ≥50 ข้อความจากน้ำท่วมหาดใหญ่ 2568 / เชียงใหม่ 2567 (ลบข้อมูลส่วนตัวแล้ว) + ข้อความแผ่นดินไหว ≥10 ข้อความ</p>
+    <div class="grid g3">
+      <div class="card"><h4>SC1 เคสวิกฤตได้ทีมเร็วขึ้น</h4><p><b class="num" style="font-size:28px;color:var(--ok)">≥50%</b></p><p class="small">เทียบกับมาก่อนได้ก่อน</p></div>
+      <div class="card"><h4>SC2 เสนอรวมเคสซ้ำได้ถูก</h4><p><b class="num" style="font-size:28px;color:var(--ok)">≥70%</b></p><p class="small">ของเคสซ้ำที่ใส่ไว้</p></div>
+      <div class="card"><h4>SC3 ระยะทางรวมของทีม</h4><p><b class="num" style="font-size:28px;color:var(--ok)">−30%</b></p><p class="small">เทียบกับไม่มี optimization</p></div>
+      <div class="card"><h4>SC4 ความแม่นการดึงข้อมูล</h4><p><b class="num" style="font-size:28px;color:var(--ok)">≥85%</b></p><p class="small">ต่อฟิลด์ จากข้อความจริง</p></div>
+      <div class="card"><h4>SC5 รวมเคสผิด</h4><p><b class="num" style="font-size:28px;color:var(--ok)">0</b></p><p class="small">สองครอบครัวถูกรวมเป็นเคสเดียว</p></div>
+      <div class="card"><h4>SC6 ระบุภัยถูกต้อง</h4><p><b class="num" style="font-size:28px;color:var(--ok)">≥90%</b></p><p class="small">Layer 0 Hazard Detection</p></div>
+    </div>
+    <div class="callout warn"><svg class="ico"><use href="#i-alert"></use></svg><div><strong>ความเป็นกลางของ simulator:</strong> ข้อมูลที่ทีมสร้างเองอาจเอื้อให้ AI ชนะ จึงให้คนนอกทีมช่วยเขียนสถานการณ์ หรืออิงไทม์ไลน์จริง และรายงานผล SC4/SC6 จากข้อความจริงควบคู่เสมอ · เกณฑ์เชิงคุณภาพ: AI Transparency, Graceful Degradation, Zero-Training UX (&lt;2 นาที), Human-in-the-loop, Hazard-agnostic, Data Honesty</div></div>
+
+    <h3>ความเสี่ยงหลัก</h3>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">Risk</th><th scope="col">Impact</th><th scope="col">Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Scope บานเพราะพยายามทำทุกภัย</td><td>High</td><td>Hackathon ทำน้ำท่วมเต็ม + แผ่นดินไหวเพื่อโชว์การสลับเท่านั้น</td></tr>
+        <tr><td>รวมเคสผิด ทำให้ครอบครัวหนึ่งหลุดจากคิว</td><td class="danger-t">Critical</td><td>ไม่รวมอัตโนมัติ; เก็บข้อความต้นทาง; ยกเลิกการรวมได้</td></tr>
+        <tr><td>ตำแหน่งเป็นของผู้แจ้ง ไม่ใช่ผู้ประสบภัย</td><td>High</td><td>ถามทุกครั้ง; ปักหมุดตำแหน่งคนที่ติดอยู่</td></tr>
+        <tr><td>ทีมกู้ภัยไม่ยอมใช้</td><td class="danger-t">Critical</td><td>ฝั่งทีมใช้ LINE; สัมภาษณ์ ≥3 ทีมในสัปดาห์แรก</td></tr>
+        <tr><td>LLM ล่ม / ระบุภัยผิด</td><td>High</td><td>Rule-only fallback; ใช้ภัยที่ประกาศในพื้นที่เป็นค่าเริ่มต้น</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ========== TRUE ========== -->
+<section id="true">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-tower"></use></svg>10 — ต่อยอดร่วมกับผู้ให้บริการเครือข่าย</div>
+    <h2>เมื่อเน็ตล่ม สัญญาณโทรศัพท์คือสิ่งสุดท้ายที่เหลืออยู่</h2>
+    <div class="callout warn"><svg class="ico"><use href="#i-alert"></use></svg><div><strong>ข้อเสนอความร่วมมือกับ True</strong> — ยังไม่มีข้อตกลงใด ๆ ทุกข้อต้องเป็นไปตาม PDPA และกฎของ กสทช.</div></div>
+    <div class="grid g2">
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-phone"></use></svg></div><h4>สายด่วน AI รับสาย</h4><p class="small">โทรเบอร์สั้น → AI เสียงถามข้อมูลสำคัญตาม Hazard Profile → สร้างเคสอัตโนมัติ ใช้ได้กับโทรศัพท์ทุกเครื่อง</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-sms"></use></svg></div><h4>SMS เบอร์สั้น ไม่คิดค่าบริการช่วงภัย</h4><p class="small">ส่งข้อความอิสระ → AI แยกข้อมูลแบบเดียวกับ LINE → ตอบกลับเลขเคสและสถานะ SMS มักผ่านได้แม้เครือข่ายแน่น</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-alert"></use></svg></div><h4>ข้อความเตือนรายพื้นที่</h4><p class="small">เสนอพื้นที่และข้อความเตือนจากเคสจริง (เช่น "ซอย X น้ำขึ้นเร็ว", "หมู่บ้าน Y ไฟป่าใกล้") ให้หน่วยงานที่มีอำนาจส่งผ่าน Cell Broadcast / SMS</p></div>
+      <div class="card"><div class="icon-box"><svg class="ico"><use href="#i-wifioff"></use></svg></div><h4>แผนที่ "โซนเงียบ"</h4><p class="small">ซ้อนข้อมูลเสาสัญญาณที่ดับและความหนาแน่นมือถือแบบไม่ระบุตัวตนกับพื้นที่ภัย → หาจุดที่มีคนแต่ไม่มีคำขอ สำคัญมากหลังแผ่นดินไหวหรือดินถล่ม</p></div>
+    </div>
+    <p style="margin-top:16px"><strong style="color:var(--fg)">ทำไมตรงกับเป้าหมายของ hackathon:</strong> เป็นต้นแบบที่ต่อยอดเป็นบริการนำร่องได้จริง เช่น บริการสื่อสารภาวะฉุกเฉินสำหรับภาครัฐที่ใช้ได้ทุกภัยตลอดทั้งปี และยังเติมตำแหน่งจากเครือข่ายเมื่อไม่มี GPS ได้ (เมื่อผู้ใช้ยินยอม)</p>
+  </div>
+</section>
+
+<!-- ========== BUSINESS ========== -->
+<section id="business">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-brief"></use></svg>11 — Business Model</div>
+    <h2>ใครใช้ ใครจ่าย</h2>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">กลุ่ม</th><th scope="col">บทบาท</th><th scope="col">รูปแบบ</th></tr></thead>
+      <tbody>
+        <tr><td>ผู้ประสบภัย, ญาติ, อาสาสมัคร</td><td>ผู้แจ้ง</td><td>ฟรีเสมอ</td></tr>
+        <tr><td>มูลนิธิกู้ภัย, ทีมอาสา</td><td>ผู้รับเคส</td><td>ฟรี (ยิ่งมีทีมมาก ระบบยิ่งมีค่า)</td></tr>
+        <tr><td><strong>อปท. / จังหวัด / ศูนย์บัญชาการ</strong></td><td>ผู้สั่งการ</td><td><strong>ผู้จ่ายหลัก</strong> — SaaS รายปี ใช้ได้ทุกภัยตลอดทั้งปี (ฤดูไฟป่า + ฤดูน้ำหลาก) จึงคุ้มกว่าระบบเฉพาะภัย</td></tr>
+        <tr><td>ผู้ให้บริการเครือข่าย (เช่น True)</td><td>พาร์ตเนอร์ช่องทาง</td><td>SMS/เสียง/ข้อมูลเครือข่าย; บริการสำหรับภาครัฐ; CSR/ESG</td></tr>
+        <tr><td>บริษัทเอกชน</td><td>ผู้สนับสนุน</td><td>CSR สนับสนุนพื้นที่เปราะบาง</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">ราคาและความยินดีจ่ายของ อปท. ยังเป็นสมมติฐาน ต้องยืนยันจากการคุยกับ อปท. ในพื้นที่ · ขนาดผลกระทบ 4M+ คน/ปีจากน้ำท่วมอย่างเดียว, SAM ~1M คน, SOM ปีแรก 50K–150K คน (pilot 1–3 จังหวัด)</p>
+  </div>
+</section>
+
+<!-- ========== ROADMAP ========== -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow"><svg class="ico"><use href="#i-route"></use></svg>12 — Roadmap &amp; Team</div>
+    <h2>เส้นทางสู่โครงการนำร่องในเชียงใหม่</h2>
+    <div class="grid g2" style="align-items:start">
+      <div class="tl">
+        <div class="ti"><b>Hackathon</b><span>Must 12 รายการ; Profile น้ำท่วม + แผ่นดินไหว</span></div>
+        <div class="ti"><b>เดือน 1–3 · ฤดูไฟป่า</b><span>ทดลองกับมูลนิธิและ อปท. ในเชียงใหม่</span><small>เพิ่ม Profile ไฟป่า และทดลองการอพยพชุมชนบนดอย</small></div>
+        <div class="ti"><b>ก่อนฤดูฝน</b><span>ซ้อมแผนรับมือ (tabletop exercise)</span><small>เพิ่ม Profile ดินถล่ม + พายุ</small></div>
+        <div class="ti"><b>เดือน 3–6 · ฤดูน้ำหลาก</b><span>Pilot จริง 1 จังหวัด</span><small>เก็บตัวชี้วัด SC1–SC6 จากข้อมูลจริง</small></div>
+        <div class="ti"><b>เดือน 6–12</b><span>ขยายเป็น 3 จังหวัด</span><small>engage ปภ.; หารือความร่วมมือกับผู้ให้บริการเครือข่าย</small></div>
+        <div class="ti"><b>ปีที่ 2+</b><span>Multi-language; DDPM integration; hazard-aware routing</span></div>
+      </div>
+      <div>
+        <div class="card"><h4>ทีม 5 คน · 5 สัปดาห์</h4>
+          <p class="small"><strong>Full-Stack Lead</strong> Command Center + Map · <strong>AI/ML</strong> Hazard Detection, Extraction, Scoring, OR-Tools · <strong>Backend/DB</strong> Supabase, PostGIS, RLS, Hazard Profile schema · <strong>LINE Specialist</strong> ฝั่งผู้แจ้งและทีมกู้ภัย · <strong>UX + Demo Lead</strong> ชุดข้อความจริง, demo script, สัมภาษณ์</p>
+        </div>
+        <div class="card" style="margin-top:14px"><h4>Sprint</h4>
+          <p class="small"><strong>W1</strong> Schema + Hazard Profile schema + สัมภาษณ์ ≥3 ทีม · <strong>W2</strong> Intake + extraction (น้ำท่วม) + dedup · <strong>W3</strong> Scoring + OR-Tools + Command Center · <strong>W4</strong> LINE ทีมกู้ภัย + Profile แผ่นดินไหว + fallback · <strong>W5</strong> Simulator แบ่งจอ, voice prototype, ซ้อม 3 รอบ</p>
+        </div>
+        <div class="card" style="margin-top:14px"><h4>Feasibility · <span class="tag t-should">CONDITIONAL GO</span></h4>
+          <p class="small">เทคนิคและงบผ่าน (free tier ทั้งหมด) · เงื่อนไข: ทีม 5 คน (ขั้นต่ำ 3 หากตัด Should), คุม scope ที่ Must, สัมภาษณ์ทีมกู้ภัยในสัปดาห์แรก, review PDPA</p>
+        </div>
+      </div>
+    </div>
+    <p class="src">Sources: participant, RescueLink doc, analysis (AI assistant), assumption — รายละเอียดสมมติฐาน A1–A12 และแหล่งอ้างอิงทั้งหมดอยู่ในเอกสาร Markdown ประกอบ</p>
+  </div>
+</section>
+
+<!-- ========== CLOSING ========== -->
+<section class="closing">
+  <div class="wrap">
+    <h2>ภัยมา-ช่วยมา</h2>
+    <div class="tagline">ภัยอะไรก็แจ้งได้ ช่องทางไหนก็ถึง</div>
+    <p>AI ที่โปร่งใส ตรวจสอบได้ และไม่ทิ้งใครไว้ข้างหลัง · AI FOR ALL Hackathon · 6. Resilient Communities</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  if(!tabs.length) return;
+  document.documentElement.classList.add('js');
+  function select(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on?'true':'false');
+      x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){select(t)});
+    t.addEventListener('keydown',function(e){
+      var k=e.key,n=null;
+      if(k==='ArrowRight') n=tabs[(i+1)%tabs.length];
+      else if(k==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+      else if(k==='Home') n=tabs[0];
+      else if(k==='End') n=tabs[tabs.length-1];
+      if(n){e.preventDefault();select(n,true)}
+    });
+  });
+  select(tabs[0]);
+})();
+</script>
+
+
+</body></html>

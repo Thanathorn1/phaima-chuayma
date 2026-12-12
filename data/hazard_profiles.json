@@ -1,0 +1,58 @@
+{
+  "_note": "Demo defaults, not yet validated with rescue teams. Keep every number editable here, never in code.",
+  "scoring": {
+    "vulnerable_per_person": 15,
+    "immobile_extra_per_person": 10,
+    "vulnerable_cap": 35,
+    "severity_cap": 25,
+    "threat_cap": 20,
+    "wait_minutes_per_point": 3,
+    "wait_cap": 20
+  },
+  "profiles": {
+    "flood": {
+      "display_name": "น้ำท่วม",
+      "questions": [
+        "ระดับน้ำสูงแค่ไหน (ข้อเท้า / เข่า / เอว / อก / ท่วมถึงหลังคา)",
+        "น้ำกำลังขึ้นอยู่ไหม",
+        "ตอนนี้อยู่ชั้นไหนของบ้าน"
+      ],
+      "severity_levels": {
+        "ankle": {"label": "น้ำระดับข้อเท้า", "points": 5},
+        "knee": {"label": "น้ำระดับเข่า", "points": 10},
+        "waist": {"label": "น้ำระดับเอว (ประมาณ 1 เมตร)", "points": 15},
+        "chest": {"label": "น้ำระดับอก", "points": 20},
+        "roof": {"label": "น้ำท่วมถึงหลังคา / ต้องหนีขึ้นหลังคา", "points": 25}
+      },
+      "threats": {
+        "rising": {"label": "น้ำกำลังขึ้น", "points": 15},
+        "injury": {"label": "มีคนบาดเจ็บ", "points": 10},
+        "no_medicine": {"label": "ขาดยา / ออกซิเจน", "points": 10},
+        "electrical": {"label": "เสี่ยงไฟฟ้าดูด", "points": 10}
+      },
+      "required_capabilities": ["boat"],
+      "dedup": {"radius_m": 100, "window_h": 2}
+    },
+    "earthquake": {
+      "display_name": "แผ่นดินไหว / ตึกถล่ม",
+      "questions": [
+        "มีคนติดใต้ซากไหม",
+        "ยังได้ยินเสียงตอบไหม",
+        "อยู่ชั้นไหน / ตำแหน่งใดของอาคาร"
+      ],
+      "severity_levels": {
+        "damaged": {"label": "อาคารเสียหาย ยังไม่มีคนติด", "points": 10},
+        "partial_collapse": {"label": "อาคารถล่มบางส่วน", "points": 18},
+        "trapped": {"label": "มีคนติดใต้ซาก", "points": 25}
+      },
+      "threats": {
+        "injury": {"label": "มีคนบาดเจ็บ", "points": 10},
+        "responsive": {"label": "ยังได้ยินเสียงตอบ", "points": 10},
+        "aftershock_risk": {"label": "เสี่ยงถล่มซ้ำ", "points": 10},
+        "no_medicine": {"label": "ขาดยา / ออกซิเจน", "points": 10}
+      },
+      "required_capabilities": ["usar", "heavy_equipment"],
+      "dedup": {"radius_m": 30, "window_h": 6}
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="72" height="72" role="img" aria-label="PostPal logo: a speech bubble with a green tick">
+  <title>PostPal</title>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#6b2fd6"/>
+  <path d="M22 14h20a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H31l-10 8v-8h-1a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#ffffff"/>
+  <rect x="19" y="23" width="26" height="3.4" rx="1.7" fill="#6b2fd6"/>
+  <rect x="19" y="30" width="17" height="3.4" rx="1.7" fill="#6b2fd6" opacity=".55"/>
+  <circle cx="47" cy="45" r="10" fill="#1f9d6b" stroke="#6b2fd6" stroke-width="3"/>
+  <path d="M42.2 45.2l3.3 3.3 6-7" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

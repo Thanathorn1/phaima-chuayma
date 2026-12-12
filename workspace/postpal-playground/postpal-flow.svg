@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" role="img" aria-label="How PostPal works: you ask, PostPal finds your posts, it drafts a post, and you confirm or cancel. Only Confirm publishes.">
+  <title>How PostPal works</title>
+  <defs>
+    <marker id="pp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b2fd6"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <!-- 1 You ask -->
+    <rect x="6" y="34" width="150" height="118" rx="14" fill="#ffffff" stroke="#cfc8e6" stroke-width="1.5"/>
+    <path d="M52 62h58a7 7 0 0 1 7 7v14a7 7 0 0 1-7 7H86l-9 7v-7h-25a7 7 0 0 1-7-7V69a7 7 0 0 1 7-7z" fill="#ece5fb" stroke="#6b2fd6" stroke-width="1.6"/>
+    <text x="81" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#6b2fd6">?</text>
+    <text x="81" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1b26">You ask</text>
+    <text x="81" y="134" text-anchor="middle" font-size="10.5" fill="#5e5a6e">"What did I write</text>
+    <text x="81" y="146" text-anchor="middle" font-size="10.5" fill="#5e5a6e">about running?"</text>
+    <path d="M160 92h38" stroke="#6b2fd6" stroke-width="2" marker-end="url(#pp-arrow)"/>
+    <!-- 2 Finds your posts -->
+    <rect x="204" y="34" width="150" height="118" rx="14" fill="#ffffff" stroke="#cfc8e6" stroke-width="1.5"/>
+    <rect x="236" y="54" width="86" height="9" rx="4" fill="#6b2fd6" opacity=".9"/>
+    <rect x="236" y="67" width="86" height="9" rx="4" fill="#6b2fd6" opacity=".6"/>
+    <rect x="236" y="80" width="86" height="9" rx="4" fill="#6b2fd6" opacity=".3"/>
+    <text x="279" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1b26">Finds your posts</text>
+    <text x="279" y="134" text-anchor="middle" font-size="10.5" fill="#5e5a6e">up to three,</text>
+    <text x="279" y="146" text-anchor="middle" font-size="10.5" fill="#5e5a6e">newest first</text>
+    <path d="M358 92h38" stroke="#6b2fd6" stroke-width="2" marker-end="url(#pp-arrow)"/>
+    <!-- 3 Drafts -->
+    <rect x="402" y="34" width="150" height="118" rx="14" fill="#ffffff" stroke="#cfc8e6" stroke-width="1.5"/>
+    <rect x="440" y="54" width="74" height="40" rx="6" fill="#ece5fb" stroke="#6b2fd6" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <rect x="448" y="62" width="58" height="4.5" rx="2.2" fill="#6b2fd6"/>
+    <rect x="448" y="71" width="40" height="4.5" rx="2.2" fill="#6b2fd6" opacity=".55"/>
+    <rect x="448" y="80" width="49" height="4.5" rx="2.2" fill="#6b2fd6" opacity=".35"/>
+    <text x="477" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1b26">Writes a draft</text>
+    <text x="477" y="134" text-anchor="middle" font-size="10.5" fill="#5e5a6e">280 characters or</text>
+    <text x="477" y="146" text-anchor="middle" font-size="10.5" fill="#5e5a6e">fewer, not published</text>
+    <path d="M556 92h-4" stroke="none"/>
+    <path d="M556 80h34a8 8 0 0 0 8-8v-16" fill="none" stroke="#6b2fd6" stroke-width="2" marker-end="url(#pp-arrow)"/>
+    <path d="M556 104h34a8 8 0 0 1 8 8v16" fill="none" stroke="#6b2fd6" stroke-width="2" marker-end="url(#pp-arrow)"/>
+    <!-- 4 You decide -->
+    <rect x="602" y="6" width="152" height="70" rx="14" fill="#e8f6ef" stroke="#1f9d6b" stroke-width="1.8"/>
+    <circle cx="630" cy="34" r="12" fill="#1f9d6b"/>
+    <path d="M624.5 34.2l4 4 7.5-8.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="650" y="31" font-size="14" font-weight="700" fill="#14573b">Confirm</text>
+    <text x="650" y="46" font-size="10.5" fill="#14573b">saved to your posts</text>
+    <text x="678" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#14573b" letter-spacing=".06em">ONLY THIS PUBLISHES</text>
+    <rect x="602" y="114" width="152" height="70" rx="14" fill="#f3f1f8" stroke="#a9a3bd" stroke-width="1.8"/>
+    <circle cx="630" cy="142" r="12" fill="#8a849f"/>
+    <path d="M625 137l10 10M635 137l-10 10" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="650" y="139" font-size="14" font-weight="700" fill="#3f3b4f">Cancel</text>
+    <text x="650" y="154" font-size="10.5" fill="#3f3b4f">nothing is published</text>
+  </g>
+</svg>

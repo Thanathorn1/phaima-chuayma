@@ -1,0 +1,13 @@
+[project]
+name = "postpal-playground"
+version = "0.1.0"
+description = "PostPal: a made-up micro-blogging helper for practising Kiro, MCP and AgentCore. Not a participant idea."
+requires-python = ">=3.12"
+dependencies = ["strands-agents"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

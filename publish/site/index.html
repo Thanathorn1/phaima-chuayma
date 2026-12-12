@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภัยมา-ช่วยมา (RescueLink): นำเสนอ</title>
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="image" href="img/hero.webp" type="image/webp" fetchpriority="high">
+<meta property="og:image" content="img/hero.jpg">
+<style>
+  /* brand colours from img/brand.png: navy pin, orange route arrow */
+  /* --hi is the brand orange for shapes and lines only (2.9:1 on white).
+     --hi-ink is the same hue dark enough for text and for white text on it (4.8:1, WCAG AA). */
+  :root { --bg: #f6f6f4; --panel: #fff; --line: #e3e2dd; --tx: #0d1522; --mut: #5a6170; --acc: #0d1522; --hi: #e8731a; --hi-ink: #b4520b; --ok: #1f9d6b; --red: #c0392b; --tap: 44px; --header-h: 64px; }
+  .skip { position: absolute; left: 8px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 10px; background: var(--acc); color: #fff; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 8px; }
+  section { scroll-margin-top: var(--header-h); }
+  .brandmark { display: block; height: 34px; width: auto; }
+  .cover { display: block; width: 100%; height: auto; border-radius: 16px; margin: 14px 0; border: 1px solid var(--line); }
+  /* organisation logos: transparent PNGs (org-*.png), centred row, same height */
+  .orgs-title { text-align: center; margin: 32px 0 0; }
+  .orgs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 48px; margin: 16px 0 32px; padding: 0; list-style: none; }
+  .orgs li { margin: 0; display: flex; align-items: center; justify-content: center; }
+  .orgs img { display: block; height: 104px; width: auto; max-width: 180px; object-fit: contain; }
+  @media (max-width: 560px) { .orgs { gap: 20px 28px; } .orgs img { height: 76px; max-width: 132px; } }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .photos figure { margin: 0; }
+  .photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+  .photos figcaption { font-size: .85rem; color: var(--mut); margin-top: 6px; }
+  @media (max-width: 560px) { .photos { grid-template-columns: 1fr; } }
+  .roles { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .role { margin: 0; display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .role small { color: var(--mut); font-size: .9rem; line-height: 1.45; flex: 1; }
+  .role .btn { align-self: flex-start; background: var(--hi-ink); padding: 10px 16px; }
+  .role .btn:hover { background: #8f4109; }
+  .role .live { font-size: .9rem; color: var(--mut); min-height: var(--tap); display: inline-flex; align-items: center; }
+  .role a.live { color: var(--acc); text-decoration: underline; text-underline-offset: 3px; }
+  body.present .role small, body.present .role .live { font-size: 1rem; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--tx); }
+  /* two languages: every text has a .l-th and a .l-en twin; body.lang-en shows English */
+  body:not(.lang-en) .l-en, body.lang-en .l-th { display: none !important; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); }
+  nav { max-width: 880px; margin: 0 auto; padding: 6px 16px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+  nav .brand { margin-right: auto; display: flex; align-items: center; gap: 8px; color: var(--acc); font-weight: 700; }
+  /* 44px tap targets; the current section is underlined in orange (aria-current set by the script) */
+  nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 10px; border-radius: 8px; color: var(--tx); text-decoration: none; font-size: .95rem; transition: background-color .15s; }
+  nav a:hover { background: #efeee9; }
+  nav a[aria-current="true"] { box-shadow: inset 0 -3px 0 var(--hi); font-weight: 600; }
+  .pbtn { font: inherit; font-size: .9rem; font-weight: 600; min-height: var(--tap); min-width: var(--tap); padding: 0 16px; border-radius: 10px; border: 1px solid var(--acc); background: #fff; color: var(--acc); cursor: pointer; transition: background-color .15s, color .15s; }
+  .pbtn:hover, .pbtn[aria-pressed="true"] { background: var(--acc); color: #fff; }
+  .pbtn:focus-visible, a:focus-visible { outline: 3px solid var(--hi-ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { nav a, .pbtn, .btn { transition: none; } }
+  /* link to the real product (https://phaima-chuayma.vercel.app/) */
+  nav a.prod { background: var(--hi-ink); border-color: var(--hi-ink); color: #fff; padding: 0 14px; font-weight: 600; }
+  nav a.prod:hover { background: #8f4109; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 4px; }
+  .btn.prod-big { background: var(--hi-ink); font-size: 1.05rem; padding: 14px 24px; }
+  .btn.prod-big:hover { background: #8f4109; }
+  .live-url { color: var(--mut); font: 600 .9rem ui-monospace, Menlo, monospace; }
+  body.present nav a.prod { display: inline-flex; }
+  /* wide screens: use the width instead of a narrow column with empty sides */
+  nav, main { max-width: 1180px !important; }
+  @media (min-width: 1000px) { body { font-size: 18px; } .photos { gap: 20px; } }
+  /* phone: brand + buttons on the first row, section links in their own row that scrolls sideways */
+  @media (max-width: 640px) {
+    nav { gap: 4px; padding: 6px 12px; }
+    nav .brand { order: 0; }
+    #langBtn, #presentBtn, nav a.prod { order: 1; padding: 0 12px; }
+    nav a.prod { font-size: .85rem; }
+    .navlinks { order: 2; flex: 1 0 100%; display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -12px; padding: 0 8px; }
+    .navlinks::-webkit-scrollbar { display: none; }
+    nav a { padding: 0 10px; font-size: .95rem; white-space: nowrap; flex: none; }
+    main { padding: 0 14px 48px; }
+    section { padding: 28px 0 8px; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; }
+    .lead { font-size: 1.02rem; }
+    .card { padding: 14px; }
+    .diagram { overflow-x: auto; } .diagram svg { min-width: 640px; }
+    body.present main { padding: 0 16px; }
+  }
+  .navlinks { display: contents; }
+  @media (max-width: 640px) { .navlinks { display: flex; } }
+  /* clip, not hidden: hidden makes body a scroll box and the sticky header stops working */
+  body { overflow-x: clip; }
+  /* whole picture, never cropped (the logo is in it): smaller on wide screens, centred */
+  .cover { width: auto; max-width: 100%; max-height: 620px; margin-inline: auto; }
+  #count { display: none; color: var(--mut); font: 600 .85rem ui-monospace, Menlo, monospace; }
+  main { max-width: 880px; margin: 0 auto; padding: 8px 16px 64px; }
+  section { padding: 44px 0 8px; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: 0; }
+  .k { margin: 0; color: var(--hi-ink); font: 600 .8rem/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { margin: 10px 0 8px; font-size: 2.2rem; line-height: 1.2; }
+  h2 { margin: 6px 0 10px; font-size: 1.6rem; }
+  .lead { color: var(--mut); font-size: 1.15rem; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #fdeee2; color: #9a4509; font-size: .85rem; font-weight: 600; margin: 2px 4px 2px 0; }
+  ul { padding-left: 1.2em; } li { margin: 4px 0; }
+  .logo { display: block; flex: none; }
+  .hero { display: flex; gap: 20px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 12px 22px; border-radius: 12px; background: var(--acc); color: #fff; text-decoration: none; font-weight: 600; transition: background-color .15s; }
+  .btn:hover { background: #26324a; }
+  .note { color: var(--mut); font-size: .9rem; }
+  .diagram { margin: 14px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+  .diagram svg { display: block; width: 100%; height: auto; }
+  .nd { fill: #fff; stroke: #c9c3dc; stroke-width: 1.6; }
+  .nd.me { stroke: var(--acc); stroke-width: 2.4; }
+  .nm { font: 700 17px system-ui, sans-serif; fill: var(--tx); text-anchor: middle; }
+  .sb { font: 400 13px system-ui, sans-serif; fill: var(--mut); text-anchor: middle; }
+  .zone { fill: rgba(232, 115, 26, .07); stroke: var(--hi); stroke-width: 2; stroke-dasharray: 8 6; }
+  .zn { font: 700 12px ui-monospace, Menlo, monospace; letter-spacing: .14em; fill: #b5530c; text-anchor: middle; }
+  .ar { stroke: var(--hi); stroke-width: 2.4; fill: none; stroke-dasharray: 6 6; animation: flow 1.1s linear infinite; }
+  .ah { fill: var(--hi); }
+  .nd.me { stroke: var(--hi); }
+  @keyframes flow { to { stroke-dashoffset: -24; } }
+  @media (prefers-reduced-motion: reduce) { .ar { animation: none; } html { scroll-behavior: auto; } }
+
+  /* Present mode: one section per screen. P to start, arrow keys or click to move, Esc to leave. */
+  body.present header { position: static; }
+  body.present nav a { display: none; }
+  body.present #count { display: inline; }
+  body.present main { max-width: 1180px; padding: 0 40px; cursor: pointer; }
+  body.present section { display: none; border: 0; padding: 0; min-height: calc(100vh - 56px); flex-direction: column; justify-content: center; }
+  body.present section.on { display: flex; }
+  body.present h1 { font-size: clamp(2.1rem, 4.6vw, 3.8rem); }
+  body.present h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+  body.present p, body.present li { font-size: clamp(1.1rem, 2vw, 1.55rem); }
+  body.present .k { font-size: 1rem; }
+  body.present .cover { max-height: 52vh; width: auto; max-width: 100%; }
+  body.present .orgs img { height: 120px; max-width: 210px; }
+  body.present .photos img { max-height: 30vh; }
+  body.present .photos figcaption { font-size: 1rem; }
+  @media print { header { display: none; } section { break-inside: avoid; } }
+  /* Present = full-screen slides from the pitch deck, nothing else */
+  #deck { position: fixed; inset: 0; z-index: 50; background: #000; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  #deck[hidden] { display: none; }
+  #deckImg, #deckVid { display: block; width: 100vw; height: 100vh; object-fit: contain; user-select: none; background: #000; }
+  #deckImg[hidden], #deckVid[hidden] { display: none; }
+  /* like the deck's fade transition */
+  #deck .fade { animation: deckfade .45s ease; }
+  @keyframes deckfade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #deck .fade { animation: none; } }
+  #deckCount { position: fixed; left: 16px; bottom: 12px; color: rgba(255,255,255,.7); font: 600 .9rem ui-monospace, Menlo, monospace; }
+  #deckExit { position: fixed; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+  #deckExit:hover { background: rgba(255,255,255,.3); }
+  body.deck-on { overflow: hidden; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span class="l-th">ข้ามไปที่เนื้อหา</span><span class="l-en">Skip to content</span></a>
+<header><nav aria-label="หัวข้อ" data-th-label="หัวข้อ" data-en-label="Sections">
+  <span class="brand"><img class="brandmark" src="img/brand-nav.png" width="102" height="34" alt="ภัยมา-ช่วยมา RescueLink"></span>
+  <span class="navlinks"><a href="#intro"><span class="l-th">บทนำ</span><span class="l-en">Intro</span></a><a href="#problem"><span class="l-th">ปัญหา</span><span class="l-en">Problem</span></a><a href="#solution"><span class="l-th">ทางออก</span><span class="l-en">Solution</span></a><a href="#technical"><span class="l-th">เทคนิค</span><span class="l-en">Technical</span></a><a href="#demo"><span class="l-th">ทดลอง</span><span class="l-en">Demo</span></a><a href="#system"><span class="l-th">ระบบ</span><span class="l-en">System</span></a></span>
+  <span id="count" aria-live="polite"></span>
+  <a class="pbtn prod" href="https://phaima-chuayma.vercel.app/" target="_blank" rel="noopener"><span class="l-th">เปิดระบบจริง</span><span class="l-en">Open the product</span></a>
+  <button id="langBtn" class="pbtn" type="button" title="Switch to English" aria-label="Switch to English" data-th-label="Switch to English" data-en-label="เปลี่ยนเป็นภาษาไทย"><span class="l-th">EN</span><span class="l-en">ไทย</span></button>
+  <button id="presentBtn" class="pbtn" type="button" aria-pressed="false" title="นำเสนอเต็มจอ ปุ่มลูกศรหรือเว้นวรรคเพื่อเลื่อน F เต็มจอ Esc ออก" data-th-title="นำเสนอเต็มจอ ปุ่มลูกศรหรือเว้นวรรคเพื่อเลื่อน F เต็มจอ Esc ออก" data-en-title="Present full screen. Keys: arrows or space to move, F full screen, Esc to leave"><span class="l-th">นำเสนอ</span><span class="l-en">Present</span></button>
+</nav></header>
+<main id="main" tabindex="-1">
+
+<!-- ภัยมา-ช่วยมา (RescueLink) presentation, built on the PostPal kit page: same layout, same Present button.
+     Thai and English: every text has a .l-th and a .l-en twin; the TH/EN button (or ?lang=en) switches.
+     Content: docs/submission.md + what runs today. Seed data only. Never put real personal data in a prototype. -->
+
+<section id="intro">
+  <p class="k"><span class="l-th">บทนำ</span><span class="l-en">Intro</span></p>
+  <picture><source srcset="img/hero.webp" type="image/webp"><img class="cover" src="img/hero.jpg" width="1391" height="1131" alt="ภัยมา-ช่วยมา RescueLink: เรือกู้ภัยแล่นบนถนนหมู่บ้านที่น้ำท่วมยามเย็น" data-th-alt="ภัยมา-ช่วยมา RescueLink: เรือกู้ภัยแล่นบนถนนหมู่บ้านที่น้ำท่วมยามเย็น" data-en-alt="ภัยมา-ช่วยมา RescueLink: a rescue boat on a flooded village street at dusk" fetchpriority="high"></picture>
+  <h1><span class="l-th">ภัยมา-ช่วยมา: ภัยอะไรก็แจ้งได้ ช่องทางไหนก็ถึง</span><span class="l-en">RescueLink: report any disaster, from any channel, and reach the right rescue team</span></h1>
+  <p class="lead"><span class="l-th">คำขอความช่วยเหลือที่ซ้ำ สับสน และไม่ครบ ไปถึงทีมกู้ภัยที่ใช่ พร้อมเหตุผลที่ตรวจสอบได้</span><span class="l-en">Help requests that are repeated, confused and incomplete become one queue, sorted by urgency, with reasons a person can check.</span></p>
+  <div class="card"><b><span class="l-th">ทีม:</span><span class="l-en">Team:</span></b> <span class="l-th">ทีม 11 ภัยมา-ช่วยมา (RescueLink) &middot; ฟิล์ม, อั้ม, หนุน, ดอนนี่</span><span class="l-en">Team 11 ภัยมา-ช่วยมา (RescueLink) &middot; Film, Aum, Noon, Donnie</span> &middot; <b><span class="l-th">หมวด:</span><span class="l-en">Pillar:</span></b> <span class="l-th">6. ชุมชนที่รับมือภัยได้ (Resilient Communities)</span><span class="l-en">6. Resilient Communities</span></div>
+  <p><span class="tag"><span class="l-th">AI อ่านข้อความ</span><span class="l-en">AI reads</span></span><span class="tag"><span class="l-th">กฎคิดคะแนน</span><span class="l-en">rules score</span></span><span class="tag"><span class="l-th">คนเป็นผู้ยืนยัน</span><span class="l-en">a person confirms</span></span></p>
+  <p class="cta"><a class="btn prod-big" href="https://phaima-chuayma.vercel.app/" target="_blank" rel="noopener"><span class="l-th">เปิดระบบจริง ภัยมา-ช่วยมา</span><span class="l-en">Open the live product</span> &rarr;</a> <a class="live-url" href="https://phaima-chuayma.vercel.app/" target="_blank" rel="noopener">phaima-chuayma.vercel.app</a></p>
+  <p class="note orgs-title"><span class="l-th">องค์กรที่เกี่ยวข้อง</span><span class="l-en">Organizations</span></p>
+  <ul class="orgs">
+    <li><img src="img/org-mju.png" width="320" height="320" alt="มหาวิทยาลัยแม่โจ้ (Maejo University)" title="มหาวิทยาลัยแม่โจ้ · Maejo University" loading="lazy"></li>
+    <li><img src="img/org-csmju.png" width="400" height="238" alt="สาขาวิชาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้ (CS MJU)" title="วิทยาการคอมพิวเตอร์ ม.แม่โจ้ · CS MJU" loading="lazy"></li>
+    <li><img src="img/org-maejo-municipality.png" width="322" height="320" alt="เทศบาลเมืองแม่โจ้ จังหวัดเชียงใหม่ (Mae Jo Town Municipality)" title="เทศบาลเมืองแม่โจ้ · Mae Jo Town Municipality" loading="lazy"></li>
+    <li><img src="img/org-maejo-rescue.png" width="327" height="320" alt="หน่วยกู้ชีพ-กู้ภัย เทศบาลเมืองแม่โจ้ (Maejo Rescue Chiang Mai)" title="หน่วยกู้ชีพ-กู้ภัย เทศบาลเมืองแม่โจ้ · Maejo Rescue Chiang Mai" loading="lazy"></li>
+  </ul>
+</section>
+
+<section id="problem">
+  <p class="k"><span class="l-th">ปัญหา</span><span class="l-en">Problem</span></p>
+  <h2><span class="l-th">ตอนเกิดภัย คำขอความช่วยเหลือท่วมเข้ามาพร้อมกัน</span><span class="l-en">In a disaster, help requests flood in all at once</span></h2>
+  <div class="photos">
+    <figure>
+      <img src="img/flood.webp" width="640" height="426" loading="lazy" alt="คนลุยน้ำและเข็นเรือกลางถนนในเมืองที่น้ำท่วมในประเทศไทย" data-th-alt="คนลุยน้ำและเข็นเรือกลางถนนในเมืองที่น้ำท่วมในประเทศไทย" data-en-alt="People wading and pushing boats down a flooded city street in Thailand">
+      <figcaption><span class="l-th">น้ำท่วม: คนลุยน้ำและเข็นเรือกลางถนนในเมือง</span><span class="l-en">Flood: people wade and push boats down a city street</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/quake-sao.webp" width="640" height="453" loading="lazy" alt="เจ้าหน้าที่กู้ภัยหน้าตึก สตง. ที่กรุงเทพฯ ถล่มหลังแผ่นดินไหว มี.ค. 2025" data-th-alt="เจ้าหน้าที่กู้ภัยหน้าตึก สตง. ที่กรุงเทพฯ ถล่มหลังแผ่นดินไหว มี.ค. 2025" data-en-alt="Rescue workers and officials in front of the collapsed State Audit Office tower in Bangkok after the March 2025 earthquake">
+      <figcaption><span class="l-th">แผ่นดินไหว มี.ค. 2025: ตึก สตง. ที่กรุงเทพฯ ถล่ม</span><span class="l-en">Earthquake, March 2025: the State Audit Office tower in Bangkok collapsed</span></figcaption>
+    </figure>
+  </div>
+  <p><span class="l-th">น้ำท่วมเชียงใหม่ปี 67 และหาดใหญ่ปี 68: โพสต์ขอความช่วยเหลือเต็มกลุ่ม LINE และ Facebook หลายโพสต์ไม่บอกว่าอยู่ตรงไหน บางบ้านโพสต์ซ้ำหลายรอบ แต่บ้านที่มีคนแก่ติดอยู่กลับไม่มีใครเห็น</span><span class="l-en">Chiang Mai floods 2024 and Hat Yai floods 2025: LINE and Facebook groups filled with help posts. Many did not say where they were, some homes posted many times, and a home with an elderly person trapped inside was never seen.</span></p>
+  <ul>
+    <li><b><span class="l-th">ผู้ใช้หลัก:</span><span class="l-en">The user:</span></b> <span class="l-th">หัวหน้าทีมกู้ภัยและศูนย์สั่งการ ที่ต้องไล่อ่านแชทเองว่าจะไปช่วยใครก่อน</span><span class="l-en">a rescue team lead or a command centre officer who reads every chat by hand to decide who to help first.</span></li>
+    <li><b><span class="l-th">ผลที่เกิด:</span><span class="l-en">What goes wrong:</span></b> <span class="l-th">มาก่อนได้ก่อน ผู้สูงอายุติดเตียงในบ้านที่น้ำกำลังขึ้น รอนานเท่าเคสที่ไม่ด่วน และทีมที่มีเรืออาจไม่เห็นเคส</span><span class="l-en">first come, first served. A bedridden elder in a house with rising water waits as long as a case that is not urgent, and the team with a boat may never see the case.</span></li>
+    <li><b><span class="l-th">ไม่ได้มีแค่น้ำท่วม:</span><span class="l-en">Not only floods:</span></b> <span class="l-th">แผ่นดินไหวเมียนมา มี.ค. 2025 ทำให้อาคารในกรุงเทพฯ ถล่ม และภาคเหนือเจอน้ำท่วม ดินถล่ม และไฟป่าในปีเดียวกัน</span><span class="l-en">the Myanmar earthquake in March 2025 brought down a building in Bangkok, and the North had floods, landslides and forest fires in the same year.</span></li>
+  </ul>
+</section>
+
+<section id="solution">
+  <p class="k"><span class="l-th">ทางออก</span><span class="l-en">Solution</span></p>
+  <h2><span class="l-th">คิวเดียว เรียงตามความด่วน พร้อมเหตุผล และคนกดยืนยัน</span><span class="l-en">One queue, sorted by urgency, with reasons, and a person confirms</span></h2>
+  <p><span class="l-th">ผู้แจ้งส่งเรื่องทาง LINE หรือฟอร์มเว็บ หรือพูดผ่านปุ่มไมค์ AI อ่านข้อความว่าเป็นภัยอะไร มีกี่คน และมีกลุ่มเปราะบางไหม จากนั้นกฎคิดคะแนนความด่วน ศูนย์สั่งการเห็นคิวบนแผนที่ เลือกหน่วยที่ใกล้ที่สุดตามถนนจริง แล้วหน่วยกดรับงาน</span><span class="l-en">People report through LINE, a web form or the microphone button. The AI reads which hazard it is, how many people, and who is vulnerable. Rules then score the urgency. The command centre sees the queue on a map, picks the nearest unit by road, and the unit accepts the job.</span></p>
+  <div class="card"><b><span class="l-th">ฟีเจอร์หลัก:</span><span class="l-en">Must-have feature:</span></b> <span class="l-th">คัดแยกเคส + แนะนำทีม พร้อมให้คนยืนยัน: AI อ่านและอธิบาย กฎตัดสิน คนเป็นผู้กดยืนยันทุกครั้ง</span><span class="l-en">triage a case and suggest a team, with a person confirming: the AI reads and explains, rules decide, a person always presses confirm.</span></div>
+  <ul>
+    <li><b><span class="l-th">AI ไม่แน่ใจ = ไม่เดา:</span><span class="l-en">Not sure = no guess:</span></b> <span class="l-th">"ติดอยู่ในอาคาร 3 คน" ไม่บอกภัย ระบบจึงไม่เดาว่าเป็นน้ำท่วม</span><span class="l-en">"3 people trapped in a building" names no hazard, so the system does not guess a flood.</span></li>
+    <li><b><span class="l-th">เคสซ้ำ:</span><span class="l-en">Duplicates:</span></b> <span class="l-th">ระบบเสนอเคสที่อาจซ้ำจากระยะทาง เวลา ข้อความ และผู้แจ้ง หมุดห่างไม่เกิน 25 ม. ถือเป็นจุดเดียวกัน (GPS มือถือคลาดได้) 25–50 ม. ให้เจ้าหน้าที่ตรวจเอง พร้อมเหตุผลเป็นภาษาไทย เจ้าหน้าที่เป็นคนกดรวม เมื่อรวมแล้วเคสหลักแสดงจำนวนคนมากสุด กลุ่มเปราะบางครบทุกกลุ่ม และยกเลิกการรวมได้</span><span class="l-en">the system suggests possible duplicates from distance, time, text and reporter. Pins within 25 m count as one spot (phone GPS drifts); 25–50 m is left for an officer to check, with the reasons in Thai. An officer merges them; the main case then shows the largest head count and every vulnerable group, and the merge can be undone.</span></li>
+    <li><b><span class="l-th">ของจริงและข้อมูลจำลอง:</span><span class="l-en">Real and mocked:</span></b> <span class="l-th">LINE, ฟอร์มแจ้งเหตุ, dashboard ศูนย์สั่งการและหน่วย และ AI บน Bedrock ทำงานจริง ส่วนเคสและหน่วยทั้งหมดในเดโมเป็นข้อมูลจำลอง</span><span class="l-en">LINE, the report form, the command centre and unit dashboards and the AI on Bedrock are real; every case and unit in the demo is made up.</span></li>
+  </ul>
+</section>
+
+<section id="technical">
+  <p class="k"><span class="l-th">เทคนิค</span><span class="l-en">Technical</span></p>
+  <h2><span class="l-th">AI ทำงานบน AWS: Bedrock ผ่าน AgentCore Runtime</span><span class="l-en">The AI runs on AWS: Bedrock through AgentCore Runtime</span></h2>
+  <div class="diagram">
+    <svg viewBox="0 0 1040 330" role="img" aria-label="เส้นทางคำขอ: เบราว์เซอร์ → Amazon CloudFront → Amazon API Gateway → AWS Lambda → AgentCore Runtime PhaimaClassify → Amazon Bedrock Claude และ CloudFront อ่านหน้าเว็บจาก Amazon S3 bucket ส่วนตัว" data-th-label="เส้นทางคำขอ: เบราว์เซอร์ → Amazon CloudFront → Amazon API Gateway → AWS Lambda → AgentCore Runtime PhaimaClassify → Amazon Bedrock Claude และ CloudFront อ่านหน้าเว็บจาก Amazon S3 bucket ส่วนตัว" data-en-label="Request path: browser, Amazon CloudFront, Amazon API Gateway, AWS Lambda, AgentCore Runtime PhaimaClassify, Amazon Bedrock Claude. CloudFront also reads the page from a private Amazon S3 bucket.">
+      <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+      <rect class="zone" x="686" y="26" width="160" height="150" rx="16"/>
+      <text class="zn" x="766" y="48">AGENTCORE</text>
+      <g class="nd-g">
+        <rect class="nd" x="20" y="70" width="130" height="86" rx="14"/><text class="nm l-th" x="85" y="108">เบราว์เซอร์</text><text class="nm l-en" x="85" y="108">Browser</text><text class="sb l-th" x="85" y="130">หน้าเดโม</text><text class="sb l-en" x="85" y="130">demo page</text>
+        <rect class="nd" x="190" y="70" width="130" height="86" rx="14"/><text class="nm" x="255" y="108">CloudFront</text><text class="sb l-th" x="255" y="130">ที่อยู่ https เดียว</text><text class="sb l-en" x="255" y="130">one https address</text>
+        <rect class="nd" x="360" y="70" width="130" height="86" rx="14"/><text class="nm" x="425" y="108">API Gateway</text><text class="sb" x="425" y="130">/api/ask</text>
+        <rect class="nd" x="530" y="70" width="130" height="86" rx="14"/><text class="nm" x="595" y="108">Lambda</text><text class="sb l-th" x="595" y="130">ฟังก์ชันเล็ก</text><text class="sb l-en" x="595" y="130">small function</text>
+        <rect class="nd me" x="701" y="70" width="130" height="86" rx="14"/><text class="nm" x="766" y="108">Runtime</text><text class="sb" x="766" y="130">PhaimaClassify</text>
+        <rect class="nd" x="870" y="70" width="130" height="86" rx="14"/><text class="nm" x="935" y="108">Bedrock</text><text class="sb" x="935" y="130">Claude</text>
+        <rect class="nd" x="190" y="226" width="130" height="86" rx="14"/><text class="nm" x="255" y="264">S3</text><text class="sb l-th" x="255" y="286">bucket ส่วนตัว</text><text class="sb l-en" x="255" y="286">private bucket</text>
+      </g>
+      <path class="ar" d="M150,113 H186" marker-end="url(#arr)"/>
+      <path class="ar" d="M320,113 H356" marker-end="url(#arr)"/>
+      <path class="ar" d="M490,113 H526" marker-end="url(#arr)"/>
+      <path class="ar" d="M660,113 H697" marker-end="url(#arr)"/>
+      <path class="ar" d="M831,113 H866" marker-end="url(#arr)"/>
+      <path class="ar" d="M255,156 V222" marker-end="url(#arr)"/>
+      <text class="sb l-th" x="268" y="196" style="text-anchor:start">อ่านหน้าเว็บ</text><text class="sb l-en" x="268" y="196" style="text-anchor:start">reads the page</text>
+    </svg>
+  </div>
+  <ul>
+    <li><b><span class="l-th">AI ทุกครั้งเรียกผ่าน Amazon Bedrock</span><span class="l-en">Every AI call goes through Amazon Bedrock</span></b> <span class="l-th">(Claude, ap-southeast-1) ทั้งการอ่านข้อความแจ้งเหตุและการเกลาข้อความจากเสียง ไม่มี API key ใดอยู่นอก AWS</span><span class="l-en">(Claude, ap-southeast-1): reading help messages and cleaning up speech-to-text. No API key lives outside AWS.</span></li>
+    <li><b><span class="l-th">AgentCore: ใช้ Runtime</span><span class="l-en">AgentCore: Runtime</span></b> <span class="l-th">ให้ AI รันได้โดยไม่พึ่งเครื่องใครเครื่องหนึ่ง ระบบเต็ม (LINE, backend, dashboard) เรียก runtime ตัวเดียวกันผ่าน Lambda <code>phaima-ai-proxy</code> · ไม่ใช้ Gateway, Memory, Identity เพราะ tool เป็นฟังก์ชันในโค้ด แต่ละเคสตัดสินจากข้อความของตัวเอง และผู้ใช้ไม่ได้ถาม AI ตรง</span><span class="l-en">so the AI does not depend on anyone's laptop. The full system (LINE, backend, dashboard) calls the same runtime through the Lambda <code>phaima-ai-proxy</code>. No Gateway, Memory or Identity: the tools are Python functions in the code, each case stands on its own message, and users never ask the AI directly.</span></li>
+    <li><b><span class="l-th">ข้อมูลผู้ประสบภัยปลอดภัย:</span><span class="l-en">Keeping victims' data safe:</span></b> <span class="l-th">แต่ละศูนย์และหน่วยเห็นเฉพาะเคสของศูนย์ตัวเอง เคสที่หน่วยไปช่วย หรือเคสที่ขอกำลังเสริม กำหนดในฐานข้อมูลและใน API ทั้งสองชั้น ข้อความผู้แจ้งถูกส่งให้ AI เป็นข้อมูลเท่านั้น คำสั่งแอบแฝงในข้อความเปลี่ยนคะแนนไม่ได้ (ทดสอบแล้ว) และจำกัดจำนวนเคสต่อผู้แจ้งกันสแปม</span><span class="l-en">each centre and unit sees only its own centre's cases, cases it is sent to, or open backup calls, enforced in both the database and the API. The reporter's text reaches the AI as data only, so hidden instructions in a message cannot change the score (tested), and cases per reporter are capped against spam.</span></li>
+    <li><b><span class="l-th">สิ่งที่อยู่ในโค้ดและกับคน:</span><span class="l-en">What stays in code and with people:</span></b> <span class="l-th">AI แค่อ่านและอธิบาย คะแนนความด่วนมาจากกฎ ถ้า Bedrock ไม่ตอบ ระบบใช้กฎคำสำคัญแทนและยังทำงานต่อได้ การส่งหน่วยเกิดหลังคนกดยืนยันเท่านั้น</span><span class="l-en">the AI only reads and explains; the urgency score comes from rules. If Bedrock does not answer, keyword rules take over and the system keeps working. A unit is sent only after a person confirms.</span></li>
+  </ul>
+</section>
+
+<section id="demo">
+  <p class="k"><span class="l-th">ทดลอง</span><span class="l-en">Demo</span></p>
+  <h2><span class="l-th">ลองเลย</span><span class="l-en">Try it live</span></h2>
+  <p><span class="l-th">วางข้อความขอความช่วยเหลือ แล้วดูว่า AI อ่านได้ภัยอะไร ความด่วนเท่าไร และเพราะอะไร จากนั้นกดยืนยันเข้าคิว</span><span class="l-en">Paste a help message and see which hazard the AI reads, how urgent the rules score it, and why. Then confirm it into the queue.</span></p>
+  <p><a class="btn" href="app.html"><span class="l-th">เปิดหน้าคัดแยกเคส</span><span class="l-en">Open the triage app</span></a></p>
+  <p class="note"><span class="l-th">ข้อมูลในเดโมเป็นข้อมูลจำลองทั้งหมด หน้านี้ไม่ต้องล็อกอิน</span><span class="l-en">Every case in the demo is made up. This page needs no sign-in.</span></p>
+</section>
+
+<!-- Every role's real screen on Vercel. "ลองหน้าตัวอย่าง" = /preview/* (same screens, mock data, no sign-in);
+     "ระบบจริง" needs an account, so it is shown as a second, plain link. Seed data only. -->
+<section id="system">
+  <p class="k"><span class="l-th">ระบบ</span><span class="l-en">System</span></p>
+  <h2><span class="l-th">ระบบจริง: ทุกคนในเหตุการณ์ใช้หน้าของตัวเอง</span><span class="l-en">The real system: a screen for everyone in the response</span></h2>
+  <p class="note"><span class="l-th">ปุ่มส้มเปิดหน้าจอจริงด้วยข้อมูลจำลอง ไม่ต้องล็อกอิน ลิงก์ "ระบบจริง" ต้องใช้บัญชีของหน่วยงาน</span><span class="l-en">Orange buttons open the real screens with made-up data, no sign-in. "Live system" links need an agency account.</span></p>
+  <ol class="roles">
+    <li class="role">
+      <b><span class="l-th">1 · ผู้ประสบภัย</span><span class="l-en">1 · Person asking for help</span></b>
+      <small><span class="l-th">แจ้งเหตุพร้อมรูปหรือเสียงทาง LINE แล้วดูว่าหน่วยกำลังมา</span><span class="l-en">Reports by LINE with a photo or voice, then sees the unit on its way.</span></small>
+      <a class="btn" href="https://phaima-chuayma.vercel.app/preview/victim" target="_blank" rel="noopener"><span class="l-th">ลองหน้าตัวอย่าง</span><span class="l-en">Try the preview</span></a>
+      <a class="live" href="https://line.me/R/ti/p/@586xkbmk" target="_blank" rel="noopener"><span class="l-th">ระบบจริง: เพิ่มเพื่อน LINE</span><span class="l-en">Live: add our LINE</span></a>
+    </li>
+    <li class="role">
+      <b><span class="l-th">2 · กอ.ปภ. (ศูนย์สั่งการ)</span><span class="l-en">2 · Command centre (DDPM)</span></b>
+      <small><span class="l-th">เห็นทุกเคสบนแผนที่และรูปจากผู้แจ้ง กดเคสแล้วเลือกหน่วยที่ใกล้ที่สุดเพื่อมอบงาน</span><span class="l-en">Sees every case on the map with the reporter's photos, taps a case and gives it to the nearest unit.</span></small>
+      <a class="btn" href="https://phaima-chuayma.vercel.app/preview/command" target="_blank" rel="noopener"><span class="l-th">ลองหน้าตัวอย่าง</span><span class="l-en">Try the preview</span></a>
+      <a class="live" href="https://phaima-chuayma.vercel.app/command" target="_blank" rel="noopener"><span class="l-th">ระบบจริง (ต้องล็อกอิน)</span><span class="l-en">Live (sign-in)</span></a>
+    </li>
+    <li class="role">
+      <b><span class="l-th">3 · หน่วยงาน (หัวหน้าหน่วย)</span><span class="l-en">3 · Rescue unit (leader)</span></b>
+      <small><span class="l-th">รับงานที่ กอ.ปภ. มอบเท่านั้น ระบุคนและอุปกรณ์ที่ไป เห็นรูปเดียวกับศูนย์</span><span class="l-en">Accepts only jobs the centre gives, says who and what goes, sees the same photos as the centre.</span></small>
+      <a class="btn" href="https://phaima-chuayma.vercel.app/preview/unit" target="_blank" rel="noopener"><span class="l-th">ลองหน้าตัวอย่าง</span><span class="l-en">Try the preview</span></a>
+      <a class="live" href="https://phaima-chuayma.vercel.app/unit" target="_blank" rel="noopener"><span class="l-th">ระบบจริง (ต้องล็อกอิน)</span><span class="l-en">Live (sign-in)</span></a>
+    </li>
+    <li class="role">
+      <b><span class="l-th">4 · สมาชิกทีม</span><span class="l-en">4 · Crew member</span></b>
+      <small><span class="l-th">กดสถานะ ออกเดินทาง ถึงแล้ว นำส่ง และส่งตำแหน่งระหว่างทาง รับหรือปิดงานเองไม่ได้</span><span class="l-en">Taps en route, on scene, transporting and shares location. Cannot accept or close a job.</span></small>
+      <a class="btn" href="https://phaima-chuayma.vercel.app/preview/unit/member" target="_blank" rel="noopener"><span class="l-th">ลองหน้าตัวอย่าง</span><span class="l-en">Try the preview</span></a>
+      <span class="live"><span class="l-th">ระบบจริง: เปิดจากลิงก์ภารกิจที่หัวหน้าส่งให้</span><span class="l-en">Live: from the mission link the leader shares</span></span>
+    </li>
+    <li class="role">
+      <b><span class="l-th">5 · ติดตามการปฏิบัติงาน</span><span class="l-en">5 · Tracking the response</span></b>
+      <small><span class="l-th">รายงานจากหน่วยและสรุปรายวันของทุกหน่วย ผู้แจ้งก็ติดตามเคสของตัวเองได้</span><span class="l-en">Reports from units and a daily summary of every unit; the reporter can follow their own case.</span></small>
+      <a class="btn" href="https://phaima-chuayma.vercel.app/preview/command/reports" target="_blank" rel="noopener"><span class="l-th">ลองหน้าตัวอย่าง</span><span class="l-en">Try the preview</span></a>
+      <a class="live" href="https://phaima-chuayma.vercel.app/preview/victim/track" target="_blank" rel="noopener"><span class="l-th">หน้าติดตามของผู้แจ้ง (ตัวอย่าง)</span><span class="l-en">Reporter's tracking page (preview)</span></a>
+    </li>
+  </ol>
+</section>
+
+</main>
+<!-- Present = the pitch deck only (phaima-pitch.pptx exported to slides/s01.png …). The page above stays for reading. -->
+<div id="deck" hidden aria-roledescription="slides" aria-label="สไลด์นำเสนอ"><img id="deckImg" alt=""><video id="deckVid" muted playsinline loop preload="auto" hidden></video><span id="deckCount" aria-live="polite"></span><button id="deckExit" type="button" aria-label="ออกจากการนำเสนอ">&times;</button></div>
+<script>
+(function () {
+  'use strict';
+  // language: the page is Thai. English only after tapping EN (or ?lang=en); the choice is kept in the address,
+  // so a reload or the Present view stays in the same language, but a new visit always opens in Thai.
+  var body = document.body;
+  function swap(attr, en) {
+    [].forEach.call(document.querySelectorAll('[data-th-' + attr + ']'), function (el) {
+      el.setAttribute(attr === 'label' ? 'aria-label' : attr, el.getAttribute('data-' + (en ? 'en' : 'th') + '-' + attr));
+    });
+  }
+  function setLang(l) {
+    var en = l === 'en';
+    body.classList.toggle('lang-en', en);
+    document.documentElement.lang = en ? 'en' : 'th';
+    document.title = en ? 'RescueLink (ภัยมา-ช่วยมา): presentation' : 'ภัยมา-ช่วยมา (RescueLink): นำเสนอ';
+    swap('alt', en); swap('label', en); swap('title', en);
+    var b = document.getElementById('langBtn'); b.title = b.getAttribute('aria-label');
+    [].forEach.call(document.querySelectorAll('a[href^="app.html"]'), function (a) { a.setAttribute('href', 'app.html' + (en ? '?lang=en' : '')); });
+    var s = location.search.replace(/([?&])lang=(en|th)&?/, '$1').replace(/[?&]$/, '');
+    if (en) s += (s ? '&' : '?') + 'lang=en';
+    try { history.replaceState(null, '', location.pathname + s + location.hash); } catch (e) { /* sandboxed: the page still switches */ }
+    document.dispatchEvent(new Event('langchange'));
+  }
+  try { localStorage.removeItem('lang'); } catch (e) { /* old versions saved the choice; a new visit is Thai again */ }
+  setLang((/[?&]lang=(en|th)\b/.exec(location.search) || [])[1] || 'th');
+  document.getElementById('langBtn').addEventListener('click', function () { setLang(body.classList.contains('lang-en') ? 'th' : 'en'); });
+})();
+(function () {
+  'use strict';
+  var secs = [].slice.call(document.querySelectorAll('main section'));
+  var body = document.body, btn = document.getElementById('presentBtn'), cnt = document.getElementById('count'), i = 0;
+  if (!secs.length || !btn) return;
+  function idx(hash) { var h = (hash || '').replace('#', ''); for (var k = 0; k < secs.length; k++) { if (secs[k].id === h) return k; } return 0; }
+  function show(n) {
+    i = Math.max(0, Math.min(secs.length - 1, n));
+    secs.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+    count();
+    try { history.replaceState(null, '', location.search + '#' + secs[i].id); } catch (e) { /* sandboxed: the slide still changes */ }
+    window.scrollTo(0, 0);
+  }
+  // the slide number + the section name in the language on screen
+  function count() {
+    if (!on()) return;
+    var lab = secs[i].querySelector('.k');
+    var vis = lab && (lab.querySelector(body.classList.contains('lang-en') ? '.l-en' : '.l-th') || lab);
+    cnt.textContent = (i + 1) + ' / ' + secs.length + (vis ? '  ' + vis.textContent : '');
+  }
+  document.addEventListener('langchange', count);
+  function label(present) {
+    btn.innerHTML = present ? '<span class="l-th">ออก</span><span class="l-en">Exit</span>' : '<span class="l-th">นำเสนอ</span><span class="l-en">Present</span>';
+  }
+  // Present shows only the pitch deck: slides/s01.png … s11.png (exported from phaima-pitch.pptx)
+  var SLIDES = 11, deck = document.getElementById('deck'), img = document.getElementById('deckImg'), dc = document.getElementById('deckCount');
+  // slides 1 and 11 have video in the deck: PowerPoint rendered them to MP4 (video + the text on it)
+  var VIDEO = { 0: true, 10: true }, vid = document.getElementById('deckVid');
+  var src = function (n) { return 'slides/s' + (n < 9 ? '0' : '') + (n + 1) + '.png'; };
+  var vsrc = function (n) { return 'slides/s' + (n < 9 ? '0' : '') + (n + 1) + '.mp4'; };
+  function fade(el) { el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }
+  show = function (n) {
+    i = Math.max(0, Math.min(SLIDES - 1, n));
+    var label = (body.classList.contains('lang-en') ? 'Slide ' : 'สไลด์ ') + (i + 1) + ' / ' + SLIDES;
+    if (VIDEO[i]) {
+      img.hidden = true;
+      vid.poster = src(i);                       // the still frame shows until the video starts
+      if (vid.getAttribute('src') !== vsrc(i)) vid.src = vsrc(i);
+      vid.setAttribute('aria-label', label);
+      vid.hidden = false; vid.currentTime = 0;
+      var pl = vid.play(); if (pl && pl.catch) pl.catch(function () { /* blocked: the poster still shows the slide */ });
+      fade(vid);
+    } else {
+      vid.pause(); vid.hidden = true;
+      img.src = src(i); img.alt = label; img.hidden = false;
+      fade(img);
+    }
+    dc.textContent = (i + 1) + ' / ' + SLIDES;
+    if (i + 1 < SLIDES) { var pre = new Image(); pre.src = src(i + 1); } // the next slide is ready before the click
+  };
+  vid.addEventListener('error', function () { if (!vid.hidden) { vid.hidden = true; img.src = src(i); img.hidden = false; } }); // no MP4: show the picture
+  count = function () {};
+  secs = { length: SLIDES };
+  function on() { return !deck.hidden; }
+  function enter() {
+    deck.hidden = false; body.classList.add('deck-on'); btn.setAttribute('aria-pressed', 'true'); show(0);
+    var d = document.documentElement;
+    if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(function () { /* still shows the slides */ });
+  }
+  function leave() {
+    vid.pause();
+    deck.hidden = true; body.classList.remove('deck-on'); btn.setAttribute('aria-pressed', 'false'); label(false);
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+  }
+  document.getElementById('deckExit').addEventListener('click', function (e) { e.stopPropagation(); leave(); });
+  deck.addEventListener('click', function (e) {
+    if (e.target.closest('button')) return;
+    if (e.clientX > window.innerWidth * 0.33) show(i + 1); else show(i - 1);
+  });
+  // leaving full screen with the browser's own Esc also closes the slides
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && on()) leave(); });
+  function full() {
+    var d = document.documentElement;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (d.requestFullscreen) d.requestFullscreen().catch(function () { /* the browser's own full screen still works */ });
+  }
+  btn.addEventListener('click', function () { if (on()) leave(); else enter(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (!on()) { if (k === 'p' || k === 'P') { enter(); e.preventDefault(); } return; }
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') show(i + 1);
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') show(i - 1);
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(secs.length - 1);
+    else if (k === 'f' || k === 'F') full();
+    else if (k === 'Escape' || k === 'p' || k === 'P') leave();
+    else return;
+    e.preventDefault();
+  });
+  if (/[?&]present\b/.test(location.search)) enter();
+})();
+(function () {
+  'use strict';
+  // nav: mark the section in view with aria-current so people (and screen readers) know where they are
+  if (!('IntersectionObserver' in window)) return;
+  var links = {};
+  [].forEach.call(document.querySelectorAll('nav a[href^="#"]'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  function mark(id) { Object.keys(links).forEach(function (k) { if (k === id) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); }); }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) mark(e.target.id); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  [].forEach.call(document.querySelectorAll('main section[id]'), function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>

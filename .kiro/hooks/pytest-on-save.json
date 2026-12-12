@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run pytest when rescue/ or phaima/ Python files are saved",
+      "trigger": "PostFileSave",
+      "description": "Runs `uv run pytest -q` after saving a .py file under rescue/ or phaima/ so a broken rule or classifier shows up right away.",
+      "matcher": "(^|/)(rescue|phaima)/.*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "uv run pytest -q",
+        "timeout": 120
+      }
+    }
+  ]
+}

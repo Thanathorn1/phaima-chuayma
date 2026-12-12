@@ -1,0 +1,87 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+# dependencies
+node_modules/
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# env files — NEVER commit real keys
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+# Local Claude Code settings (preview config etc.), not part of the app
+.claude/
+
+# supabase
+.supabase/
+
+# python / uv (Kiro bootcamp)
+.venv/
+__pycache__/
+.pytest_cache/
+data/audit_log.json
+
+# pitch (Donnie): generated deck/clip outputs (node_modules/ is covered above); rebuild with `npm run deck` / `npm run clip`
+pitch/out/
+.playwright-mcp/
+
+# private keys / certificates / key material: never commit
+*.key
+*.p12
+*.pfx
+*.p8
+*.jks
+id_rsa*
+id_ed25519*
+
+# local scratch files and Supabase CLI state (security review 2 Dec, finding 21)
+/_*.log
+/_*.cmd
+/_*.ps1
+/_*.txt
+/_*.html
+backend/supabase/.temp/
+.kiro/steering/project-context.md

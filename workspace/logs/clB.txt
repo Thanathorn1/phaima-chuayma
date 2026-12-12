@@ -1,0 +1,11 @@
+npm notice run npx
+npm notice run ^"supabase^" db query --remote --yes --file supabase\scripts\cleanup_e2e.sql
+Target: project ภัยมา ช่วยมา (ozgolnurzkgobhwvztrd) · production
+Confirmed by --yes: Run a SQL statement on project ภัยมา ช่วยมา (ozgolnurzkgobhwvztrd) · production
+┌────────────┬─────────────────────┬────────────────────────┬───────────────────┬────────────┬──────────────┐
+│ cases_left │ beacon_reports_left │ merge_suggestions_left │ hazard_zones_left │ teams_kept │ members_kept │
+├────────────┼─────────────────────┼────────────────────────┼───────────────────┼────────────┼──────────────┤
+│ 5          │ 0                   │ 0                      │ 0                 │ 5          │ 3            │
+└────────────┴─────────────────────┴────────────────────────┴───────────────────┴────────────┴──────────────┘
+A new version of Supabase CLI is available: v3.2.0 (currently installed v3.1.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

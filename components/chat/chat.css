@@ -1,0 +1,68 @@
+/* Case chat (Aum 21 Nov). Own file so globals.css (Noon) is not touched. Buttons ≥ 48px, text ≥ 16px, no emoji. */
+.ch { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.ch-list {
+  display: flex; flex-direction: column; gap: 10px;
+  max-height: min(56vh, 560px); overflow-y: auto; padding: 4px 2px;
+  overscroll-behavior: contain;
+}
+.ch-note { color: var(--ink3, #6b6b6b); font-size: 16px; margin: 4px 0; }
+.ch-err { color: var(--crit, #b3122b); font-size: 16px; margin: 4px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ch-link { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line, #ddd); background: var(--surface, #fff); font: inherit; cursor: pointer; }
+
+/* status line in the middle, like a system message */
+.ch-status {
+  align-self: center; max-width: 92%;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 6px; align-items: start;
+  background: var(--brand-tint, #e6f0ee); color: var(--ink, #1a1a1a);
+  border-radius: 12px; padding: 8px 12px; font-size: 15px;
+}
+.ch-status svg { margin-top: 4px; color: var(--brand, #0b5d53); }
+.ch-status time { grid-column: 2; font-size: 14px; color: var(--ink2, #4a4a4a); }
+
+.ch-msg { display: flex; flex-direction: column; align-items: flex-start; max-width: 86%; }
+.ch-msg.mine { align-self: flex-end; align-items: flex-end; }
+.ch-who { font-size: 14px; color: var(--ink2, #4a4a4a); margin: 0 6px 2px; font-weight: 600; }
+.ch-msg.reporter .ch-who { color: var(--crit, #b3122b); }
+.ch-bubble {
+  background: var(--surface, #fff); border: 1px solid var(--line, #ddd);
+  border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow: hidden;
+}
+.ch-msg.mine .ch-bubble { background: var(--brand, #0b5d53); color: #fff; border-color: var(--brand, #0b5d53); }
+.ch-msg.reporter .ch-bubble { border-color: var(--crit, #b3122b); }
+.ch-text { margin: 0 4px; font-size: 16px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.ch-time { font-size: 14px; color: var(--ink3, #6b6b6b); margin: 2px 6px 0; }
+.ch-media { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
+.ch-media img, .ch-video { display: block; width: 100%; max-width: 320px; max-height: 320px; object-fit: cover; border-radius: 12px; background: #000; }
+
+.ch-compose { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line, #ddd); padding-top: 12px; }
+.ch-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ch-tool {
+  min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 12px; border: 2px solid var(--line, #ddd); background: var(--surface, #fff);
+  font: inherit; font-size: 16px; font-weight: 600; color: var(--ink, #1a1a1a); cursor: pointer;
+}
+.ch-tool:disabled, .ch-send:disabled { opacity: .5; cursor: default; }
+.ch-row { display: flex; gap: 8px; align-items: flex-end; }
+.ch-input {
+  flex: 1; min-height: 56px; max-height: 160px; resize: vertical;
+  border: 2px solid var(--line, #ddd); border-radius: 12px; padding: 14px 12px; font: inherit; font-size: 17px;
+}
+.ch-send {
+  width: 56px; height: 56px; flex: none; border-radius: 12px; border: 0;
+  background: var(--brand, #0b5d53); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.ch-hint { font-size: 14px; color: var(--ink3, #6b6b6b); margin: 0; }
+.ch-progress { position: relative; height: 28px; border-radius: 8px; background: var(--line, #ddd); overflow: hidden; }
+.ch-progress span { position: absolute; inset: 0 auto 0 0; background: var(--brand, #0b5d53); transition: width .2s; }
+.ch-progress em { position: relative; font-style: normal; font-size: 14px; line-height: 28px; padding-left: 10px; color: #fff; mix-blend-mode: difference; }
+
+.ch-viewer {
+  position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, .9);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; cursor: zoom-out;
+}
+.ch-viewer img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 8px; }
+.ch-viewer p { color: #fff; font-size: 16px; margin: 0; text-align: center; }
+
+/* /command side panel: the chat fills the panel instead of a sheet */
+.cc-chat { display: flex; flex-direction: column; gap: 8px; }
+.cc-chat .ch-list { max-height: calc(100vh - 380px); min-height: 200px; }

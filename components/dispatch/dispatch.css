@@ -1,0 +1,362 @@
+/* Unit screen /unit (Donnie). Tokens from globals.css; big targets for one hand; no gradients, no soft shadows. */
+.dp {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 14px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 17px;
+}
+.dp-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dp-head h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+.dp-left {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-tint);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+.dp-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dp-offer {
+  border: 3px solid var(--crit);
+}
+/* the centre moved a problem job to another unit: only the finish button gets the red frame + "!"; the note is plain text */
+.dp-taken-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 4px 0;
+  color: var(--ink);
+}
+.dp-taken-bar svg {
+  flex: none;
+}
+.dp-taken-bar div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 17px;
+}
+.dp-flag {
+  position: relative;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--crit);
+}
+.dp-bang {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--crit);
+  border: 3px solid var(--crit);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+}
+.dp-offer.over {
+  border-color: var(--high);
+}
+.dp-offer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dp-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--crit);
+}
+.dp-count.over {
+  color: var(--high);
+  font-size: 18px;
+}
+.dp-est {
+  font-size: 14px;
+  color: var(--ink3);
+  margin-top: -6px;
+}
+.dp-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.dp-raw {
+  border-left: 3px solid var(--line2);
+  padding: 2px 0 2px 10px;
+  color: var(--ink2);
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dp-raw small {
+  display: block;
+  font-size: 14px;
+  color: var(--ink3);
+}
+.dp-raw-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--ink2);
+}
+.dp-note {
+  background: var(--sunk);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.dp-warn {
+  background: var(--high-bg);
+  color: var(--high);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+.dp-err {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--crit);
+  font-weight: 600;
+}
+.dp-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dp-sbtn {
+  width: 100%;
+  min-height: 72px;
+  font-size: 21px;
+}
+.dp-sbtn:disabled {
+  opacity: 0.35;
+}
+.dp-problem {
+  color: var(--high);
+  box-shadow: inset 0 0 0 2px var(--high);
+}
+.dp-status {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dp-now {
+  font-size: 18px;
+}
+.dp-hint {
+  font-size: 15px;
+  color: var(--brand);
+  margin-top: -4px;
+}
+.dp-sent {
+  font-size: 18px;
+  font-weight: 700;
+}
+.dp-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.dp-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: var(--sunk);
+  color: var(--ink3);
+  font-size: 14px;
+  font-weight: 600;
+}
+.dp-steps li.done {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+.dp-steps time {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 14px;
+}
+.dp-map {
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  isolation: isolate;
+}
+.dp-gps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  color: var(--ok);
+}
+.dp-gps.err {
+  color: var(--crit);
+}
+.dp-mission {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.dp-link {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  word-break: break-all;
+  background: var(--sunk);
+  border-radius: 8px;
+  padding: 8px;
+}
+.dp-places {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dp-places .choice {
+  justify-content: flex-start;
+  text-align: left;
+}
+.dp-places .choice:disabled {
+  opacity: 0.45;
+}
+.dp-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dp-step-label {
+  font-size: 18px;
+  font-weight: 700;
+}
+.dp-step-hint {
+  font-size: 14px;
+}
+.dp-step-ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dp-step-ctl button {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+.dp-step-ctl output {
+  min-width: 48px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dp-ended {
+  border: 2px solid var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+
+/* base / standby point (BaseCard) */
+.dp-base { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; background: var(--surface); }
+.dp-base.warn { border-color: var(--high); background: var(--high-bg); }
+.dp-base-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.dp-base-h span { flex: 1; min-width: 0; }
+.dp-base-body { display: grid; gap: 8px; margin-top: 10px; }
+.dp-base-body > .btn { width: 100%; }
+.dp-base-link { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.dp-base-link input { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line2); border-radius: 10px; font-size: 16px; width: 100%; min-width: 0; }
+.dp-base-ok { color: var(--ok); font-size: 14px; margin: 8px 0 0; }
+.dp-base-err { color: var(--crit); font-size: 14px; margin: 8px 0 0; }
+
+/* /unit in the กอ.ปภ. layout (Film 21 Nov): the job and base cards sit inside the right-hand panel (cc-panel). */
+.dp-in-panel { display: flex; flex-direction: column; gap: 12px; font-size: 17px; }
+.cc-panel .dp-in-panel .dp-card { border: 0; padding: 0; border-radius: 0; background: none; }
+.cc-side > .dp-in-panel { margin-bottom: 12px; }
+.cc-side > .dp-in-panel .dp-base { margin: 0; }
+.dp-base-body .btn.on { border-color: var(--brand); color: var(--brand); background: var(--brand-tint); }
+.cc-item.mine { opacity: 1; }
+/* a job the centre moved to another unit: red frame + "!" in the list as well as on the finish button */
+.cc-item.dp-row-taken { align-items: center; padding: 12px 10px; border-radius: 10px; box-shadow: inset 0 0 0 3px var(--crit); }
+.dp-taken-why { color: var(--crit); font-weight: 700; }
+.dp-row-bang {
+  flex: none;
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--crit);
+  border: 3px solid var(--crit);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+}
+.cc-count.over { color: var(--crit); }
+.cc-banner.dp-ended { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--surface); }
+/* the toast never takes taps, and moves to the top while a sheet is open so it cannot cover the sheet's main button */
+.cc-toast { pointer-events: none; }
+body:has(.sheet) .cc-toast { bottom: auto; top: calc(16px + env(safe-area-inset-top)); }
+/* case details + the reporter's photos in the job panel (same block as on /command) */
+.ci-wrap { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--surface); }
+.ci-wrap > summary { cursor: pointer; font-weight: 700; font-size: 16px; min-height: 40px; display: flex; align-items: center; }
+.dp-sent.missing { color: var(--high); }
+.dp-base-photo { margin: 10px 0 0; }
+.dp-base-photo img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.dp-base-photo figcaption { font-size: 13px; color: var(--ink3); margin-top: 4px; }
+.dp-base-body > .btn { white-space: normal; height: auto; min-height: 56px; }
+
+/* other units of our centre on the /unit map: smaller and lighter than our own base, label in grey */
+.cc-base.other { transform: scale(.8); opacity: .85; }
+.cc-base.other span { color: var(--ink3, #5b6270); font-weight: 500; }
+
+/* the centre asked this unit to back up a unit already on the case */
+.dp-backup { align-self: flex-start; font-weight: 700; font-size: 16px; color: #7a2a0a; background: #fbe6da; border: 1px solid #f2c3a6; border-radius: 999px; padding: 4px 14px; }
+
+/* the centre cancelled a job of ours: stays until the leader closes it */
+.dp-cancelled { display: flex; align-items: flex-start; gap: 10px; background: #fdecec; color: #8a1414; border: 2px solid #e8a3a3; }
+.dp-cancelled-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 16px; }
+.dp-cancelled-txt b { font-size: 18px; }

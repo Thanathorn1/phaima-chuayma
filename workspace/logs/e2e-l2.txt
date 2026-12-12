@@ -1,0 +1,50 @@
+npm notice run phaima-backend@0.1.0 e2e
+npm notice run node --no-warnings --env-file=.env scripts/e2e.mjs
+API: http://localhost:3001/api
+PASS  health
+PASS  member can read the queue
+PASS  create case → 201 pending
+PASS  classify fallback → flood, urgency ≥ 4
+PASS  member accept → 403 NOT_LEADER
+PASS  two leaders accept at once → one 200, one 409
+PASS  loser gets ALREADY_TAKEN
+PASS  non-lead leader cannot request backup
+PASS  join before backup → 409 NO_BACKUP_REQUEST
+PASS  lead requests backup → in_progress
+PASS  other team joins → support
+PASS  join again → 409 ALREADY_JOINED
+PASS  list shows 2 teams on the case
+PASS  member row readable under RLS
+PASS  leader-a assigns member-a
+PASS  member cannot assign
+PASS  member posts update → 201
+PASS  client cannot call accept_case directly
+PASS  client cannot update cases directly
+PASS  support leader cannot close
+PASS  lead closes → done
+PASS  close again → 409
+PASS  beacon status 3 → accepted 1, case created
+PASS  same packet from another relay → duplicate
+PASS  newer packet → updates the same case
+PASS  exactly one open case for the beacon
+PASS  case has the latest position, needs_review
+PASS  M12 hazard profiles: flood needs a boat, earthquake dedup 30 m
+PASS  M7 member cannot declare a zone
+PASS  M7 leader declares a zone
+PASS  M7 unknown-hazard case inside zone → zone hazard
+PASS  M7 end zone, end again → 409
+PASS  M4 nearby case → merge suggestion with reasons
+PASS  M4 member cannot confirm merge
+PASS  M4 leader confirms merge
+PASS  M4 merged case hidden from queue, main case stays
+PASS  M4 merged case cannot be accepted
+PASS  M4 confirm again → 409
+PASS  M4 unmerge → back in queue
+PASS  M4 reject a suggestion
+FAIL  screening: same reporter, 3 cases far apart → รอตรวจสอบ  → {"id":"cf51b994-bf4e-469d-ae7e-2bd2eadf1e73","created_at":"2026-11-17T16:27:59.8644+00:00","updated_at":"2026-11-17T16:27:59.8644+00:00","hazard_type":"flood","status":"pending","urgency":3,"urgency_score":null,"score_breakdown":null,"score_explanation":null,"summary":"[E2E TEST] น้ำท่วม จุดที่ 3","lat":18.9,"lng":99.03,"address":null,"people_count":null,"vulnerable":[],"reporter_type":null,"reporter_contact":null,"reporter_line_uid":"Ue2ef9f66834","credibility":"medium","lead_team_id":null,"needs_backup":false,"backup_reason":null,"raw_message":"[E2E TEST] น้ำท่วม จุดที่ 3","closed_at":null,"beacon_user_id":null,"beacon_status":null,"beacon_battery":null,"beacon_last_seen_at":null,"merged_into":null,"merged_at":null,"screening_reasons":[],"screening_status":"none"}
+FAIL  screening queue lists it  → []
+PASS  screening: member cannot clear
+FAIL  screening: leader clears, again → 409  → 409 {"error":"case is not waiting for review","code":"INVALID_STATE"} / 409
+
+3 FAILED
+test data: case 6075abfc-9027-4980-83b4-e7a940441c11, beacon user 58130661 (both marked [E2E] / fake)

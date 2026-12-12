@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostPal</title>
+  <style>
+    :root { --bg: #1c0f33; --panel: #2a1850; --line: #4a3380; --text: #ffffff; --muted: #cfc3ee; --accent: #b794ff; --ok: #3ccf91; --bad: #ff8a8a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 2.6rem; margin: 0 0 .25rem; }
+    .sub { color: var(--muted); margin: 0 0 1.5rem; }
+    section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; margin-bottom: 1rem; }
+    h2 { font-size: 1.05rem; margin: 0 0 .75rem; color: var(--accent); }
+    form { display: flex; gap: .5rem; }
+    input { flex: 1; padding: .7rem .8rem; border-radius: 10px; border: 1px solid var(--line); background: #140a26; color: var(--text); font-size: 1rem; }
+    button { padding: .7rem 1.1rem; border: 0; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; background: var(--accent); color: #1c0f33; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.ok { background: var(--ok); }
+    button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .reply, .draft { white-space: pre-wrap; line-height: 1.5; }
+    .muted { color: var(--muted); }
+    .error { color: var(--bad); }
+    .row { display: flex; gap: .5rem; margin-top: .75rem; align-items: center; }
+    .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: .6rem 0; border-top: 1px solid var(--line); }
+    li:first-child { border-top: 0; }
+    li small { color: var(--muted); display: block; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>PostPal</h1>
+  <p class="sub">PostPal drafts. You decide. Nothing is published until you click Confirm.</p>
+
+  <section>
+    <h2>Ask PostPal</h2>
+    <form id="ask-form">
+      <input id="question" maxlength="1000" autocomplete="off" placeholder="What did I write about running?" aria-label="Your question">
+      <button id="ask-btn" type="submit">Ask</button>
+    </form>
+    <p id="status" class="muted" hidden></p>
+    <div id="reply" class="reply" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Waiting draft</h2>
+    <div id="draft" class="draft muted">No draft waiting.</div>
+    <div class="row">
+      <button id="confirm-btn" class="ok" type="button" disabled>Confirm</button>
+      <button id="cancel-btn" class="ghost" type="button" disabled>Cancel</button>
+      <span id="count" class="count"></span>
+    </div>
+    <p id="result" class="muted" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Published posts</h2>
+    <ul id="posts"></ul>
+  </section>
+</main>
+<script>
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function showDraft(data) {
+    var has = typeof data.draft === "string" && data.draft.length > 0;
+    $("draft").textContent = has ? data.draft : "No draft waiting.";
+    $("draft").classList.toggle("muted", !has);
+    $("count").textContent = has ? data.length + "/" + data.max + " characters" : "";
+    $("confirm-btn").disabled = !has;
+    $("cancel-btn").disabled = !has;
+  }
+
+  function showPosts(posts) {
+    var ul = $("posts");
+    ul.textContent = "";
+    if (!posts || posts.length === 0) {
+      var empty = document.createElement("li");
+      empty.className = "muted";
+      empty.textContent = "Nothing published yet.";
+      ul.appendChild(empty);
+      return;
+    }
+    posts.forEach(function (p) {
+      var li = document.createElement("li");
+      var meta = document.createElement("small");
+      meta.textContent = p.id + " \u00b7 " + p.date;
+      li.appendChild(meta);
+      li.appendChild(document.createTextNode(p.text));
+      ul.appendChild(li);
+    });
+  }
+
+  function call(method, path, body) {
+    var opts = { method: method, headers: {} };
+    if (body) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+    return fetch(path, opts).then(function (r) { return r.json(); });
+  }
+
+  $("ask-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = $("question").value.trim();
+    $("reply").classList.remove("error");
+    if (!q) { $("reply").textContent = "Type a question first."; $("reply").classList.add("error"); return; }
+    $("ask-btn").disabled = true;
+    $("status").hidden = false;
+    $("status").textContent = "PostPal is thinking\u2026";
+    $("reply").textContent = "";
+    call("POST", "/api/ask", { question: q }).then(function (data) {
+      if (data.error) { $("reply").textContent = data.error; $("reply").classList.add("error"); }
+      else { $("reply").textContent = data.reply; }
+      if ("draft" in data) showDraft(data);
+    }).catch(function () {
+      $("reply").textContent = "The PostPal server is not responding. Is it still running?";
+      $("reply").classList.add("error");
+    }).finally(function () {
+      $("ask-btn").disabled = false;
+      $("status").hidden = true;
+    });
+  });
+
+  function decide(path) {
+    $("confirm-btn").disabled = true;
+    $("cancel-btn").disabled = true;
+    call("POST", path).then(function (data) {
+      $("result").textContent = data.result;
+      showDraft(data);
+      showPosts(data.posts);
+    }).catch(function () { $("result").textContent = "The PostPal server is not responding."; });
+  }
+  $("confirm-btn").addEventListener("click", function () { decide("/api/confirm"); });
+  $("cancel-btn").addEventListener("click", function () { decide("/api/cancel"); });
+
+  call("GET", "/api/state").then(function (data) { showDraft(data); showPosts(data.posts); });
+</script>
+</body>
+</html>

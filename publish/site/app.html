@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภัยมา-ช่วยมา: คัดแยกเคส</title>
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+  /* brand colours from img/brand.png: navy pin, orange route arrow */
+  :root { --bg: #f6f6f4; --panel: #fff; --line: #e3e2dd; --tx: #0d1522; --mut: #5a6170; --acc: #0d1522; --hi: #e8731a; --ok: #1f7a4d; --no: #a3322b; }
+  .appicon { display: block; width: 44px; height: 44px; border-radius: 10px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--tx); }
+  body:not(.lang-en) .l-en, body.lang-en .l-th { display: none !important; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  .brand svg { flex: none; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  .sub { margin: 0 0 14px; color: var(--mut); }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .steps li { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: .85rem; color: var(--mut); }
+  .steps b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #b4520b; color: #fff; font-size: .75rem; }
+  form { display: flex; flex-direction: column; gap: 8px; }
+  textarea { width: 100%; min-height: 96px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; resize: vertical; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ex { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: .85rem; color: var(--tx); cursor: pointer; font-weight: 400; }
+  .ex:hover { border-color: var(--acc); }
+  button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; transition: filter .15s; }
+  button:hover:not([disabled]) { filter: brightness(1.12); }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid #b4520b; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  button[disabled] { opacity: .5; cursor: wait; }
+  .ask { background: var(--acc); color: #fff; align-self: flex-start; }
+  .lang { min-width: 44px; padding: 6px 14px; border: 1px solid var(--acc); background: #fff; color: var(--acc); font-size: .9rem; }
+  .card { margin-top: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .card h2 { margin: 0 0 8px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+  .reply { white-space: pre-wrap; }
+  .draft { border-color: var(--hi); }
+  .count { color: var(--mut); font-size: .85rem; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  .confirm { background: var(--ok); color: #fff; }
+  .cancel { background: #eceee9; color: var(--tx); }
+  .status { margin-top: 8px; font-weight: 600; }
+  .status.ok { color: var(--ok); } .status.no { color: var(--no); }
+  ul { margin: 0; padding-left: 1.2em; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><img class="appicon" src="img/icon-180.png" width="44" height="44" alt="ภัยมา-ช่วยมา RescueLink"><h1><span class="l-th">ภัยมา-ช่วยมา: คัดแยกเคส</span><span class="l-en">RescueLink: case triage</span></h1></div>
+    <button class="lang" id="langBtn" type="button" title="ภาษาไทย / English"><span class="l-th">EN</span><span class="l-en">ไทย</span></button>
+  </div>
+  <p class="sub"><span class="l-th">วางข้อความขอความช่วยเหลือ 1 ข้อความ AI (Claude บน Amazon Bedrock ผ่าน AgentCore Runtime) อ่านว่าเป็นภัยอะไร มีกี่คน มีกลุ่มเปราะบางไหม กฎคิดคะแนนความด่วน แล้วคุณเป็นคนกดยืนยันเข้าคิว ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลจำลอง</span><span class="l-en">Paste one help message. The AI (Claude on Amazon Bedrock, through AgentCore Runtime) reads the hazard, how many people and who is vulnerable. Rules score the urgency, and you confirm it into the queue. Everything on this page is made up.</span></p>
+  <ol class="steps"><li><b>1</b> <span class="l-th">วางข้อความ</span><span class="l-en">Paste</span></li><li><b>2</b> <span class="l-th">อ่านผลและเหตุผล</span><span class="l-en">Read the result and why</span></li><li><b>3</b> <span class="l-th">ยืนยันหรือยกเลิก</span><span class="l-en">Confirm or cancel</span></li></ol>
+
+  <form id="ask">
+    <label for="q" hidden><span class="l-th">ข้อความขอความช่วยเหลือ</span><span class="l-en">Help message</span></label>
+    <textarea id="q" maxlength="1000" required></textarea>
+    <div class="examples">
+      <button type="button" class="ex l-th">ยายติดเตียงอยู่ชั้นล่าง น้ำถึงอกและกำลังขึ้น</button>
+      <button type="button" class="ex l-th">ตึกถล่ม มีคนติดใต้ซาก 2 คน</button>
+      <button type="button" class="ex l-th">ช่วยด้วย ติดอยู่ในอาคาร 3 คน</button>
+      <button type="button" class="ex l-en">My grandmother is bedridden downstairs, flood water is chest high and rising</button>
+      <button type="button" class="ex l-en">Building collapsed, 2 people trapped under the rubble</button>
+      <button type="button" class="ex l-en">Help, 3 people trapped in a building</button>
+    </div>
+    <button class="ask" id="go" type="submit"><span class="l-th">ให้ AI อ่าน</span><span class="l-en">Ask the AI</span></button>
+  </form>
+
+  <section class="card" id="replyBox" hidden aria-live="polite">
+    <h2><span class="l-th">ผลการอ่าน</span><span class="l-en">Result</span></h2>
+    <div class="reply" id="reply"></div>
+  </section>
+
+  <section class="card draft" id="draftBox" hidden>
+    <h2><span class="l-th">หัวเรื่องเคส รอคุณยืนยัน</span><span class="l-en">Case title, waiting for you</span></h2>
+    <div class="reply" id="draft"></div>
+    <p class="count"><span class="l-th">เคสนี้จะเข้าคิวเมื่อคุณกดยืนยันเท่านั้น</span><span class="l-en">This case joins the queue only when you confirm.</span></p>
+    <div class="row">
+      <button class="confirm" id="confirm" type="button"><span class="l-th">ยืนยันเข้าคิว</span><span class="l-en">Confirm</span></button>
+      <button class="cancel" id="cancel" type="button"><span class="l-th">ยกเลิก</span><span class="l-en">Cancel</span></button>
+    </div>
+  </section>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <section class="card" id="pubBox" hidden>
+    <h2><span class="l-th">คิวเคส (ในแท็บนี้)</span><span class="l-en">Case queue (this tab)</span></h2>
+    <ul id="pub"></ul>
+  </section>
+  <p class="count"><a id="back" href="index.html">&larr; <span class="l-th">กลับไปหน้านำเสนอ</span><span class="l-en">Back to the presentation</span></a> &middot; <span class="l-th">คิวในหน้านี้อยู่ในแท็บนี้เท่านั้น</span><span class="l-en">The queue on this page lives in this browser tab only.</span></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var body = document.body, lang = 'th';
+  var T = {
+    th: { ph: 'เช่น ยายติดเตียงอยู่ชั้นล่าง น้ำถึงอกและกำลังขึ้น ซอยวัดเกตุ', wait: 'AI กำลังอ่าน... (ครั้งแรกอาจใช้ราว 10 วินาที)', fail: 'ส่งไม่สำเร็จ ลองอีกครั้ง',
+          ok: 'ยืนยันแล้ว เคสเข้าคิว (ในแท็บนี้)', no: 'ยกเลิกแล้ว ไม่มีเคสเข้าคิว', title: 'ภัยมา-ช่วยมา: คัดแยกเคส' },
+    en: { ph: 'e.g. My grandmother is bedridden downstairs, the water is chest high and rising', wait: 'The AI is reading... (the first call can take about 10 seconds)', fail: 'Could not send. Try again.',
+          ok: 'Confirmed: the case is in the queue (this tab).', no: 'Cancelled. Nothing was added.', title: 'RescueLink: case triage' }
+  };
+  function setLang(l) {
+    lang = l === 'en' ? 'en' : 'th';
+    body.classList.toggle('lang-en', lang === 'en');
+    document.documentElement.lang = lang;
+    document.title = T[lang].title;
+    $('q').placeholder = T[lang].ph;
+    $('back').setAttribute('href', 'index.html' + (lang === 'en' ? '?lang=en' : ''));
+    $('langBtn').title = lang === 'en' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English';
+    // Thai unless EN was tapped (or ?lang=en): kept in the address so a reload stays the same, a new visit is Thai
+    try { history.replaceState(null, '', location.pathname + (lang === 'en' ? '?lang=en' : '') + location.hash); } catch (e) { /* still switches */ }
+  }
+  try { localStorage.removeItem('lang'); } catch (e) { /* old versions saved the choice */ }
+  setLang((/[?&]lang=(en|th)\b/.exec(location.search) || [])[1] || 'th');
+  $('langBtn').addEventListener('click', function () { setLang(lang === 'en' ? 'th' : 'en'); });
+
+  var draft = null, published = [];
+  // One runtime session per page load (the runtime needs 33+ characters).
+  var session = 'phaima-web-' + Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  function setStatus(text, kind) { var s = $('status'); s.textContent = text || ''; s.className = 'status' + (kind ? ' ' + kind : ''); }
+  function paint() {
+    $('draftBox').hidden = !draft;
+    if (draft) $('draft').textContent = draft;
+    $('pubBox').hidden = published.length === 0;
+    var ul = $('pub'); ul.textContent = '';
+    published.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+  }
+  function ask(text) {
+    return fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, session: session, lang: lang }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || T[lang].fail); return j; }); });
+  }
+  [].forEach.call(document.querySelectorAll('.ex'), function (b) { b.addEventListener('click', function () { $('q').value = b.textContent; $('q').focus(); }); });
+  $('ask').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = $('q').value.trim(); if (!text) return;
+    $('go').disabled = true; setStatus(T[lang].wait);
+    ask(text).then(function (j) {
+      $('replyBox').hidden = false; $('reply').textContent = j.reply; setStatus('');
+      draft = j.draft || null;
+      paint();
+    }).catch(function (err) { setStatus(err.message, 'no'); }).then(function () { $('go').disabled = false; });
+  });
+  // Confirm and Cancel are the person's own clicks, in this browser. The AI has no tool that dispatches a team.
+  $('confirm').addEventListener('click', function () {
+    if (!draft) return;
+    published.push(draft); draft = null; setStatus(T[lang].ok, 'ok'); paint();
+  });
+  $('cancel').addEventListener('click', function () { draft = null; setStatus(T[lang].no, 'ok'); paint(); });
+  paint();
+})();
+</script>
+</body>
+</html>
